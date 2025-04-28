@@ -11,11 +11,11 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 
-// import banner from '/public/alumnimeet.jpg';
+import banner from '/public/alumnimeet.jpg';
 
 export default function Home() {
   const [bannerImage, setBannerImage] = useState(
-    'https://www.svnit.ac.in/newsvnit/assets/img/bg_image.jpg'
+    'https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img,w_1922,h_779/https://mite.ac.in/wp-content/uploads/2019/09/mite-home-slider-1.jpg'
     //banner
     //'https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img,w_1922,h_779/https://mite.ac.in/wp-content/uploads/2019/09/mite-home-slider-1.jpg'
   );
@@ -127,6 +127,13 @@ export default function Home() {
               Connect. Reminisce. Celebrate. Join us for a memorable alumni
               gathering!
             </p>
+              <Image
+                src={banner}
+                alt="Alumni Meet Banner"
+                width={1200}
+                height={300}
+                className="w-full rounded-lg object-cover shadow-lg mt-8"
+              />
           </section>
         </section>
 
