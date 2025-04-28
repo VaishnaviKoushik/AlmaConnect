@@ -27,6 +27,29 @@ export default function Home() {
     'Connect. Reminisce. Celebrate. Join us for a memorable alumni gathering!'
   );
 
+    const [hoveredSection, setHoveredSection] = useState(null);
+
+  const contentSections = [
+    {
+      id: 'alumni',
+      title: 'What We Do',
+      subtitle: 'For Alumni',
+      description: 'Reconnect and network with fellow alumni. Explore opportunities for mentorship, collaboration, and lifelong learning.',
+    },
+    {
+      id: 'institute',
+      title: 'What We Do',
+      subtitle: 'For Institute',
+      description: 'Support our institution through development programs and initiatives that enhance our domestic and international stature.',
+    },
+    {
+      id: 'students',
+      title: 'What We Do',
+      subtitle: 'For Students',
+      description: 'Engage with current students through mentorship, career guidance, and collaborative projects, shaping future leaders.',
+    },
+  ];
+
   return (
     <div className="min-h-screen flex flex-col">
       {/* Navigation Bar */}
@@ -56,7 +79,7 @@ export default function Home() {
                 <DropdownMenuItem className="text-black">
                   Homecoming
                 </DropdownMenuItem>
-                <DropdownMenuItem className="text-black">
+                 <DropdownMenuItem className="text-black">
                   Student Alumni Meet
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -127,13 +150,51 @@ export default function Home() {
               About Us
             </h2>
             <p className="text-lg text-accent">{aboutUsContent}</p>
-           {/*  <Image
-                src={banner}
-                alt="Alumni Meet Banner"
+          </section>
+           {/* Interactive Image Section */}
+          <section className="mt-8">
+            <div className="relative">
+              <Image
+                src="https://i.ibb.co/svmHLTC/Whats-App-Image-2024-07-02-at-12-15-34-PM.jpg"
+                alt="What We Do"
                 width={1200}
-                height={300}
-                className="w-full rounded-lg object-cover shadow-lg mt-8"
-              /> */}
+                height={400}
+                className="w-full rounded-lg object-cover shadow-lg"
+                style={{ objectPosition: 'top' }}
+              />
+              <div className="absolute inset-0 flex">
+                <div
+                  className="w-1/3 h-full"
+                  onMouseEnter={() => setHoveredSection('alumni')}
+                  onMouseLeave={() => setHoveredSection(null)}
+                />
+                <div
+                  className="w-1/3 h-full"
+                  onMouseEnter={() => setHoveredSection('institute')}
+                  onMouseLeave={() => setHoveredSection(null)}
+                />
+                <div
+                  className="w-1/3 h-full"
+                  onMouseEnter={() => setHoveredSection('students')}
+                  onMouseLeave={() => setHoveredSection(null)}
+                />
+              </div>
+            </div>
+
+            {/* Display content based on hovered section */}
+            {hoveredSection && (
+              <div className="mt-4 p-4 rounded-lg shadow-md text-center">
+                <h3 className="text-xl font-semibold text-primary mb-2">
+                  {contentSections.find(section => section.id === hoveredSection)?.title}
+                </h3>
+                <h4 className="text-lg text-secondary mb-2">
+                  {contentSections.find(section => section.id === hoveredSection)?.subtitle}
+                </h4>
+                <p className="text-accent">
+                  {contentSections.find(section => section.id === hoveredSection)?.description}
+                </p>
+              </div>
+            )}
           </section>
         </section>
 
