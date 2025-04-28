@@ -2,7 +2,10 @@
 
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuList, NavigationMenuTrigger } from '@/components/ui/navigation-menu';
+import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuList, NavigationMenuTrigger, navigationMenuTriggerStyle } from '@/components/ui/navigation-menu';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Menu } from 'lucide-react';
+
 
 export default function Home() {
   return (
@@ -17,28 +20,46 @@ export default function Home() {
             height={50}
             className="rounded-full"
           />
-          <NavigationMenu>
-            <NavigationMenuList className="gap-4">
-              <NavigationMenuItem>
-                <Button variant="link" size="sm">Home</Button>
-              </NavigationMenuItem>
-              <NavigationMenuItem>
-                <Button variant="link" size="sm">Events</Button>
-              </NavigationMenuItem>
-              <NavigationMenuItem>
-                <Button variant="link" size="sm">Initiatives</Button>
-              </NavigationMenuItem>
-              <NavigationMenuItem>
-                <Button variant="link" size="sm">Publications</Button>
-              </NavigationMenuItem>
-              <NavigationMenuItem>
-                <Button variant="link" size="sm">The Team</Button>
-              </NavigationMenuItem>
-              <NavigationMenuItem>
-                <Button variant="link" size="sm">Sponsors</Button>
-              </NavigationMenuItem>
-            </NavigationMenuList>
-          </NavigationMenu>
+          <div className="hidden md:flex items-center gap-4">
+            <Button variant="link" size="sm">Home</Button>
+            <Button variant="link" size="sm">Events</Button>
+            <Button variant="link" size="sm">Initiatives</Button>
+            <Button variant="link" size="sm">Publications</Button>
+            <Button variant="link" size="sm">The Team</Button>
+            <Button variant="link" size="sm">Sponsors</Button>
+          </div>
+          {/* Mobile Navigation */}
+          <div className="md:hidden">
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="outline" size="icon">
+                  <Menu className="h-4 w-4" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-64">
+                <div className="grid gap-4 py-4">
+                  <Button variant="ghost" className="justify-start">
+                    Home
+                  </Button>
+                  <Button variant="ghost" className="justify-start">
+                    Events
+                  </Button>
+                  <Button variant="ghost" className="justify-start">
+                    Initiatives
+                  </Button>
+                  <Button variant="ghost" className="justify-start">
+                    Publications
+                  </Button>
+                  <Button variant="ghost" className="justify-start">
+                    The Team
+                  </Button>
+                  <Button variant="ghost" className="justify-start">
+                    Sponsors
+                  </Button>
+                </div>
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
       </nav>
 
