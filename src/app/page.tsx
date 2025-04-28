@@ -41,9 +41,17 @@ export default function Home() {
                 <DropdownMenuItem className="text-black">Student Alumni Meet</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-            <Button variant="link" size="sm" className="text-black">
-              Initiatives
-            </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="link" size="sm" className="text-black" aria-haspopup="menu" aria-expanded="false">
+                  Initiatives
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="absolute z-10  bg-white rounded-md shadow-lg overflow-hidden">
+                <DropdownMenuItem className="text-black">Career Guidance</DropdownMenuItem>
+                <DropdownMenuItem className="text-black">Mentor-Mentee</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="link" size="sm" className="text-black" aria-haspopup="menu" aria-expanded="false">
