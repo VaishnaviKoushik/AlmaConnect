@@ -5,9 +5,14 @@ import { Button } from '@/components/ui/button';
 import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuList, NavigationMenuTrigger, navigationMenuTriggerStyle } from '@/components/ui/navigation-menu';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Menu } from 'lucide-react';
+import { useState } from 'react';
 
 
 export default function Home() {
+  const [bannerImage, setBannerImage] = useState("https://picsum.photos/1200/300"); // Default banner image
+  const [bannerTitle, setBannerTitle] = useState("Grand Reunion of the Batches of 1975 | 1985 | 2000"); // Default title
+  const [eventDate, setEventDate] = useState("3rd to 5th Jan 2025"); // Default event date
+
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
       {/* Navigation Bar */}
@@ -25,7 +30,6 @@ export default function Home() {
             <Button variant="link" size="sm">Events</Button>
             <Button variant="link" size="sm">Initiatives</Button>
             <Button variant="link" size="sm">Publications</Button>
-            <Button variant="link" size="sm">The Team</Button>
             <Button variant="link" size="sm">Sponsors</Button>
           </div>
           {/* Mobile Navigation */}
@@ -51,9 +55,6 @@ export default function Home() {
                     Publications
                   </Button>
                   <Button variant="ghost" className="justify-start">
-                    The Team
-                  </Button>
-                  <Button variant="ghost" className="justify-start">
                     Sponsors
                   </Button>
                 </div>
@@ -69,7 +70,7 @@ export default function Home() {
         <section className="text-center mb-16">
           <div className="relative">
             <Image
-              src="https://picsum.photos/1200/300" // Replace with a banner image URL
+              src={bannerImage}
               alt="Grand Reunion Banner"
               width={1200}
               height={300}
@@ -77,10 +78,10 @@ export default function Home() {
             />
             <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
               <h1 className="text-4xl font-bold text-primary mb-2">
-                Grand Reunion of the Batches of 1975 | 1985 | 2000
+                {bannerTitle}
               </h1>
               <p className="text-xl text-accent">
-                <strong className="font-extrabold">3rd to 5th Jan 2025</strong>
+                <strong className="font-extrabold">{eventDate}</strong>
               </p>
             </div>
           </div>
