@@ -18,13 +18,7 @@ export default function Home() {
       {/* Navigation Bar */}
       <nav className="bg-secondary py-4 shadow-md">
         <div className="container mx-auto px-4 flex items-center justify-between">
-          <Image
-            src="https://picsum.photos/50/50" // Replace with institution logo URL
-            alt="Institution Logo"
-            width={50}
-            height={50}
-            className="rounded-full"
-          />
+          <span className="text-xl font-bold text-primary">AlumniConnect</span>
           <div className="hidden md:flex items-center gap-4">
             <Button variant="link" size="sm">Home</Button>
             <Button variant="link" size="sm">Events</Button>
@@ -116,3 +110,4 @@ export default function Home() {
     </div>
   );
 }
+
