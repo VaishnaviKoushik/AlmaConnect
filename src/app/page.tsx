@@ -1,115 +1,96 @@
+'use client';
 
 import Image from 'next/image';
-import {Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter} from '@/components/ui/card';
-import {Button} from '@/components/ui/button';
-import {CalendarDays, Lightbulb} from 'lucide-react';
-
-const upcomingEvents = [
-  {
-    id: 1,
-    title: 'Alumni Reunion 2024',
-    date: 'October 27, 2024',
-    time: '6:00 PM - 10:00 PM',
-    location: 'Grand Ballroom, City Convention Center',
-    description: 'Reconnect with old friends and faculty at our annual Alumni Reunion. Enjoy dinner, music, and networking opportunities.',
-    imageUrl: 'https://picsum.photos/800/400',
-  },
-  {
-    id: 2,
-    title: 'Tech Industry Talk',
-    date: 'November 15, 2024',
-    time: '7:00 PM - 9:00 PM',
-    location: 'Online Webinar',
-    description: 'Join leading tech experts from our alumni community as they discuss the latest trends and innovations in the tech industry.',
-    imageUrl: 'https://picsum.photos/800/400',
-  },
-];
-
-const initiatives = [
-  {
-    id: 1,
-    title: 'Alumni Mentorship Program',
-    description: 'Help guide current students by sharing your professional experiences and insights. Become a mentor and make a lasting impact.',
-    imageUrl: 'https://picsum.photos/800/400',
-  },
-  {
-    id: 2,
-    title: 'Scholarship Fund',
-    description: 'Contribute to the Alumni Scholarship Fund and support deserving students in achieving their academic goals.',
-    imageUrl: 'https://picsum.photos/800/400',
-  },
-];
+import { Button } from '@/components/ui/button';
+import { NavigationMenu, NavigationMenuItem, NavigationMenuList } from '@/components/ui/navigation-menu';
 
 export default function Home() {
   return (
-    <div className="container mx-auto py-10">
-      <section className="mb-12">
-        <h1 className="text-3xl font-semibold mb-4 text-primary">Welcome to AlumniConnect</h1>
-        <p className="text-muted-foreground">
-          AlumniConnect is a platform dedicated to fostering connections between alumni, providing networking opportunities,
-          and showcasing the achievements and initiatives of our esteemed graduates. Stay informed, get involved, and reconnect
-          with your alma mater.
+    <div className="min-h-screen bg-background text-foreground flex flex-col">
+      {/* Navigation Bar */}
+      <nav className="bg-secondary py-4 shadow-md">
+        <div className="container mx-auto px-4 flex items-center justify-between">
+          <Image
+            src="https://picsum.photos/50/50" // Replace with institution logo URL
+            alt="Institution Logo"
+            width={50}
+            height={50}
+            className="rounded-full"
+          />
+          <NavigationMenu>
+            <NavigationMenuList className="gap-4">
+              <NavigationMenuItem>
+                <Button variant="link" size="sm">Home</Button>
+              </NavigationMenuItem>
+              <NavigationMenuItem>
+                <Button variant="link" size="sm">Events</Button>
+              </NavigationMenuItem>
+              <NavigationMenuItem>
+                <Button variant="link" size="sm">Initiatives</Button>
+              </NavigationMenuItem>
+              <NavigationMenuItem>
+                <Button variant="link" size="sm">Publications</Button>
+              </NavigationMenuItem>
+              <NavigationMenuItem>
+                <Button variant="link" size="sm">The Team</Button>
+              </NavigationMenuItem>
+              <NavigationMenuItem>
+                <Button variant="link" size="sm">Sponsors</Button>
+              </NavigationMenuItem>
+            </NavigationMenuList>
+          </NavigationMenu>
+        </div>
+      </nav>
+
+      {/* Main Content */}
+      <main className="container mx-auto py-12 flex-grow">
+        {/* Grand Reunion Banner */}
+        <section className="text-center mb-16">
+          <div className="relative">
+            <Image
+              src="https://picsum.photos/1200/300" // Replace with a banner image URL
+              alt="Grand Reunion Banner"
+              width={1200}
+              height={300}
+              className="w-full rounded-lg object-cover shadow-lg"
+            />
+            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+              <h1 className="text-4xl font-bold text-primary mb-2">
+                Grand Reunion of the Batches of 1975 | 1985 | 2000
+              </h1>
+              <p className="text-xl text-accent">
+                <strong className="font-extrabold">3rd to 5th Jan 2025</strong>
+              </p>
+            </div>
+          </div>
+          <div className="mt-4">
+            <Image
+              src="https://picsum.photos/100/100" // Replace with Alumni Meet emblem URL
+              alt="Annual Alumni Meet Emblem"
+              width={100}
+              height={100}
+              className="inline-block"
+            />
+          </div>
+        </section>
+
+        {/* Clock Motifs & Castle Silhouettes (Example - add more as needed) */}
+        <div className="flex justify-around items-center text-accent">
+          {/* You'll likely need to use inline SVGs for these decorative elements as lucide doesn't have these */}
+          <span>Old Clock Icon</span>
+          <span>Castle Silhouette</span>
+          <span>Sparkling Stars</span>
+        </div>
+
+        {/* More Content can go here, e.g., short intro blurb about the event */}
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-secondary py-6 text-center">
+        <p>
+          Point of Contact: John Doe - (123) 456-7890 | Jane Smith - (987) 654-3210
         </p>
-      </section>
-
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold mb-4 flex items-center text-secondary">
-          <CalendarDays className="mr-2 h-5 w-5"/>
-          Upcoming Events
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {upcomingEvents.map((event) => (
-            <Card key={event.id}>
-              <CardHeader>
-                <CardTitle>{event.title}</CardTitle>
-                <CardDescription>
-                  {event.date} | {event.time}
-                </CardDescription>
-              </CardHeader>
-              <Image
-                src={event.imageUrl}
-                alt={event.title}
-                width={800}
-                height={400}
-                className="w-full h-48 object-cover rounded-md"
-              />
-              <CardContent className="py-4">
-                <p className="text-sm text-muted-foreground">{event.description}</p>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mb-4 flex items-center text-secondary">
-          <Lightbulb className="mr-2 h-5 w-5"/>
-          Initiatives
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {initiatives.map((initiative) => (
-            <Card key={initiative.id}>
-              <Image
-                src={initiative.imageUrl}
-                alt={initiative.title}
-                width={800}
-                height={400}
-                className="w-full h-48 object-cover rounded-md"
-              />
-              <CardHeader>
-                <CardTitle>{initiative.title}</CardTitle>
-              </CardHeader>
-              <CardContent className="py-4">
-                <p className="text-sm text-muted-foreground">{initiative.description}</p>
-              </CardContent>
-              <CardFooter>
-                <Button className="bg-accent text-primary-foreground hover:bg-accent-foreground hover:text-primary">Learn More</Button>
-              </CardFooter>
-            </Card>
-          ))}
-        </div>
-      </section>
+      </footer>
     </div>
   );
 }
-
