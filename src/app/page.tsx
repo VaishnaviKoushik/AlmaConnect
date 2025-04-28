@@ -2,23 +2,21 @@
 
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuList, NavigationMenuTrigger, navigationMenuTriggerStyle } from '@/components/ui/navigation-menu';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Menu } from 'lucide-react';
 import { useState } from 'react';
+import { Input } from "@/components/ui/input"
 
 
 export default function Home() {
-  const [bannerImage, setBannerImage] = useState("https://picsum.photos/1200/300"); // Default banner image
-  const [bannerTitle, setBannerTitle] = useState("Grand Reunion of the Batches of 1975 | 1985 | 2000"); // Default title
-  const [eventDate, setEventDate] = useState("3rd to 5th Jan 2025"); // Default event date
+  const [bannerImage, setBannerImage] = useState("https://picsum.photos/1200/300");
+  const [bannerTitle, setBannerTitle] = useState("Inspiring Generations");
+  const [eventDate, setEventDate] = useState("Save the Date!");
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
       {/* Navigation Bar */}
       <nav className="bg-secondary py-4 shadow-md">
         <div className="container mx-auto px-4 flex items-center justify-between">
-          <span className="text-xl font-bold text-primary">AlumniConnect</span>
+          <span className="text-xl font-bold text-primary">AlmaConnect</span>
           <div className="hidden md:flex items-center gap-4">
             <Button variant="link" size="sm">Home</Button>
             <Button variant="link" size="sm">Events</Button>
@@ -26,46 +24,21 @@ export default function Home() {
             <Button variant="link" size="sm">Publications</Button>
             <Button variant="link" size="sm">Sponsors</Button>
           </div>
-          {/* Mobile Navigation */}
+          {/* Mobile Navigation (Placeholder) */}
           <div className="md:hidden">
-            <Sheet>
-              <SheetTrigger asChild>
-                <Button variant="outline" size="icon">
-                  <Menu className="h-4 w-4" />
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="right" className="w-64">
-                <div className="grid gap-4 py-4">
-                  <Button variant="ghost" className="justify-start">
-                    Home
-                  </Button>
-                  <Button variant="ghost" className="justify-start">
-                    Events
-                  </Button>
-                  <Button variant="ghost" className="justify-start">
-                    Initiatives
-                  </Button>
-                  <Button variant="ghost" className="justify-start">
-                    Publications
-                  </Button>
-                  <Button variant="ghost" className="justify-start">
-                    Sponsors
-                  </Button>
-                </div>
-              </SheetContent>
-            </Sheet>
+            {/* Add mobile navigation later */}
           </div>
         </div>
       </nav>
 
       {/* Main Content */}
       <main className="container mx-auto py-12 flex-grow">
-        {/* Grand Reunion Banner */}
+        {/* Banner Section */}
         <section className="text-center mb-16">
           <div className="relative">
             <Image
               src={bannerImage}
-              alt="Grand Reunion Banner"
+              alt="Event Banner"
               width={1200}
               height={300}
               className="w-full rounded-lg object-cover shadow-lg"
@@ -79,23 +52,30 @@ export default function Home() {
               </p>
             </div>
           </div>
+          {/* Image Upload Section */}
           <div className="mt-4">
-            <Image
-              src="https://picsum.photos/100/100" // Replace with Alumni Meet emblem URL
-              alt="Annual Alumni Meet Emblem"
-              width={100}
-              height={100}
-              className="inline-block"
+            <Input
+              type="file"
+              accept="image/*"
+              onChange={(e) => {
+                if (e.target.files) {
+                  const file = e.target.files[0];
+                  const reader = new FileReader();
+                  reader.onloadend = () => {
+                    setBannerImage(reader.result as string);
+                  };
+                  reader.readAsDataURL(file);
+                }
+              }}
             />
           </div>
         </section>
 
-        {/* Clock Motifs & Castle Silhouettes (Example - add more as needed) */}
+        {/* Decorative Elements (Clocks, Castle, Stars) */}
         <div className="flex justify-around items-center text-accent">
-          {/* You'll likely need to use inline SVGs for these decorative elements as lucide doesn't have these */}
-          <span>Old Clock Icon</span>
+          <span>Clock Icon</span>
           <span>Castle Silhouette</span>
-          <span>Sparkling Stars</span>
+          <span>Stars</span>
         </div>
 
         {/* More Content can go here, e.g., short intro blurb about the event */}
