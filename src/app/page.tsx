@@ -1,30 +1,48 @@
 'use client';
 
 import Image from 'next/image';
-import { Button } from '@/components/ui/button';
-import { useState } from 'react';
-import { Input } from "@/components/ui/input"
-import { Clock, Castle, Star } from 'lucide-react';
-
+import {Button} from '@/components/ui/button';
+import {useState} from 'react';
+import {Input} from '@/components/ui/input';
+import {Clock, Castle, Star} from 'lucide-react';
 
 export default function Home() {
-  const [bannerImage, setBannerImage] = useState("https://picsum.photos/1200/300");
-  const [bannerTitle, setBannerTitle] = useState("Inspiring Generations");
-  const [eventDate, setEventDate] = useState("3rd to 5th Jan 2025");
-  const [contactInfo, setContactInfo] = useState("John Doe - (123) 456-7890 | Jane Smith - (987) 654-3210");
+  const [bannerImage, setBannerImage] = useState('https://picsum.photos/1200/300');
+  const [bannerTitle, setBannerTitle] = useState('Inspiring Generations');
+  const [eventDate, setEventDate] = useState('3rd to 5th Jan 2025');
+  const [contactInfo, setContactInfo] =
+    useState('John Doe - (123) 456-7890 | Jane Smith - (987) 654-3210');
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
       {/* Navigation Bar */}
-      <nav className="bg-background py-4 shadow-md">
+      <nav className="bg-white py-4 shadow-md">
         <div className="container mx-auto px-4 flex items-center justify-between">
           <span className="text-xl font-bold text-black">AlmaConnect</span>
           <div className="hidden md:flex items-center gap-4">
-            <Button variant="link" size="sm" className="text-black">Home</Button>
-            <Button variant="link" size="sm" className="text-black">Events</Button>
-            <Button variant="link" size="sm" className="text-black">Initiatives</Button>
-            <Button variant="link" size="sm" className="text-black">Publications</Button>
-            <Button variant="link" size="sm" className="text-black">Sponsors</Button>
+            <Button variant="link" size="sm" className="text-black">
+              Home
+            </Button>
+            <Button variant="link" size="sm" className="text-black">
+              Events
+              <div className="absolute z-10  bg-white rounded-md shadow-lg overflow-hidden">
+                <Button variant="link" size="sm" className="text-black">
+                  Alumni Talks
+                </Button>
+                <Button variant="link" size="sm" className="text-black">
+                  Homecoming
+                </Button>
+              </div>
+            </Button>
+            <Button variant="link" size="sm" className="text-black">
+              Initiatives
+            </Button>
+            <Button variant="link" size="sm" className="text-black">
+              Publications
+            </Button>
+            <Button variant="link" size="sm" className="text-black">
+              Sponsors
+            </Button>
           </div>
           {/* Mobile Navigation (Placeholder) */}
           <div className="md:hidden">
@@ -46,9 +64,7 @@ export default function Home() {
               className="w-full rounded-lg object-cover shadow-lg"
             />
             <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-              <h1 className="text-4xl font-bold text-primary mb-2">
-                {bannerTitle}
-              </h1>
+              <h1 className="text-4xl font-bold text-primary mb-2">{bannerTitle}</h1>
               <p className="text-xl text-accent">
                 <strong className="font-extrabold">{eventDate}</strong>
               </p>
@@ -60,7 +76,7 @@ export default function Home() {
               <Input
                 type="file"
                 accept="image/*"
-                onChange={(e) => {
+                onChange={e => {
                   if (e.target.files) {
                     const file = e.target.files[0];
                     const reader = new FileReader();
@@ -77,7 +93,7 @@ export default function Home() {
                 type="text"
                 placeholder="Banner Title"
                 value={bannerTitle}
-                onChange={(e) => setBannerTitle(e.target.value)}
+                onChange={e => setBannerTitle(e.target.value)}
               />
             </div>
             <div>
@@ -85,7 +101,7 @@ export default function Home() {
                 type="text"
                 placeholder="Event Date"
                 value={eventDate}
-                onChange={(e) => setEventDate(e.target.value)}
+                onChange={e => setEventDate(e.target.value)}
               />
             </div>
           </div>
@@ -103,9 +119,7 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="bg-secondary py-6 text-center">
-        <p>
-          {contactInfo}
-        </p>
+        <p>{contactInfo}</p>
       </footer>
     </div>
   );
