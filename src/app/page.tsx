@@ -4,25 +4,27 @@ import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
 import { Input } from "@/components/ui/input"
+import { Clock, Castle, Star } from 'lucide-react';
 
 
 export default function Home() {
   const [bannerImage, setBannerImage] = useState("https://picsum.photos/1200/300");
   const [bannerTitle, setBannerTitle] = useState("Inspiring Generations");
-  const [eventDate, setEventDate] = useState("Save the Date!");
+  const [eventDate, setEventDate] = useState("3rd to 5th Jan 2025");
+  const [contactInfo, setContactInfo] = useState("John Doe - (123) 456-7890 | Jane Smith - (987) 654-3210");
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
       {/* Navigation Bar */}
-      <nav className="bg-secondary py-4 shadow-md">
+      <nav className="bg-background py-4 shadow-md">
         <div className="container mx-auto px-4 flex items-center justify-between">
-          <span className="text-xl font-bold text-primary">AlmaConnect</span>
+          <span className="text-xl font-bold text-black">AlmaConnect</span>
           <div className="hidden md:flex items-center gap-4">
-            <Button variant="link" size="sm">Home</Button>
-            <Button variant="link" size="sm">Events</Button>
-            <Button variant="link" size="sm">Initiatives</Button>
-            <Button variant="link" size="sm">Publications</Button>
-            <Button variant="link" size="sm">Sponsors</Button>
+            <Button variant="link" size="sm" className="text-black">Home</Button>
+            <Button variant="link" size="sm" className="text-black">Events</Button>
+            <Button variant="link" size="sm" className="text-black">Initiatives</Button>
+            <Button variant="link" size="sm" className="text-black">Publications</Button>
+            <Button variant="link" size="sm" className="text-black">Sponsors</Button>
           </div>
           {/* Mobile Navigation (Placeholder) */}
           <div className="md:hidden">
@@ -52,30 +54,48 @@ export default function Home() {
               </p>
             </div>
           </div>
-          {/* Image Upload Section */}
-          <div className="mt-4">
-            <Input
-              type="file"
-              accept="image/*"
-              onChange={(e) => {
-                if (e.target.files) {
-                  const file = e.target.files[0];
-                  const reader = new FileReader();
-                  reader.onloadend = () => {
-                    setBannerImage(reader.result as string);
-                  };
-                  reader.readAsDataURL(file);
-                }
-              }}
-            />
+          {/* Image and Text Input Section */}
+          <div className="mt-4 flex flex-col md:flex-row justify-center items-center gap-4">
+            <div>
+              <Input
+                type="file"
+                accept="image/*"
+                onChange={(e) => {
+                  if (e.target.files) {
+                    const file = e.target.files[0];
+                    const reader = new FileReader();
+                    reader.onloadend = () => {
+                      setBannerImage(reader.result as string);
+                    };
+                    reader.readAsDataURL(file);
+                  }
+                }}
+              />
+            </div>
+            <div>
+              <Input
+                type="text"
+                placeholder="Banner Title"
+                value={bannerTitle}
+                onChange={(e) => setBannerTitle(e.target.value)}
+              />
+            </div>
+            <div>
+              <Input
+                type="text"
+                placeholder="Event Date"
+                value={eventDate}
+                onChange={(e) => setEventDate(e.target.value)}
+              />
+            </div>
           </div>
         </section>
 
         {/* Decorative Elements (Clocks, Castle, Stars) */}
         <div className="flex justify-around items-center text-accent">
-          <span>Clock Icon</span>
-          <span>Castle Silhouette</span>
-          <span>Stars</span>
+          <Clock />
+          <Castle />
+          <Star />
         </div>
 
         {/* More Content can go here, e.g., short intro blurb about the event */}
@@ -84,10 +104,9 @@ export default function Home() {
       {/* Footer */}
       <footer className="bg-secondary py-6 text-center">
         <p>
-          Point of Contact: John Doe - (123) 456-7890 | Jane Smith - (987) 654-3210
+          {contactInfo}
         </p>
       </footer>
     </div>
   );
 }
-
