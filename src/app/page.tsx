@@ -13,7 +13,7 @@ import {
 
 export default function Home() {
   const [bannerImage, setBannerImage] = useState(
-    'https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img,w_1922,h_779/https://mite.ac.in/wp-content/uploads/2019/09/mite-home-slider-1.jpg'
+    'https://i.ibb.co/tcP4W0G/MITE-Building.webp'
   );
   const [bannerTitle, setBannerTitle] = useState('Inspiring Generations');
   const [eventDate, setEventDate] = useState('3rd to 5th Jan 2025');
@@ -143,3 +143,4 @@ export default function Home() {
     </div>
   );
 }
+
