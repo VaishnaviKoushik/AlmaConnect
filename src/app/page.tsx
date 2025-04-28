@@ -11,7 +11,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 
-import banner from '/public/alumnimeet.jpg';
+//import banner from '/public/alumnimeet.jpg';
 
 export default function Home() {
   const [bannerImage, setBannerImage] = useState(
@@ -23,6 +23,9 @@ export default function Home() {
   const [eventDate, setEventDate] = useState('3rd to 5th Jan 2025');
   const [contactInfo, setContactInfo] =
     useState('John Doe - (123) 456-7890 | Jane Smith - (987) 654-3210');
+     const [aboutUsContent, setAboutUsContent] = useState(
+    'Connect. Reminisce. Celebrate. Join us for a memorable alumni gathering!'
+  );
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -120,20 +123,17 @@ export default function Home() {
           </div>
           {/* About Us Section */}
           <section className="mt-8 text-center">
-            <h2 className="text-3xl font-semibold text-primary mb-4">
+             <h2 className="text-3xl font-semibold text-primary mb-4">
               About Us
             </h2>
-            <p className="text-lg text-accent">
-              Connect. Reminisce. Celebrate. Join us for a memorable alumni
-              gathering!
-            </p>
-              <Image
+            <p className="text-lg text-accent">{aboutUsContent}</p>
+           {/*  <Image
                 src={banner}
                 alt="Alumni Meet Banner"
                 width={1200}
                 height={300}
                 className="w-full rounded-lg object-cover shadow-lg mt-8"
-              />
+              /> */}
           </section>
         </section>
 
