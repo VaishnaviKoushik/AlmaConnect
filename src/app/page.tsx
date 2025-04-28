@@ -11,9 +11,13 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 
+// import banner from '/public/alumnimeet.jpg';
+
 export default function Home() {
   const [bannerImage, setBannerImage] = useState(
-    'https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img,w_1922,h_779/https://mite.ac.in/wp-content/uploads/2019/09/mite-home-slider-1.jpg'
+    'https://www.svnit.ac.in/newsvnit/assets/img/bg_image.jpg'
+    //banner
+    //'https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img,w_1922,h_779/https://mite.ac.in/wp-content/uploads/2019/09/mite-home-slider-1.jpg'
   );
   const [bannerTitle, setBannerTitle] = useState('Inspiring Generations');
   const [eventDate, setEventDate] = useState('3rd to 5th Jan 2025');
