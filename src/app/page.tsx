@@ -20,7 +20,7 @@ export default function Home() {
     useState('John Doe - (123) 456-7890 | Jane Smith - (987) 654-3210');
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col">
+    <div className="min-h-screen flex flex-col">
       {/* Navigation Bar */}
       <nav className="bg-white py-4 shadow-md">
         <div className="container mx-auto px-4 flex items-center justify-between">
@@ -41,6 +41,9 @@ export default function Home() {
                 </DropdownMenuItem>
                 <DropdownMenuItem>
                   Homecoming
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  Student Alumni Meet
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
