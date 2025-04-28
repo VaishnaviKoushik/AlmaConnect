@@ -50,6 +50,10 @@ export default function Home() {
     },
   ];
 
+   const [thirdFrameImage, setThirdFrameImage] = useState(
+    'https://via.placeholder.com/1200x400/808080/000000?text=Third+Frame+Image'
+  );
+
   return (
     <div className="min-h-screen flex flex-col">
       {/* Navigation Bar */}
@@ -196,6 +200,18 @@ export default function Home() {
               </div>
             )}
           </section>
+           <section className="mt-8">
+            <div className="relative">
+              <Image
+                src={thirdFrameImage}
+                alt="Third Frame"
+                width={1200}
+                height={400}
+                className="w-full rounded-lg object-cover shadow-lg"
+                style={{ objectPosition: 'top', filter: 'grayscale(100%)' }}
+              />
+            </div>
+          </section>
         </section>
 
         {/* Decorative Elements (Clocks, Castle, Stars) */}
@@ -215,3 +231,4 @@ export default function Home() {
     </div>
   );
 }
+
