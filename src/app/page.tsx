@@ -5,6 +5,12 @@ import {Button} from '@/components/ui/button';
 import {useState} from 'react';
 import {Input} from '@/components/ui/input';
 import {Clock, Castle, Star} from 'lucide-react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 
 export default function Home() {
   const [bannerImage, setBannerImage] = useState('https://picsum.photos/1200/300');
@@ -23,17 +29,21 @@ export default function Home() {
             <Button variant="link" size="sm" className="text-black">
               Home
             </Button>
-            <Button variant="link" size="sm" className="text-black">
-              Events
-              <div className="absolute z-10  bg-white rounded-md shadow-lg overflow-hidden">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
                 <Button variant="link" size="sm" className="text-black">
+                  Events
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="absolute z-10  bg-white rounded-md shadow-lg overflow-hidden">
+                <DropdownMenuItem>
                   Alumni Talks
-                </Button>
-                <Button variant="link" size="sm" className="text-black">
+                </DropdownMenuItem>
+                <DropdownMenuItem>
                   Homecoming
-                </Button>
-              </div>
-            </Button>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
             <Button variant="link" size="sm" className="text-black">
               Initiatives
             </Button>
