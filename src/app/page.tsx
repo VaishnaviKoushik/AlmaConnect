@@ -97,22 +97,7 @@ export default function Home() {
           <div className="mt-4 flex flex-col md:flex-row justify-center items-center gap-4">
             <div>
               <Input
-                type="file"
-                accept="image/*"
-                onChange={e => {
-                  if (e.target.files) {
-                    const file = e.target.files[0];
-                    const reader = new FileReader();
-                    reader.onloadend = () => {
-                      setBannerImage(reader.result as string);
-                    };
-                    reader.readAsDataURL(file);
-                  }
-                }}
-              />
-            </div>
-            <div>
-              <Input
+
                 type="text"
                 placeholder="Banner Title"
                 value={bannerTitle}
@@ -138,6 +123,12 @@ export default function Home() {
         </div>
 
         {/* More Content can go here, e.g., short intro blurb about the event */}
+        <section className="mt-8 text-center">
+          <h2 className="text-3xl font-semibold text-primary mb-4">About Us</h2>
+          <p className="text-lg text-accent">
+            Connect. Reminisce. Celebrate. Join us for a memorable alumni gathering!
+          </p>
+        </section>
       </main>
 
       {/* Footer */}
