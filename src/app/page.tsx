@@ -3,7 +3,6 @@
 import Image from 'next/image';
 import {Button} from '@/components/ui/button';
 import {useState} from 'react';
-import {Input} from '@/components/ui/input';
 import {Clock, Castle, Star} from 'lucide-react';
 import {
   DropdownMenu,
@@ -25,7 +24,7 @@ export default function Home() {
       <nav className="bg-white py-4 shadow-md">
         <div className="container mx-auto px-4 flex items-center justify-between">
           <span className="text-xl font-bold text-black">AlmaConnect</span>
-          <div className="hidden md:flex items-center gap-4">
+          <div className="flex items-center gap-4">
             <Button variant="link" size="sm" className="text-black">
               Home
             </Button>
@@ -67,10 +66,6 @@ export default function Home() {
               Sponsors
             </Button>
           </div>
-          {/* Mobile Navigation (Placeholder) */}
-          <div className="md:hidden">
-            {/* Add mobile navigation later */}
-          </div>
         </div>
       </nav>
 
@@ -86,17 +81,11 @@ export default function Home() {
               height={300}
               className="w-full rounded-lg object-cover shadow-lg"
             />
-            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-              <h1 className="text-4xl font-bold text-primary mb-2">{bannerTitle}</h1>
-              <p className="text-xl text-accent">
-                <strong className="font-extrabold">{eventDate}</strong>
-              </p>
-            </div>
           </div>
           {/* Image and Text Input Section */}
           <div className="mt-4 flex flex-col md:flex-row justify-center items-center gap-4">
             <div>
-              <Input
+              <input
 
                 type="text"
                 placeholder="Banner Title"
@@ -105,7 +94,7 @@ export default function Home() {
               />
             </div>
             <div>
-              <Input
+              <input
                 type="text"
                 placeholder="Event Date"
                 value={eventDate}
