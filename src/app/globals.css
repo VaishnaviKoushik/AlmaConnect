@@ -9,8 +9,8 @@ body {
 
 @layer base {
   :root {
-    --background: 270 40% 12%; /* Deep purple */
-    --foreground: 0 0% 98%; /* Off-white */
+    --background: 0 0% 100%; /* White */
+    --foreground: 270 40% 12%; /* Deep purple */
     --card: 270 40% 12%;
     --card-foreground: 0 0% 98%;
     --popover: 270 40% 12%;
@@ -79,4 +79,5 @@ body {
     @apply bg-background text-foreground;
   }
 }
+
 
