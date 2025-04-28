@@ -32,13 +32,26 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'www.google.com',
         port: '',
-        pathname': '/**',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'sp-ao.shortpixel.ai',
+        port: '',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'mite.ac.in',
+        port: '',
+        pathname: '/**',
       },
     ],
   },
 };
 
 export default nextConfig;
+
 
 
 

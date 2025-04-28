@@ -1,9 +1,9 @@
 'use client';
 
 import Image from 'next/image';
-import { Button } from '@/components/ui/button';
-import { useState } from 'react';
-import { Clock, Castle, Star } from 'lucide-react';
+import {Button} from '@/components/ui/button';
+import {useState} from 'react';
+import {Clock, Castle, Star} from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -108,7 +108,7 @@ export default function Home() {
           <div className="relative">
             <Image
               src={bannerImage}
-              alt="Event Banner"
+              alt="MITE banner"
               width={1200}
               height={300}
               className="w-full rounded-lg object-cover shadow-lg"
