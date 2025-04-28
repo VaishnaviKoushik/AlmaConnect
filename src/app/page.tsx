@@ -12,7 +12,9 @@ import {
 } from '@/components/ui/dropdown-menu';
 
 export default function Home() {
-  const [bannerImage, setBannerImage] = useState('https://picsum.photos/1200/300');
+  const [bannerImage, setBannerImage] = useState(
+    '/assets/img/svnit.jpg'
+  );
   const [bannerTitle, setBannerTitle] = useState('Inspiring Generations');
   const [eventDate, setEventDate] = useState('3rd to 5th Jan 2025');
   const [contactInfo, setContactInfo] =
@@ -30,35 +32,65 @@ export default function Home() {
             </Button>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="link" size="sm" className="text-black" aria-haspopup="menu" aria-expanded="false">
+                <Button
+                  variant="link"
+                  size="sm"
+                  className="text-black"
+                  aria-haspopup="menu"
+                  aria-expanded="false"
+                >
                   Events
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent className="absolute z-10  bg-white rounded-md shadow-lg overflow-hidden">
-                <DropdownMenuItem className="text-black">Alumni Talks</DropdownMenuItem>
-                <DropdownMenuItem className="text-black">Homecoming</DropdownMenuItem>
-                <DropdownMenuItem className="text-black">Student Alumni Meet</DropdownMenuItem>
+                <DropdownMenuItem className="text-black">
+                  Alumni Talks
+                </DropdownMenuItem>
+                <DropdownMenuItem className="text-black">
+                  Homecoming
+                </DropdownMenuItem>
+                <DropdownMenuItem className="text-black">
+                  Student Alumni Meet
+                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="link" size="sm" className="text-black" aria-haspopup="menu" aria-expanded="false">
+                <Button
+                  variant="link"
+                  size="sm"
+                  className="text-black"
+                  aria-haspopup="menu"
+                  aria-expanded="false"
+                >
                   Initiatives
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent className="absolute z-10  bg-white rounded-md shadow-lg overflow-hidden">
-                <DropdownMenuItem className="text-black">Career Guidance</DropdownMenuItem>
-                <DropdownMenuItem className="text-black">Mentor-Mentee</DropdownMenuItem>
+                <DropdownMenuItem className="text-black">
+                  Career Guidance
+                </DropdownMenuItem>
+                <DropdownMenuItem className="text-black">
+                  Mentor-Mentee
+                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="link" size="sm" className="text-black" aria-haspopup="menu" aria-expanded="false">
+                <Button
+                  variant="link"
+                  size="sm"
+                  className="text-black"
+                  aria-haspopup="menu"
+                  aria-expanded="false"
+                >
                   Publications
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent className="absolute z-10  bg-white rounded-md shadow-lg overflow-hidden">
-                <DropdownMenuItem className="text-black">Yearbook</DropdownMenuItem>
+                <DropdownMenuItem className="text-black">
+                  Yearbook
+                </DropdownMenuItem>
                 <DropdownMenuItem className="text-black">Gallery</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -82,26 +114,16 @@ export default function Home() {
               className="w-full rounded-lg object-cover shadow-lg"
             />
           </div>
-          {/* Image and Text Input Section */}
-          <div className="mt-4 flex flex-col md:flex-row justify-center items-center gap-4">
-            <div>
-              <input
-
-                type="text"
-                placeholder="Banner Title"
-                value={bannerTitle}
-                onChange={e => setBannerTitle(e.target.value)}
-              />
-            </div>
-            <div>
-              <input
-                type="text"
-                placeholder="Event Date"
-                value={eventDate}
-                onChange={e => setEventDate(e.target.value)}
-              />
-            </div>
-          </div>
+          {/* About Us Section */}
+          <section className="mt-8 text-center">
+            <h2 className="text-3xl font-semibold text-primary mb-4">
+              About Us
+            </h2>
+            <p className="text-lg text-accent">
+              Connect. Reminisce. Celebrate. Join us for a memorable alumni
+              gathering!
+            </p>
+          </section>
         </section>
 
         {/* Decorative Elements (Clocks, Castle, Stars) */}
@@ -112,12 +134,6 @@ export default function Home() {
         </div>
 
         {/* More Content can go here, e.g., short intro blurb about the event */}
-        <section className="mt-8 text-center">
-          <h2 className="text-3xl font-semibold text-primary mb-4">About Us</h2>
-          <p className="text-lg text-accent">
-            Connect. Reminisce. Celebrate. Join us for a memorable alumni gathering!
-          </p>
-        </section>
       </main>
 
       {/* Footer */}
