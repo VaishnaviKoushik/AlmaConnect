@@ -44,9 +44,17 @@ export default function Home() {
             <Button variant="link" size="sm" className="text-black">
               Initiatives
             </Button>
-            <Button variant="link" size="sm" className="text-black">
-              Publications
-            </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="link" size="sm" className="text-black" aria-haspopup="menu" aria-expanded="false">
+                  Publications
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="absolute z-10  bg-white rounded-md shadow-lg overflow-hidden">
+                <DropdownMenuItem className="text-black">Yearbook</DropdownMenuItem>
+                <DropdownMenuItem className="text-black">Gallery</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
             <Button variant="link" size="sm" className="text-black">
               Sponsors
             </Button>
