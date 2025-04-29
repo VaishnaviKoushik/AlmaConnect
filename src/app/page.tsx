@@ -10,7 +10,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 // Corrected import path for banner image
-import slide2 from '../public/download (1).jfif'; // Import the image
+//import slide2 from '../public/download (1).jfif'; // Import the image
 
 // Define the slideshow component
 const Slideshow = ({images}: {images: string[]}) => {
@@ -73,7 +73,7 @@ export default function Home() {
 
   const slideshowImages = [
     'https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img/https://mite.ac.in/wp-content/uploads/2019/09/mite-home-slider-1.jpg',
-    slide2.src, // Use the imported image
+    '/download (1).jfif', // Use the imported image
   ];
 
   return (
@@ -243,3 +243,4 @@ export default function Home() {
     </div>
   );
 }
+
