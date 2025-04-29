@@ -11,9 +11,6 @@ import {
 } from '@/components/ui/dropdown-menu';
 
 export default function Home() {
-  const [bannerImage, setBannerImage] = useState(
-    'https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img,w_1922,h_779/https://mite.ac.in/wp-content/uploads/2019/09/mite-home-slider-1.jpg'
-  );
   const [contactInfo, setContactInfo] =
     useState('John Doe - (123) 456-7890 | Jane Smith - (987) 654-3210');
   const [aboutUsContent, setAboutUsContent] = useState(
@@ -38,6 +35,8 @@ export default function Home() {
       subtitle: 'For Institute',
       description:
         'Support our institution through development programs and initiatives that enhance our domestic and international stature.',
+      imageUrl:
+        'https://i.ibb.co/DQJvcwv/kalyan-varma-Jgc-Vv-Gg-N-jw-unsplash.jpg',
     },
   ];
 
@@ -124,28 +123,18 @@ export default function Home() {
 
       {/* Main Content */}
       <main className="container mx-auto py-12 flex-grow">
-        {/* Banner Section */}
-        <section className="text-center mb-16">
+        {/* About Us Section */}
+        <section className="mt-8 text-center">
+          <h2 className="text-3xl font-semibold text-primary mb-4">
+            About Us
+          </h2>
+          <p className="text-lg text-accent">{aboutUsContent}</p>
+        </section>
+        {/* Interactive Image Section */}
+        <section className="mt-8">
           <div className="relative">
-            <Image
-              src={bannerImage}
-              alt="MITE banner"
-              width={1200}
-              height={300}
-              className="w-full rounded-lg object-cover shadow-lg"
-            />
-          </div>
-          {/* About Us Section */}
-          <section className="mt-8 text-center">
-            <h2 className="text-3xl font-semibold text-primary mb-4">
-              About Us
-            </h2>
-            <p className="text-lg text-accent">{aboutUsContent}</p>
-          </section>
-          {/* Interactive Image Section */}
-          <section className="mt-8">
-            <div className="relative">
-              <div className="relative">
+            <div className="relative flex">
+              <div className="relative flex">
                 <div className="absolute inset-0 flex">
                   <div
                     className="w-1/2 h-full"
@@ -166,7 +155,7 @@ export default function Home() {
                     }`}
                   >
                     <Image
-                      src={section.imageUrl || ''}
+                      src={section.imageUrl || undefined}
                       alt={section.title}
                       width={1200}
                       height={400}
@@ -201,7 +190,7 @@ export default function Home() {
                 ))}
               </div>
             </div>
-          </section>
+          </div>
         </section>
         {/* More Content can go here, e.g., short intro blurb about the event */}
       </main>
