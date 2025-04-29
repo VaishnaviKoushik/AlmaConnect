@@ -9,6 +9,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import slide2 from '../public/svnit.jpg'; // Import the image
 
 // Define the slideshow component
 const Slideshow = ({images}: {images: string[]}) => {
@@ -71,7 +72,7 @@ export default function Home() {
 
   const slideshowImages = [
     'https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img/https://mite.ac.in/wp-content/uploads/2019/09/mite-home-slider-1.jpg',
-    'https://www.svnit.ac.in/newsvnit/assets/img/bg_image.jpg',
+    slide2.src, // Use the imported image
   ];
 
   return (
@@ -194,7 +195,7 @@ export default function Home() {
                     }`}
                   >
                     <Image
-                      src={section.imageUrl || undefined}
+                      src={section.imageUrl || null}
                       alt={section.title}
                       width={1200}
                       height={400}
