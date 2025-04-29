@@ -10,7 +10,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 // Corrected import path for banner image
-import slide2 from '../public/svnit.jpg'; // Import the image
+import slide2 from '../public/wep.png'; // Import the image
 
 // Define the slideshow component
 const Slideshow = ({images}: {images: string[]}) => {
