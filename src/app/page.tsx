@@ -9,8 +9,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-// Corrected import path for banner image
-import slide2 from '../public/download (1).jfif'; // Import the image
 
 // Define the slideshow component
 const Slideshow = ({images}: {images: string[]}) => {
@@ -21,9 +19,9 @@ const Slideshow = ({images}: {images: string[]}) => {
       setCurrentImageIndex(prevIndex =>
         prevIndex === images.length - 1 ? 0 : prevIndex + 1
       );
-    }, 3000); // Change image every 3 seconds
+    }, 3000);
 
-    return () => clearInterval(timer); // Cleanup on unmount
+    return () => clearInterval(timer);
   }, [images.length]);
 
   return (
@@ -34,7 +32,7 @@ const Slideshow = ({images}: {images: string[]}) => {
         width={1200}
         height={400}
         className="w-full h-auto rounded-lg shadow-lg object-cover"
-        style={{transition: 'opacity 0.5s ease-in-out'}} // Optional fade effect
+        style={{transition: 'opacity 0.5s ease-in-out'}}
         key={currentImageIndex}
       />
     </div>
@@ -42,23 +40,23 @@ const Slideshow = ({images}: {images: string[]}) => {
 };
 
 export default function Home() {
-  const [contactInfo, setContactInfo] =
-    useState('John Doe - (123) 456-7890 | Jane Smith - (987) 654-3210');
+  const [contactInfo, setContactInfo] = useState(
+    'John Doe - (123) 456-7890 | Jane Smith - (987) 654-3210'
+  );
   const [aboutUsContent, setAboutUsContent] = useState(
     'Connect. Reminisce. Celebrate. Join us for a memorable alumni gathering!'
   );
 
-  const [hoveredSection, setHoveredSection] = useState(null);
+  const [hoveredSection, setHoveredSection] = useState<string | null>(null);
 
   const contentSections = [
     {
-      id: 'alumni',
+      id: 'faculty',
       title: 'What We Do',
       subtitle: 'For Alumni',
       description:
         'Reconnect and network with fellow alumni. Explore opportunities for mentorship, collaboration, and lifelong learning.',
-      imageUrl:
-        'https://www.svnit.ac.in/newsvnit/assets/img/bg_image.jpg',
+      imageUrl: '/faculty.jfif',
     },
     {
       id: 'institute',
@@ -66,14 +64,21 @@ export default function Home() {
       subtitle: 'For Institute',
       description:
         'Support our institution through development programs and initiatives that enhance our domestic and international stature.',
-      imageUrl:
-        'https://i.ibb.co/DQJvcwv/kalyan-varma-Jgc-Vv-Gg-N-jw-unsplash.jpg',
+      imageUrl: '/clg.jfi',
+    },
+    {
+      id: 'alumni',
+      title: 'What We Do',
+      subtitle: 'For Students',
+      description:
+        'Support our institution through development programs and initiatives that enhance our domestic and international stature.',
+      imageUrl: '/alumni.jpg',
     },
   ];
 
   const slideshowImages = [
     'https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img/https://mite.ac.in/wp-content/uploads/2019/09/mite-home-slider-1.jpg',
-    slide2, // Use the imported image
+    '/wep.jfif',
   ];
 
   return (
@@ -98,7 +103,7 @@ export default function Home() {
                   Events
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent className="absolute z-10  bg-white rounded-md shadow-lg overflow-hidden">
+              <DropdownMenuContent className="absolute z-10 bg-white rounded-md shadow-lg overflow-hidden">
                 <DropdownMenuItem className="text-black">
                   Alumni Talks
                 </DropdownMenuItem>
@@ -122,7 +127,7 @@ export default function Home() {
                   Initiatives
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent className="absolute z-10  bg-white rounded-md shadow-lg overflow-hidden">
+              <DropdownMenuContent className="absolute z-10 bg-white rounded-md shadow-lg overflow-hidden">
                 <DropdownMenuItem className="text-black">
                   Career Guidance
                 </DropdownMenuItem>
@@ -143,10 +148,8 @@ export default function Home() {
                   Publications
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent className="absolute z-10  bg-white rounded-md shadow-lg overflow-hidden">
-                <DropdownMenuItem className="text-black">
-                  Yearbook
-                </DropdownMenuItem>
+              <DropdownMenuContent className="absolute z-10 bg-white rounded-md shadow-lg overflow-hidden">
+                <DropdownMenuItem className="text-black">Yearbook</DropdownMenuItem>
                 <DropdownMenuItem className="text-black">Gallery</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -166,74 +169,70 @@ export default function Home() {
 
         {/* About Us Section */}
         <section className="mt-8 text-center">
-          <h2 className="text-3xl font-semibold text-primary mb-4">
-            About Us
-          </h2>
+          <h2 className="text-3xl font-semibold text-primary mb-4">About Us</h2>
           <p className="text-lg text-accent">{aboutUsContent}</p>
         </section>
+
         {/* Interactive Image Section */}
         <section className="mt-8">
           <div className="relative">
             <div className="relative flex">
-              <div className="relative flex">
-                <div className="absolute inset-0 flex">
-                  <div
-                    className="w-1/2 h-full"
-                    onMouseEnter={() => setHoveredSection('alumni')}
-                    onMouseLeave={() => setHoveredSection(null)}
-                  />
-                  <div
-                    className="w-1/2 h-full"
-                    onMouseEnter={() => setHoveredSection('institute')}
-                    onMouseLeave={() => setHoveredSection(null)}
-                  />
-                </div>
-                {contentSections.map(section => (
-                  <div
-                    key={section.id}
-                    className={`w-1/2 relative transition-all duration-300 overflow-hidden ${
-                      hoveredSection === section.id ? 'expanded' : 'shrink'
-                    }`}
-                  >
-                    <Image
-                      src={section.imageUrl || null}
-                      alt={section.title}
-                      width={1200}
-                      height={400}
-                      className="w-full h-full object-cover rounded-lg shadow-lg"
-                      style={{
-                        filter: hoveredSection === section.id ? 'none' : 'grayscale(100%)',
-                      }}
-                    />
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      {hoveredSection === section.id ? (
-                        <div className="text-center">
-                          <h3 className="text-xl font-semibold text-primary mb-2">
-                            {section.title}
-                          </h3>
-                          <h4 className="text-lg text-secondary mb-2">
-                            {section.subtitle}
-                          </h4>
-                          <p className="text-accent">{section.description}</p>
-                        </div>
-                      ) : (
-                        <div className="text-center">
-                          <h3 className="text-xl font-semibold text-white mb-2">
-                            {section.title}
-                          </h3>
-                          <h4 className="text-lg text-gray-300 mb-2">
-                            {section.subtitle}
-                          </h4>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                ))}
+              <div className="absolute inset-0 flex">
+                <div
+                  className="w-1/2 h-full"
+                  onMouseEnter={() => setHoveredSection('alumni')}
+                  onMouseLeave={() => setHoveredSection(null)}
+                />
+                <div
+                  className="w-1/2 h-full"
+                  onMouseEnter={() => setHoveredSection('institute')}
+                  onMouseLeave={() => setHoveredSection(null)}
+                />
               </div>
+              {contentSections.map(section => (
+                <div
+                  key={section.id}
+                  className={`w-1/2 relative transition-all duration-300 overflow-hidden ${
+                    hoveredSection === section.id ? 'expanded' : 'shrink'
+                  }`}
+                >
+                  <Image
+                    src={section.imageUrl}
+                    alt={section.title}
+                    width={1200}
+                    height={400}
+                    className="w-full h-full object-cover rounded-lg shadow-lg"
+                    style={{
+                      filter: hoveredSection === section.id ? 'none' : 'grayscale(100%)',
+                    }}
+                  />
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    {hoveredSection === section.id ? (
+                      <div className="text-center">
+                        <h3 className="text-xl font-semibold text-primary mb-2">
+                          {section.title}
+                        </h3>
+                        <h4 className="text-lg text-secondary mb-2">
+                          {section.subtitle}
+                        </h4>
+                        <p className="text-accent">{section.description}</p>
+                      </div>
+                    ) : (
+                      <div className="text-center">
+                        <h3 className="text-xl font-semibold text-white mb-2">
+                          {section.title}
+                        </h3>
+                        <h4 className="text-lg text-gray-300 mb-2">
+                          {section.subtitle}
+                        </h4>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </section>
-        {/* More Content can go here, e.g., short intro blurb about the event */}
       </main>
 
       {/* Footer */}
