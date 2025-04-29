@@ -1,8 +1,8 @@
 'use client';
 
 import Image from 'next/image';
-import {Button} from '@/components/ui/button';
-import {useState, useEffect} from 'react';
+import { Button } from '@/components/ui/button';
+import { useState, useEffect } from 'react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -10,13 +10,16 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 
+// Import the image
+import slide2 from '/download-1.jfif';
+
 // Define the slideshow component
-const Slideshow = ({images}: {images: string[]}) => {
+const Slideshow = ({ images }: { images: string[] }) => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setCurrentImageIndex(prevIndex =>
+      setCurrentImageIndex((prevIndex) =>
         prevIndex === images.length - 1 ? 0 : prevIndex + 1
       );
     }, 3000);
@@ -32,7 +35,7 @@ const Slideshow = ({images}: {images: string[]}) => {
         width={1200}
         height={400}
         className="w-full h-auto rounded-lg shadow-lg object-cover"
-        style={{transition: 'opacity 0.5s ease-in-out'}}
+        style={{ transition: 'opacity 0.5s ease-in-out' }}
         key={currentImageIndex}
       />
     </div>
@@ -78,7 +81,7 @@ export default function Home() {
 
   const slideshowImages = [
     'https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img/https://mite.ac.in/wp-content/uploads/2019/09/mite-home-slider-1.jpg',
-    '/wep.jfif',
+    slide2,
   ];
 
   return (
@@ -189,7 +192,7 @@ export default function Home() {
                   onMouseLeave={() => setHoveredSection(null)}
                 />
               </div>
-              {contentSections.map(section => (
+              {contentSections.map((section) => (
                 <div
                   key={section.id}
                   className={`w-1/2 relative transition-all duration-300 overflow-hidden ${
