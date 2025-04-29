@@ -2,13 +2,42 @@
 
 import Image from 'next/image';
 import {Button} from '@/components/ui/button';
-import {useState} from 'react';
+import {useState, useEffect} from 'react';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+
+// Define the slideshow component
+const Slideshow = ({images}: {images: string[]}) => {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentImageIndex(prevIndex =>
+        prevIndex === images.length - 1 ? 0 : prevIndex + 1
+      );
+    }, 3000); // Change image every 3 seconds
+
+    return () => clearInterval(timer); // Cleanup on unmount
+  }, [images.length]);
+
+  return (
+    <div className="relative">
+      <Image
+        src={images[currentImageIndex]}
+        alt={`Slide ${currentImageIndex + 1}`}
+        width={1200}
+        height={400}
+        className="w-full h-auto rounded-lg shadow-lg object-cover"
+        style={{transition: 'opacity 0.5s ease-in-out'}} // Optional fade effect
+        key={currentImageIndex}
+      />
+    </div>
+  );
+};
 
 export default function Home() {
   const [contactInfo, setContactInfo] =
@@ -38,6 +67,11 @@ export default function Home() {
       imageUrl:
         'https://i.ibb.co/DQJvcwv/kalyan-varma-Jgc-Vv-Gg-N-jw-unsplash.jpg',
     },
+  ];
+
+  const slideshowImages = [
+    'https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img/https://mite.ac.in/wp-content/uploads/2019/09/mite-home-slider-1.jpg',
+    'https://www.svnit.ac.in/newsvnit/assets/img/bg_image.jpg',
   ];
 
   return (
@@ -123,16 +157,11 @@ export default function Home() {
 
       {/* Main Content */}
       <main className="container mx-auto py-12 flex-grow">
-       {/* Banner Image */}
+        {/* Slideshow */}
         <section className="mt-8">
-        <Image
-              src="https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img/https://mite.ac.in/wp-content/uploads/2019/09/mite-home-slider-1.jpg"
-              alt="banner"
-              width={1200}
-              height={400}
-              className="w-full h-auto rounded-lg shadow-lg"
-            />
+          <Slideshow images={slideshowImages} />
         </section>
+
         {/* About Us Section */}
         <section className="mt-8 text-center">
           <h2 className="text-3xl font-semibold text-primary mb-4">
