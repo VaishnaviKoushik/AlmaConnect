@@ -9,6 +9,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+// Corrected import path for banner image
+import bannerImage from '../public/alumnimeet.jpg';
 
 export default function Home() {
   const [contactInfo, setContactInfo] =
@@ -130,6 +132,14 @@ export default function Home() {
           </h2>
           <p className="text-lg text-accent">{aboutUsContent}</p>
         </section>
+        {/* Display banner image */}
+        <Image
+          src={bannerImage}
+          alt="Alumni Meet Banner"
+          width={1200}
+          height={400}
+          className="w-full h-auto rounded-lg shadow-lg mt-8"
+        />
         {/* Interactive Image Section */}
         <section className="mt-8">
           <div className="relative">

@@ -1,10 +1,10 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 body {
   font-family: Arial, Helvetica, sans-serif;
+  background-color: white; /* Adding a default background color */
 }
 
 @layer base {
@@ -79,5 +79,4 @@ body {
     @apply bg-background text-foreground;
   }
 }
-
 
