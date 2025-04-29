@@ -3,22 +3,17 @@
 import Image from 'next/image';
 import {Button} from '@/components/ui/button';
 import {useState} from 'react';
-import {Clock, Castle, Star} from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-//import banner from '../public/alumnimeet.jpg';
 
 export default function Home() {
   const [bannerImage, setBannerImage] = useState(
     'https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img,w_1922,h_779/https://mite.ac.in/wp-content/uploads/2019/09/mite-home-slider-1.jpg'
-    //'https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img,w_1922,h_779/https://mite.ac.in/wp-content/uploads/2019/09/mite-home-slider-1.jpg'
   );
-  const [bannerTitle, setBannerTitle] = useState('Inspiring Generations');
-  const [eventDate, setEventDate] = useState('3rd to 5th Jan 2025');
   const [contactInfo, setContactInfo] =
     useState('John Doe - (123) 456-7890 | Jane Smith - (987) 654-3210');
   const [aboutUsContent, setAboutUsContent] = useState(
@@ -34,6 +29,8 @@ export default function Home() {
       subtitle: 'For Alumni',
       description:
         'Reconnect and network with fellow alumni. Explore opportunities for mentorship, collaboration, and lifelong learning.',
+      imageUrl:
+        'https://www.svnit.ac.in/newsvnit/assets/img/bg_image.jpg',
     },
     {
       id: 'institute',
@@ -42,15 +39,7 @@ export default function Home() {
       description:
         'Support our institution through development programs and initiatives that enhance our domestic and international stature.',
     },
-    {
-      id: 'students',
-      title: 'What We Do',
-      subtitle: 'For Students',
-      description:
-        'Engage with current students through mentorship, career guidance, and collaborative projects, shaping future leaders.',
-    },
   ];
-
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -156,53 +145,64 @@ export default function Home() {
           {/* Interactive Image Section */}
           <section className="mt-8">
             <div className="relative">
-              <Image
-                src="https://i.ibb.co/svmHLTC/Whats-App-Image-2024-07-02-at-12-15-34-PM.jpg"
-                alt="What We Do"
-                width={1200}
-                height={400}
-                className="w-full rounded-lg object-cover shadow-lg"
-                style={{objectPosition: 'top'}}
-              />
-              <div className="absolute inset-0 flex">
-                <div
-                  className="w-1/3 h-full"
-                  onMouseEnter={() => setHoveredSection('alumni')}
-                  onMouseLeave={() => setHoveredSection(null)}
-                />
-                <div
-                  className="w-1/3 h-full"
-                  onMouseEnter={() => setHoveredSection('institute')}
-                  onMouseLeave={() => setHoveredSection(null)}
-                />
-                <div
-                  className="w-1/3 h-full"
-                  onMouseEnter={() => setHoveredSection('students')}
-                  onMouseLeave={() => setHoveredSection(null)}
-                />
+              <div className="relative">
+                <div className="absolute inset-0 flex">
+                  <div
+                    className="w-1/2 h-full"
+                    onMouseEnter={() => setHoveredSection('alumni')}
+                    onMouseLeave={() => setHoveredSection(null)}
+                  />
+                  <div
+                    className="w-1/2 h-full"
+                    onMouseEnter={() => setHoveredSection('institute')}
+                    onMouseLeave={() => setHoveredSection(null)}
+                  />
+                </div>
+                {contentSections.map(section => (
+                  <div
+                    key={section.id}
+                    className={`w-1/2 relative transition-all duration-300 overflow-hidden ${
+                      hoveredSection === section.id ? 'expanded' : 'shrink'
+                    }`}
+                  >
+                    <Image
+                      src={section.imageUrl || ''}
+                      alt={section.title}
+                      width={1200}
+                      height={400}
+                      className="w-full h-full object-cover rounded-lg shadow-lg"
+                      style={{
+                        filter: hoveredSection === section.id ? 'none' : 'grayscale(100%)',
+                      }}
+                    />
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      {hoveredSection === section.id ? (
+                        <div className="text-center">
+                          <h3 className="text-xl font-semibold text-primary mb-2">
+                            {section.title}
+                          </h3>
+                          <h4 className="text-lg text-secondary mb-2">
+                            {section.subtitle}
+                          </h4>
+                          <p className="text-accent">{section.description}</p>
+                        </div>
+                      ) : (
+                        <div className="text-center">
+                          <h3 className="text-xl font-semibold text-white mb-2">
+                            {section.title}
+                          </h3>
+                          <h4 className="text-lg text-gray-300 mb-2">
+                            {section.subtitle}
+                          </h4>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
-
-            {/* Display content based on hovered section */}
-            {hoveredSection && (
-              <div className="mt-4 p-4 rounded-lg shadow-md text-center">
-                <h3 className="text-xl font-semibold text-primary mb-2">
-                  {contentSections.find(section => section.id === hoveredSection)
-                    ?.title}
-                </h3>
-                <h4 className="text-lg text-secondary mb-2">
-                  {contentSections.find(section => section.id === hoveredSection)
-                    ?.subtitle}
-                </h4>
-                <p className="text-accent">
-                  {contentSections.find(section => section.id === hoveredSection)
-                    ?.description}
-                </p>
-              </div>
-            )}
           </section>
         </section>
-
         {/* More Content can go here, e.g., short intro blurb about the event */}
       </main>
 
