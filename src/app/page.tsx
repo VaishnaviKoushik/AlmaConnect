@@ -11,7 +11,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 
 // Import the image
-import slide2 from '/download-1.jfif';
+import slide2 from '/download.jfif';
 
 // Define the slideshow component
 const Slideshow = ({ images }: { images: string[] }) => {
