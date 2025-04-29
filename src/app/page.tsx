@@ -9,6 +9,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+// Corrected import path for banner image
 import slide2 from '../public/svnit.jpg'; // Import the image
 
 // Define the slideshow component
