@@ -10,9 +10,6 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 
-// Import the image
-import slide2 from '../public/download.jfif';
-
 // Define the slideshow component
 const Slideshow = ({ images }: { images: string[] }) => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -81,7 +78,7 @@ export default function Home() {
 
   const slideshowImages = [
     'https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img/https://mite.ac.in/wp-content/uploads/2019/09/mite-home-slider-1.jpg',
-    slide2.src,
+    '/wep.jfif',
   ];
 
   return (
