@@ -10,9 +10,6 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 
-// Import the image
-import slide2 from '/download.jfif';
-
 // Define the slideshow component
 const Slideshow = ({ images }: { images: string[] }) => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -81,7 +78,7 @@ export default function Home() {
 
   const slideshowImages = [
     'https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img/https://mite.ac.in/wp-content/uploads/2019/09/mite-home-slider-1.jpg',
-    slide2,
+    'https://i.ibb.co/QMZDLNN/download.jfif',
   ];
 
   return (
@@ -182,20 +179,25 @@ export default function Home() {
             <div className="relative flex">
               <div className="absolute inset-0 flex">
                 <div
-                  className="w-1/2 h-full"
+                  className="w-1/3 h-full"
                   onMouseEnter={() => setHoveredSection('alumni')}
                   onMouseLeave={() => setHoveredSection(null)}
                 />
                 <div
-                  className="w-1/2 h-full"
+                  className="w-1/3 h-full"
                   onMouseEnter={() => setHoveredSection('institute')}
+                  onMouseLeave={() => setHoveredSection(null)}
+                />
+                 <div
+                  className="w-1/3 h-full"
+                  onMouseEnter={() => setHoveredSection('students')}
                   onMouseLeave={() => setHoveredSection(null)}
                 />
               </div>
               {contentSections.map((section) => (
                 <div
                   key={section.id}
-                  className={`w-1/2 relative transition-all duration-300 overflow-hidden ${
+                  className={`w-1/3 relative transition-all duration-300 overflow-hidden ${
                     hoveredSection === section.id ? 'expanded' : 'shrink'
                   }`}
                 >
