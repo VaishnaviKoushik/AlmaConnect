@@ -85,10 +85,11 @@ export default function Home() {
     },
   ];
 
-  // Ensure these image paths are correct and files exist in the /public folder
+  // Use paths relative to the /public folder for images stored there.
+  // The first image remains an external URL.
   const slideshowImages = [
     'https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img/https://mite.ac.in/wp-content/uploads/2019/09/mite-home-slider-1.jpg',
-    '/wep.jfif', // This should be the image displayed as the second slide
+    '/wep.jfif', // Assumes wep.jfif is now in the public folder
   ];
 
   return (
