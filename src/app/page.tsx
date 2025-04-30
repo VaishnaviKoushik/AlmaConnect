@@ -53,9 +53,7 @@ export default function Home() {
   const [contactInfo, setContactInfo] = useState(
     'Vaishnavi - (123) 456-7890 | Prakruthi - (987) 654-3210'
   );
-  const [aboutUsContent, setAboutUsContent] = useState(
-    'Connect. Reminisce. Celebrate. Join us for a memorable alumni gathering!'
-  );
+  const [aboutUsContent, setAboutUsContent] = useState(''); // Removed the text content
 
   const [hoveredSection, setHoveredSection] = useState<string | null>(null);
 
@@ -183,7 +181,7 @@ export default function Home() {
         {/* About Us Section */}
         <section className="my-8"> {/* Removed text-center */}
           <h2 className="text-3xl font-semibold text-primary mb-4">About Us</h2>
-          <p className="text-lg text-foreground max-w-3xl">{aboutUsContent}</p> {/* Removed mx-auto, changed color */}
+          <p className="text-lg text-foreground max-w-3xl">{aboutUsContent}</p> {/* Removed text content */}
         </section>
 
         {/* Interactive Image Section */}
@@ -246,3 +244,4 @@ export default function Home() {
     </div>
   );
 }
+
