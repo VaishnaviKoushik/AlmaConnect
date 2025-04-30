@@ -73,7 +73,7 @@ export default function Home() {
       subtitle: 'For Institute',
       description:
         'Support our institution through development programs and initiatives that enhance our domestic and international stature.',
-      imageUrl: '/clg.jfi', // Ensure this image exists in /public
+      imageUrl: '/clg.jfif', // Corrected extension, ensure this image exists in /public
     },
      {
       id: 'students', // Ensure this ID is unique and handled if needed
@@ -90,6 +90,7 @@ export default function Home() {
   const slideshowImages = [
     'https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img/https://mite.ac.in/wp-content/uploads/2019/09/mite-home-slider-1.jpg',
     '/wep.jfif', // Assumes wep.jfif is now in the public folder
+    '/download.jfif', // Assumes download.jfif is in the public folder
   ];
 
   return (

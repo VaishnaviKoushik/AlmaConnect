@@ -36,7 +36,7 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'sp-ao.shortpixel.ai',
+        hostname: 'sp-ao.shortpixel.ai', // Added this domain
         port: '',
         pathname: '/**',
       },
@@ -75,15 +75,3 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
-
-
-
-
-
-
-
-
-
-
-
-
