@@ -19,22 +19,31 @@ const Slideshow = ({ images }: { images: string[] }) => {
       setCurrentImageIndex((prevIndex) =>
         prevIndex === images.length - 1 ? 0 : prevIndex + 1
       );
-    }, 3000);
+    }, 3000); // Change image every 3 seconds
 
-    return () => clearInterval(timer);
+    return () => clearInterval(timer); // Cleanup timer on component unmount
   }, [images.length]);
 
+  // Ensure images array is not empty before rendering
+  if (!images || images.length === 0) {
+    return <div>Loading images...</div>; // Or some placeholder
+  }
+
   return (
-    <div className="relative">
-      <Image
-        src={images[currentImageIndex]}
-        alt={`Slide ${currentImageIndex + 1}`}
-        width={1200}
-        height={400}
-        className="w-full h-auto rounded-lg shadow-lg object-cover"
-        style={{ transition: 'opacity 0.5s ease-in-out' }}
-        key={currentImageIndex}
-      />
+    <div className="relative w-full h-96 overflow-hidden rounded-lg shadow-lg"> {/* Added fixed height */}
+      {images.map((src, index) => (
+        <Image
+          key={src} // Use image src as key if unique, or index
+          src={src}
+          alt={`Slide ${index + 1}`}
+          fill // Use fill to cover the container
+          style={{ objectFit: 'cover' }} // Ensure image covers the area
+          className={`absolute top-0 left-0 w-full h-full transition-opacity duration-1000 ease-in-out ${
+            index === currentImageIndex ? 'opacity-100' : 'opacity-0'
+          }`}
+          priority={index === 0} // Prioritize loading the first image
+        />
+      ))}
     </div>
   );
 };
@@ -51,34 +60,35 @@ export default function Home() {
 
   const contentSections = [
     {
-      id: 'faculty',
+      id: 'alumni', // Changed ID to match hover logic
       title: 'What We Do',
       subtitle: 'For Alumni',
       description:
         'Reconnect and network with fellow alumni. Explore opportunities for mentorship, collaboration, and lifelong learning.',
-      imageUrl: '/faculty.jfif',
+      imageUrl: '/faculty.jfif', // Ensure this image exists in /public
     },
     {
-      id: 'institute',
+      id: 'institute', // Changed ID to match hover logic
       title: 'What We Do',
       subtitle: 'For Institute',
       description:
         'Support our institution through development programs and initiatives that enhance our domestic and international stature.',
-      imageUrl: '/clg.jfi',
+      imageUrl: '/clg.jfi', // Ensure this image exists in /public
     },
-    {
-      id: 'alumni',
+     {
+      id: 'students', // Ensure this ID is unique and handled if needed
       title: 'What We Do',
       subtitle: 'For Students',
       description:
-        'Support our institution through development programs and initiatives that enhance our domestic and international stature.',
-      imageUrl: '/alumni.jpg',
+        'Engage with current students through various programs, offering guidance and support for their future careers.',
+      imageUrl: '/alumni.jpg', // Ensure this image exists in /public
     },
   ];
 
+  // Ensure these image paths are correct and files exist in the /public folder
   const slideshowImages = [
     'https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img/https://mite.ac.in/wp-content/uploads/2019/09/mite-home-slider-1.jpg',
-    '/wep.jfif', // Assuming this image exists in the public folder
+    '/wep.jfif', // This should be the image displayed as the second slide
   ];
 
   return (
@@ -103,14 +113,14 @@ export default function Home() {
                   Events
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent className="absolute z-10 bg-white rounded-md shadow-lg overflow-hidden">
-                <DropdownMenuItem className="text-black">
+              <DropdownMenuContent className="absolute z-10 mt-2 w-48 bg-white rounded-md shadow-lg overflow-hidden ring-1 ring-black ring-opacity-5">
+                <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block">
                   Alumni Talks
                 </DropdownMenuItem>
-                <DropdownMenuItem className="text-black">
+                <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block">
                   Homecoming
                 </DropdownMenuItem>
-                <DropdownMenuItem className="text-black">
+                <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block">
                   Student Alumni Meet
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -127,11 +137,11 @@ export default function Home() {
                   Initiatives
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent className="absolute z-10 bg-white rounded-md shadow-lg overflow-hidden">
-                <DropdownMenuItem className="text-black">
+              <DropdownMenuContent className="absolute z-10 mt-2 w-48 bg-white rounded-md shadow-lg overflow-hidden ring-1 ring-black ring-opacity-5">
+                <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block">
                   Career Guidance
                 </DropdownMenuItem>
-                <DropdownMenuItem className="text-black">
+                <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block">
                   Mentor-Mentee
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -148,9 +158,9 @@ export default function Home() {
                   Publications
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent className="absolute z-10 bg-white rounded-md shadow-lg overflow-hidden">
-                <DropdownMenuItem className="text-black">Yearbook</DropdownMenuItem>
-                <DropdownMenuItem className="text-black">Gallery</DropdownMenuItem>
+              <DropdownMenuContent className="absolute z-10 mt-2 w-48 bg-white rounded-md shadow-lg overflow-hidden ring-1 ring-black ring-opacity-5">
+                <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block">Yearbook</DropdownMenuItem>
+                <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block">Gallery</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
             <Button variant="link" size="sm" className="text-black">
@@ -162,101 +172,74 @@ export default function Home() {
 
       {/* Main Content */}
       <main className="container mx-auto py-12 flex-grow">
-        {/* Slideshow */}
-        <section className="mt-8">
+        {/* Slideshow Section */}
+        <section className="mb-12"> {/* Added margin-bottom */}
           <Slideshow images={slideshowImages} />
         </section>
 
         {/* About Us Section */}
-        <section className="mt-8 text-center">
+        <section className="my-8 text-center"> {/* Added vertical margin */}
           <h2 className="text-3xl font-semibold text-primary mb-4">About Us</h2>
-          <p className="text-lg text-accent">{aboutUsContent}</p>
+          <p className="text-lg text-foreground max-w-3xl mx-auto">{aboutUsContent}</p> {/* Changed color, added max-width */}
         </section>
 
         {/* Interactive Image Section */}
-        <section className="mt-8">
-          <div className="relative">
-            <div className="relative flex">
-              <div className="absolute inset-0 flex">
-                <div
-                  className="w-1/2 h-full"
-                  onMouseEnter={() => setHoveredSection('alumni')}
-                  onMouseLeave={() => setHoveredSection(null)}
-                />
-                <div
-                  className="w-1/2 h-full"
-                  onMouseEnter={() => setHoveredSection('institute')}
-                  onMouseLeave={() => setHoveredSection(null)}
-                />
-              </div>
-              {contentSections.map((section) => (
-                <div
-                  key={section.id}
-                  className={`w-1/2 relative transition-all duration-300 overflow-hidden ${
-                    hoveredSection === section.id ? 'expanded' : 'shrink'
+        <section className="mt-12"> {/* Added margin-top */}
+           <h2 className="text-3xl font-semibold text-primary mb-6 text-center">What We Do</h2> {/* Section Title */}
+           <div className="flex flex-row space-x-1 h-96"> {/* Use flex row and specify height */}
+            {contentSections.map((section) => (
+              <div
+                key={section.id}
+                className={`relative transition-all duration-500 ease-in-out overflow-hidden rounded-lg shadow-lg ${
+                  hoveredSection ? (hoveredSection === section.id ? 'flex-grow-[3]' : 'flex-grow-[1]') : 'flex-grow-[1]'
+                }`} // Dynamic flex-grow
+                onMouseEnter={() => setHoveredSection(section.id)}
+                onMouseLeave={() => setHoveredSection(null)}
+                style={{ flexBasis: '33.33%' }} // Initial equal basis
+              >
+                <Image
+                  src={section.imageUrl || '/placeholder.png'} // Fallback image
+                  alt={section.title}
+                  fill // Use fill layout
+                  style={{ objectFit: 'cover' }} // Cover the div area
+                  className={`absolute inset-0 w-full h-full transition-all duration-500 ease-in-out ${
+                    hoveredSection === section.id ? 'filter-none scale-105' : 'filter grayscale scale-100' // Apply grayscale and scale on hover
                   }`}
-                >
-                  <Image
-                    src={section.imageUrl}
-                    alt={section.title}
-                    width={1200}
-                    height={400}
-                    className="w-full h-full object-cover rounded-lg shadow-lg"
-                    style={{
-                      filter: hoveredSection === section.id ? 'none' : 'grayscale(100%)',
-                    }}
-                  />
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    {hoveredSection === section.id ? (
-                      <div className="text-center p-4 bg-black bg-opacity-50 rounded-lg">
-                        <h3 className="text-xl font-semibold text-primary mb-2">
-                          {section.title}
-                        </h3>
-                        <h4 className="text-lg text-secondary mb-2">
-                          {section.subtitle}
-                        </h4>
-                        <p className="text-accent">{section.description}</p>
-                      </div>
-                    ) : (
-                      <div className="text-center p-4 bg-black bg-opacity-50 rounded-lg">
-                        <h3 className="text-xl font-semibold text-white mb-2">
-                          {section.title}
-                        </h3>
-                        <h4 className="text-lg text-gray-300 mb-2">
-                          {section.subtitle}
-                        </h4>
-                      </div>
-                    )}
-                  </div>
+                />
+                <div className={`absolute inset-0 flex flex-col items-center justify-center bg-black bg-opacity-50 p-4 transition-opacity duration-500 ${
+                  hoveredSection === section.id ? 'opacity-100' : 'opacity-0' // Show text only on hover
+                }`}>
+                  <h3 className="text-xl font-semibold text-white mb-2">
+                    {section.title}
+                  </h3>
+                  <h4 className="text-lg text-gray-300 mb-4">
+                    {section.subtitle}
+                  </h4>
+                   {hoveredSection === section.id && ( // Only show description when hovered
+                     <p className="text-gray-200 text-center">{section.description}</p>
+                   )}
                 </div>
-              ))}
-            </div>
+                {/* Always visible titles when not hovered */}
+                 <div className={`absolute inset-0 flex flex-col items-center justify-center p-4 transition-opacity duration-500 ${
+                    hoveredSection ? 'opacity-0' : 'opacity-100' // Show only when NOT hovered
+                 } pointer-events-none`}> {/* Make it non-interactive */}
+                     <h3 className="text-xl font-semibold text-white mb-1 drop-shadow-md">
+                         {section.title}
+                     </h3>
+                     <h4 className="text-lg text-gray-200 drop-shadow-md">
+                         {section.subtitle}
+                     </h4>
+                 </div>
+              </div>
+            ))}
           </div>
         </section>
       </main>
 
       {/* Footer */}
-      <footer className="bg-secondary py-6 text-center">
+      <footer className="bg-gray-800 text-white py-6 text-center"> {/* Changed footer style */}
         <p>{contactInfo}</p>
       </footer>
     </div>
   );
-}
-
-// Added CSS for expanded/shrink effect
-const styles = `
-.expanded {
-  flex-grow: 2; /* Expand more */
-}
-.shrink {
-  flex-grow: 1; /* Shrink less */
-}
-`;
-
-// Inject styles into the head (can be done differently in Next.js, e.g., global CSS or styled-jsx)
-if (typeof window !== 'undefined') {
-  const styleSheet = document.createElement('style');
-  styleSheet.type = 'text/css';
-  styleSheet.innerText = styles;
-  document.head.appendChild(styleSheet);
 }
