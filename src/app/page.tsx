@@ -186,7 +186,7 @@ export default function Home() {
 
         {/* Interactive Image Section */}
         <section className="mt-12"> {/* Added margin-top */}
-           <h2 className="text-3xl font-semibold text-primary mb-6 text-center">What We Do</h2> {/* Section Title */}
+           {/* Removed the "What We Do" heading */}
            <div className="flex flex-row space-x-1 h-96"> {/* Use flex row and specify height */}
             {contentSections.map((section) => (
               <div
@@ -244,4 +244,3 @@ export default function Home() {
     </div>
   );
 }
-
