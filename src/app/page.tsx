@@ -181,9 +181,9 @@ export default function Home() {
         </section>
 
         {/* About Us Section */}
-        <section className="my-8 text-center"> {/* Added vertical margin */}
+        <section className="my-8"> {/* Removed text-center */}
           <h2 className="text-3xl font-semibold text-primary mb-4">About Us</h2>
-          <p className="text-lg text-foreground max-w-3xl mx-auto">{aboutUsContent}</p> {/* Changed color, added max-width */}
+          <p className="text-lg text-foreground max-w-3xl">{aboutUsContent}</p> {/* Removed mx-auto, changed color */}
         </section>
 
         {/* Interactive Image Section */}
