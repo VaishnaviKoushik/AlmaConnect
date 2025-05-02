@@ -63,7 +63,7 @@ export default function Home() {
       subtitle: 'For Alumni',
       description:
         'Reconnect and network with fellow alumni. Explore opportunities for mentorship, collaboration, and lifelong learning.',
-      imageUrl: '', // Removed image URL
+      imageUrl: 'https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img/https://mite.ac.in/wp-content/uploads/2025/03/MBA_Workshop_Business_Spectrum_21_03_2025_2.jpg-scaled.jpg', // Added image URL
     },
     {
       id: 'institute',
