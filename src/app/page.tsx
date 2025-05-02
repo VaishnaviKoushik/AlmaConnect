@@ -124,6 +124,9 @@ export default function Home() {
                 <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block">
                   Student Alumni Meet
                 </DropdownMenuItem>
+                <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block">
+                  Upcoming Events
+                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
             <DropdownMenu>
