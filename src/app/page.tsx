@@ -253,15 +253,23 @@ export default function Home() {
           {/* Events Section */}
           <section className="flex-1">
             <h2 className="text-3xl font-semibold text-primary mb-4">Events</h2>
-            <div className="p-4 border rounded-lg bg-background text-foreground shadow-sm min-h-[200px]"> {/* Kept bg-background */}
+            <div className="p-4 border rounded-lg bg-background text-foreground shadow-sm min-h-[200px] space-y-2"> {/* Kept bg-background and added space-y */}
               <a
                 href="https://mite.ac.in/event/mite-alumni-meet-2025/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-600 hover:underline"
+                className="block text-blue-600 hover:underline"
               >
                 MITE Alumni Meet 2025
               </a>
+               <a
+                 href="https://mite.ac.in/news/technical-talks-alumni-technothon-mite-atm-series-ii-ay-2024-25/"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 className="block text-blue-600 hover:underline"
+               >
+                 Technical Talks - Alumni Technothon (MITE ATM Series II)
+               </a>
             </div>
           </section>
         </div>
@@ -274,3 +282,4 @@ export default function Home() {
     </div>
   );
 }
+
