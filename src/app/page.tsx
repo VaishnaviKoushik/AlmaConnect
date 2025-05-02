@@ -71,15 +71,15 @@ export default function Home() {
       subtitle: 'For Institute',
       description:
         'Support our institution through development programs and initiatives that enhance our domestic and international stature.',
-      imageUrl: '', // Removed image URL
+      imageUrl: 'https://via.placeholder.com/400x300?text=Institute+Image', // Placeholder for Institute
     },
     {
       id: 'alumni',
       title: 'What We Do',
       subtitle: 'For Students',
       description:
-        'Support our institution through development programs and initiatives that enhance our domestic and international stature.',
-      imageUrl: '', // Removed image URL
+        'Engage with current students through mentoring programs, guest lectures, and networking events to foster future success.',
+      imageUrl: 'https://via.placeholder.com/400x300?text=Students+Image', // Placeholder for Students
     },
   ];
 
@@ -196,7 +196,16 @@ export default function Home() {
                 onMouseLeave={() => setHoveredSection(null)}
                 style={{ flexBasis: '33.33%' }} // Initial equal basis
               >
-                {/* Image component removed */}
+                <Image
+                  src={section.imageUrl || 'https://via.placeholder.com/400x300'} // Use placeholder if URL is empty
+                  alt={section.title}
+                  fill // Use fill to cover the container
+                  style={{ objectFit: 'cover' }} // Ensure image covers the container and crops
+                  className={`transition-all duration-500 ease-in-out ${
+                    hoveredSection === section.id ? 'scale-110 brightness-100' : 'grayscale scale-100 brightness-75' // Apply grayscale and zoom effect on hover
+                  }`}
+                  data-ai-hint="alumni event group photo" // Added AI hint for better image suggestions
+                />
                 <div className={`absolute inset-0 flex flex-col items-center justify-center bg-black bg-opacity-50 p-4 transition-opacity duration-500 ${
                   hoveredSection === section.id ? 'opacity-100' : 'opacity-0' // Show text only on hover
                 }`}>
