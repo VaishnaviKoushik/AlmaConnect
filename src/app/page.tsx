@@ -253,7 +253,7 @@ export default function Home() {
           {/* Events Section */}
           <section className="flex-1">
             <h2 className="text-3xl font-semibold text-primary mb-4">Events</h2>
-            <div className="p-4 border rounded-lg bg-card text-card-foreground shadow-sm min-h-[200px]">
+            <div className="p-4 border rounded-lg bg-background text-foreground shadow-sm min-h-[200px]">
               <a
                 href="https://mite.ac.in/event/mite-alumni-meet-2025/"
                 target="_blank"
@@ -274,3 +274,4 @@ export default function Home() {
     </div>
   );
 }
+
