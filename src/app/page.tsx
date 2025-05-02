@@ -42,6 +42,7 @@ const Slideshow = ({ images }: { images: string[] }) => {
             index === currentImageIndex ? 'opacity-100' : 'opacity-0'
           }`}
           priority={index === 0} // Prioritize loading the first image
+          data-ai-hint={index === 0 ? "university campus building" : "group students event"} // Added AI hints
         />
       ))}
     </div>
@@ -63,7 +64,7 @@ export default function Home() {
       subtitle: 'For Alumni',
       description:
         'Reconnect and network with fellow alumni. Explore opportunities for mentorship, collaboration, and lifelong learning.',
-      imageUrl: 'https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img/https://mite.ac.in/wp-content/uploads/2025/03/MBA_Workshop_Business_Spectrum_21_03_2025_2.jpg-scaled.jpg', // Added image URL
+      imageUrl: 'https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img/https://mite.ac.in/wp-content/uploads/2025/03/MBA_Workshop_Business_Spectrum_21_03_2025_2.jpg-scaled.jpg', // Updated image URL
     },
     {
       id: 'institute',
@@ -79,7 +80,7 @@ export default function Home() {
       subtitle: 'For Students',
       description:
         'Engage with current students through mentoring programs, guest lectures, and networking events to foster future success.',
-      imageUrl: 'https://via.placeholder.com/400x300?text=Students+Image', // Placeholder for Students
+      imageUrl: 'https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img,w_360,h_260/https://mite.ac.in/wp-content/uploads/2020/01/03-mite-ite-west-singapore-global-connect-360x260.jpg', // Replaced image URL
     },
   ];
 
@@ -243,4 +244,3 @@ export default function Home() {
     </div>
   );
 }
-
