@@ -71,7 +71,7 @@ export default function Home() {
       subtitle: 'For Institute',
       description:
         'Support our institution through development programs and initiatives that enhance our domestic and international stature.',
-      imageUrl: 'https://via.placeholder.com/400x300?text=Institute+Image', // Placeholder for Institute
+      imageUrl: 'https://static.toiimg.com/thumb/resizemode-4,width-1280,height-720,msid-78278839/78278839.jpg', // Updated image URL
     },
     {
       id: 'alumni',

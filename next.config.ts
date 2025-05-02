@@ -76,6 +76,12 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
+       {
+        protocol: 'https',
+        hostname: 'static.toiimg.com', // Added Times of India image domain
+        port: '',
+        pathname: '/**',
+      },
     ],
   },
 };
