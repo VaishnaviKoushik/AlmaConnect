@@ -63,7 +63,7 @@ export default function Home() {
       subtitle: 'For Alumni',
       description:
         'Reconnect and network with fellow alumni. Explore opportunities for mentorship, collaboration, and lifelong learning.',
-      imageUrl: '/faculty.jfif',
+      imageUrl: '', // Removed image URL
     },
     {
       id: 'institute',
@@ -71,7 +71,7 @@ export default function Home() {
       subtitle: 'For Institute',
       description:
         'Support our institution through development programs and initiatives that enhance our domestic and international stature.',
-      imageUrl: '/clg.jfi',
+      imageUrl: '', // Removed image URL
     },
     {
       id: 'alumni',
@@ -79,7 +79,7 @@ export default function Home() {
       subtitle: 'For Students',
       description:
         'Support our institution through development programs and initiatives that enhance our domestic and international stature.',
-      imageUrl: '/alumni.jpg',
+      imageUrl: '', // Removed image URL
     },
   ];
 
@@ -183,30 +183,20 @@ export default function Home() {
           <p className="text-lg text-foreground max-w-3xl">{aboutUsContent}</p> {/* Removed text content */}
         </section>
 
-        {/* Interactive Image Section */}
+        {/* Interactive Section */}
         <section className="mt-12"> {/* Added margin-top */}
-           {/* Removed the "What We Do" heading */}
            <div className="flex flex-row space-x-1 h-96"> {/* Use flex row and specify height */}
             {contentSections.map((section) => (
               <div
                 key={section.id}
-                className={`relative transition-all duration-500 ease-in-out overflow-hidden rounded-lg shadow-lg ${
+                className={`relative transition-all duration-500 ease-in-out overflow-hidden rounded-lg shadow-lg bg-gray-200 dark:bg-gray-700 ${ // Added background color as placeholder
                   hoveredSection ? (hoveredSection === section.id ? 'flex-grow-[3]' : 'flex-grow-[1]') : 'flex-grow-[1]'
                 }`} // Dynamic flex-grow
                 onMouseEnter={() => setHoveredSection(section.id)}
                 onMouseLeave={() => setHoveredSection(null)}
                 style={{ flexBasis: '33.33%' }} // Initial equal basis
               >
-                <Image
-                  src={section.imageUrl || '/placeholder.png'} // Fallback image
-                  alt={section.title}
-                  fill // Use fill layout
-                  style={{ objectFit: 'cover' }} // Cover the div area
-                  className={`absolute inset-0 w-full h-full transition-all duration-500 ease-in-out ${
-                    hoveredSection === section.id ? 'filter-none scale-105' : 'filter grayscale scale-100' // Apply grayscale and scale on hover
-                  }`}
-                  data-ai-hint={`${section.id} ${section.subtitle}`}
-                />
+                {/* Image component removed */}
                 <div className={`absolute inset-0 flex flex-col items-center justify-center bg-black bg-opacity-50 p-4 transition-opacity duration-500 ${
                   hoveredSection === section.id ? 'opacity-100' : 'opacity-0' // Show text only on hover
                 }`}>
