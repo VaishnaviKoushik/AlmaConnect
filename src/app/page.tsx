@@ -236,11 +236,28 @@ export default function Home() {
           </div>
         </section>
 
-        {/* News and Updates Section */}
-        <section className="mt-12">
-          <h2 className="text-3xl font-semibold text-primary mb-4">News and Updates</h2>
-          {/* Add news content here later */}
-        </section>
+        {/* News and Events Section */}
+        <div className="flex flex-col md:flex-row gap-8 mt-12">
+          {/* News and Updates Section */}
+          <section className="flex-1">
+            <h2 className="text-3xl font-semibold text-primary mb-4">News and Updates</h2>
+            {/* Add news content here later */}
+            <div className="p-4 border rounded-lg bg-card text-card-foreground shadow-sm min-h-[200px]">
+              {/* Placeholder for news items */}
+              <p className="text-muted-foreground">No news available yet.</p>
+            </div>
+          </section>
+
+          {/* Events Section */}
+          <section className="flex-1">
+            <h2 className="text-3xl font-semibold text-primary mb-4">Events</h2>
+            {/* Add events content here later */}
+            <div className="p-4 border rounded-lg bg-card text-card-foreground shadow-sm min-h-[200px]">
+              {/* Placeholder for event items */}
+               <p className="text-muted-foreground">No upcoming events.</p>
+            </div>
+          </section>
+        </div>
       </main>
 
       {/* Footer */}
