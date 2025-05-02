@@ -58,22 +58,31 @@ export default function Home() {
 
   const contentSections = [
     {
-      id: 'alumni', // Changed ID to match hover logic
+      id: 'faculty',
       title: 'What We Do',
       subtitle: 'For Alumni',
       description:
         'Reconnect and network with fellow alumni. Explore opportunities for mentorship, collaboration, and lifelong learning.',
-      imageUrl: '/faculty.jfif', // Ensure this image exists in /public
+      imageUrl: '/faculty.jfif',
     },
     {
-      id: 'institute', // Changed ID to match hover logic
+      id: 'institute',
       title: 'What We Do',
       subtitle: 'For Institute',
       description:
         'Support our institution through development programs and initiatives that enhance our domestic and international stature.',
-      imageUrl: '/clg.jfi', // Corrected extension, ensure this image exists in /public
+      imageUrl: '/clg.jfi',
+    },
+    {
+      id: 'alumni',
+      title: 'What We Do',
+      subtitle: 'For Students',
+      description:
+        'Support our institution through development programs and initiatives that enhance our domestic and international stature.',
+      imageUrl: '/alumni.jpg',
     },
   ];
+
 
   // Use paths relative to the /public folder for images stored there.
   // The first image remains an external URL.
