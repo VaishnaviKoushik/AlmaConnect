@@ -70,6 +70,12 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'i.ytimg.com', // Added YouTube image domain
+        port: '',
+        pathname: '/**',
+      },
     ],
   },
 };

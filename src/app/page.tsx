@@ -71,15 +71,7 @@ export default function Home() {
       subtitle: 'For Institute',
       description:
         'Support our institution through development programs and initiatives that enhance our domestic and international stature.',
-      imageUrl: '/clg.jfif', // Corrected extension, ensure this image exists in /public
-    },
-     {
-      id: 'students', // Ensure this ID is unique and handled if needed
-      title: 'What We Do',
-      subtitle: 'For Students',
-      description:
-        'Engage with current students through various programs, offering guidance and support for their future careers.',
-      imageUrl: '/alumni.jpg', // Ensure this image exists in /public
+      imageUrl: '/clg.jfi', // Corrected extension, ensure this image exists in /public
     },
   ];
 
@@ -87,7 +79,7 @@ export default function Home() {
   // The first image remains an external URL.
   const slideshowImages = [
     'https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img/https://mite.ac.in/wp-content/uploads/2019/09/mite-home-slider-1.jpg',
-    // Removed '/wep.jfif' and '/download.jfif'
+    'https://i.ytimg.com/vi/nxstOPknOSo/maxresdefault.jpg', // Added the new image path
   ];
 
   return (
