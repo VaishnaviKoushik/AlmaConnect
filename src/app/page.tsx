@@ -240,7 +240,6 @@ export default function Home() {
         <section className="mt-12">
           <h2 className="text-3xl font-semibold text-primary mb-4">News and Updates</h2>
           {/* Add news content here later */}
-          <p className="text-lg text-foreground">Latest news will be displayed here.</p>
         </section>
       </main>
 
