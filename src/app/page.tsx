@@ -270,6 +270,16 @@ export default function Home() {
                >
                  Technical Talks - Alumni Technothon (MITE ATM Series II)
                </a>
+               <div className="relative w-full h-48 mt-4"> {/* Adjust height as needed */}
+                <Image
+                  src="https://mite.ac.in/wp-content/uploads/2025/04/Alumni_Technothon_Series_II_25-26-April_2025.jpg"
+                  alt="Alumni Technothon Series II Poster"
+                  layout="fill"
+                  objectFit="contain" // Use 'contain' to show the full poster without cropping
+                  className="rounded-md"
+                  data-ai-hint="event poster workshop"
+                />
+               </div>
             </div>
           </section>
         </div>
@@ -282,4 +292,3 @@ export default function Home() {
     </div>
   );
 }
-
