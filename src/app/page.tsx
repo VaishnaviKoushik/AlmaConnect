@@ -87,8 +87,7 @@ export default function Home() {
   // The first image remains an external URL.
   const slideshowImages = [
     'https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img/https://mite.ac.in/wp-content/uploads/2019/09/mite-home-slider-1.jpg',
-    '/wep.jfif', // Assumes wep.jfif is now in the public folder
-    '/download.jfif', // Assumes download.jfif is in the public folder
+    // Removed '/wep.jfif' and '/download.jfif'
   ];
 
   return (
@@ -205,6 +204,7 @@ export default function Home() {
                   className={`absolute inset-0 w-full h-full transition-all duration-500 ease-in-out ${
                     hoveredSection === section.id ? 'filter-none scale-105' : 'filter grayscale scale-100' // Apply grayscale and scale on hover
                   }`}
+                  data-ai-hint={`${section.id} ${section.subtitle}`}
                 />
                 <div className={`absolute inset-0 flex flex-col items-center justify-center bg-black bg-opacity-50 p-4 transition-opacity duration-500 ${
                   hoveredSection === section.id ? 'opacity-100' : 'opacity-0' // Show text only on hover
