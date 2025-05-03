@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link'; // Import Link
 import { Button } from '@/components/ui/button';
 import { useState, useEffect } from 'react';
 import {
@@ -100,9 +101,11 @@ export default function Home() {
         <div className="container mx-auto px-4 flex items-center justify-between">
           <span className="text-xl font-bold text-black">AlmaConnect</span>
           <div className="flex items-center gap-4">
-            <Button variant="link" size="sm" className="text-black">
-              Home
-            </Button>
+             <Link href="/" passHref>
+              <Button variant="link" size="sm" className="text-black">
+                Home
+              </Button>
+             </Link>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
@@ -143,9 +146,11 @@ export default function Home() {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent className="absolute z-10 mt-2 w-48 bg-white rounded-md shadow-lg overflow-hidden ring-1 ring-black ring-opacity-5">
-                <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block">
-                  Career Guidance
-                </DropdownMenuItem>
+                 <Link href="/initiatives/career-guidance" passHref>
+                  <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block cursor-pointer">
+                    Career Guidance
+                  </DropdownMenuItem>
+                 </Link>
                 <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block">
                   Mentor-Mentee
                 </DropdownMenuItem>
@@ -185,7 +190,7 @@ export default function Home() {
         {/* About Us Section */}
         <section className="my-8 text-center"> {/* Removed text-center */}
           <h2 className="text-3xl font-semibold text-black mb-4">About Us</h2>
-          <p className="text-lg text-foreground max-w-3xl mx-auto">{aboutUsContent}</p> {/* Added mx-auto for center align */}
+          <p className="text-lg text-black max-w-3xl mx-auto">{aboutUsContent}</p> {/* Added mx-auto for center align and changed text color to black */}
         </section>
 
         {/* Interactive Section */}
@@ -245,13 +250,13 @@ export default function Home() {
           <h2 className="text-3xl font-semibold text-black mb-4">News and Updates</h2>
           <div className="p-4 border rounded-lg bg-background text-foreground shadow-sm min-h-[100px]">
             {/* News content will go here */}
-            <p>Latest news will be displayed here.</p>
+
           </div>
         </section>
 
         {/* Events Section */}
         <section className="mt-12">
-          <h2 className="text-3xl font-semibold text-black mb-4">Events</h2>
+          <h2 className="text-3xl font-semibold text-black mb-4 text-center">Events</h2> {/* Centered Events title */}
           <div className="p-4 border rounded-lg bg-background text-foreground shadow-sm min-h-[200px] space-y-4"> {/* Kept bg-background and added space-y-4 */}
             <a
               href="https://mite.ac.in/event/mite-alumni-meet-2025/"
