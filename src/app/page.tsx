@@ -184,7 +184,7 @@ export default function Home() {
 
         {/* About Us Section */}
         <section className="my-8"> {/* Removed text-center */}
-          <h2 className="text-3xl font-semibold text-primary mb-4">About Us</h2>
+          <h2 className="text-3xl font-semibold  mb-4">About Us</h2>
           <p className="text-lg text-foreground max-w-3xl">{aboutUsContent}</p> {/* Removed text content */}
         </section>
 
@@ -242,7 +242,7 @@ export default function Home() {
 
         {/* Events Section */}
         <section className="mt-12">
-          <h2 className="text-3xl font-semibold text-primary mb-4">Events</h2>
+          <h2 className="text-3xl font-semibold  mb-4">Events</h2>
           <div className="p-4 border rounded-lg bg-background text-foreground shadow-sm min-h-[200px] space-y-4"> {/* Kept bg-background and added space-y-4 */}
             <a
               href="https://mite.ac.in/event/mite-alumni-meet-2025/"
