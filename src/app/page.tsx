@@ -185,7 +185,7 @@ export default function Home() {
         {/* About Us Section */}
         <section className="my-8 text-center"> {/* Removed text-center */}
           <h2 className="text-3xl font-semibold text-black mb-4">About Us</h2>
-          <p className="text-lg text-foreground max-w-3xl">{aboutUsContent}</p> {/* Removed text content */}
+          <p className="text-lg text-foreground max-w-3xl mx-auto">{aboutUsContent}</p> {/* Added mx-auto for center align */}
         </section>
 
         {/* Interactive Section */}
@@ -237,6 +237,15 @@ export default function Home() {
                  </div>
               </div>
             ))}
+          </div>
+        </section>
+
+         {/* News and Updates Section */}
+        <section className="mt-12">
+          <h2 className="text-3xl font-semibold text-black mb-4">News and Updates</h2>
+          <div className="p-4 border rounded-lg bg-background text-foreground shadow-sm min-h-[100px]">
+            {/* News content will go here */}
+            <p>Latest news will be displayed here.</p>
           </div>
         </section>
 
