@@ -240,53 +240,41 @@ export default function Home() {
           </div>
         </section>
 
-        {/* News and Events Section */}
-        <div className="flex flex-col md:flex-row gap-8 mt-12">
-          {/* News and Updates Section */}
-          <section className="flex-1">
-            <h2 className="text-3xl font-semibold text-primary mb-4">News and Updates</h2>
-            <div className="p-4 border rounded-lg bg-background text-foreground shadow-sm min-h-[200px]"> {/* Changed bg-card to bg-background and text-card-foreground to text-foreground */}
-              {/* Placeholder for news items */}
-              <p className="text-muted-foreground"></p>
-            </div>
-          </section>
-
-          {/* Events Section */}
-          <section className="flex-1">
-            <h2 className="text-3xl font-semibold text-primary mb-4">Events</h2>
-            <div className="p-4 border rounded-lg bg-background text-foreground shadow-sm min-h-[200px] space-y-4"> {/* Kept bg-background and added space-y-4 */}
-              <a
-                href="https://mite.ac.in/event/mite-alumni-meet-2025/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block text-blue-600 hover:underline"
-              >
-                MITE Alumni Meet 2025
-              </a>
-              <Separator className="my-2" /> {/* Added separator */}
-               <a
-                 href="https://mite.ac.in/news/technical-talks-alumni-technothon-mite-atm-series-ii-ay-2024-25/"
-                 target="_blank"
-                 rel="noopener noreferrer"
-                 className="block text-blue-600 hover:underline"
-               >
-                 Technical Talks - Alumni Technothon (MITE ATM Series II)
-               </a>
-              <Separator className="my-2" /> {/* Added separator */}
-               <div className="relative w-full h-48 mt-4"> {/* Adjust height as needed */}
-                <Image
-                  src="https://mite.ac.in/wp-content/uploads/2025/04/Alumni_Technothon_Series_II_25-26-April_2025.jpg"
-                  alt="Alumni Technothon Series II Poster"
-                  layout="fill"
-                  objectFit="contain" // Use 'contain' to show the full poster without cropping
-                  className="rounded-md"
-                  data-ai-hint="event poster workshop"
-                />
-               </div>
-               {/* No separator needed after the last item */}
-            </div>
-          </section>
-        </div>
+        {/* Events Section */}
+        <section className="mt-12">
+          <h2 className="text-3xl font-semibold text-primary mb-4">Events</h2>
+          <div className="p-4 border rounded-lg bg-background text-foreground shadow-sm min-h-[200px] space-y-4"> {/* Kept bg-background and added space-y-4 */}
+            <a
+              href="https://mite.ac.in/event/mite-alumni-meet-2025/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block text-blue-600 hover:underline"
+            >
+              MITE Alumni Meet 2025
+            </a>
+            <Separator className="my-2" /> {/* Added separator */}
+             <a
+               href="https://mite.ac.in/news/technical-talks-alumni-technothon-mite-atm-series-ii-ay-2024-25/"
+               target="_blank"
+               rel="noopener noreferrer"
+               className="block text-blue-600 hover:underline"
+             >
+               Technical Talks - Alumni Technothon (MITE ATM Series II)
+             </a>
+            <Separator className="my-2" /> {/* Added separator */}
+             <div className="relative w-full h-48 mt-4"> {/* Adjust height as needed */}
+              <Image
+                src="https://mite.ac.in/wp-content/uploads/2025/04/Alumni_Technothon_Series_II_25-26-April_2025.jpg"
+                alt="Alumni Technothon Series II Poster"
+                layout="fill"
+                objectFit="contain" // Use 'contain' to show the full poster without cropping
+                className="rounded-md"
+                data-ai-hint="event poster workshop"
+              />
+             </div>
+             {/* No separator needed after the last item */}
+          </div>
+        </section>
       </main>
 
       {/* Footer */}
