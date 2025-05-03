@@ -241,7 +241,7 @@ export default function Home() {
         </section>
 
          {/* News and Updates Section */}
-        <section className="mt-12">
+        <section className="mt-12 text-center"> {/* Added text-center */}
           <h2 className="text-3xl font-semibold text-black mb-4">News and Updates</h2>
           <div className="p-4 border rounded-lg bg-background text-foreground shadow-sm min-h-[100px]">
             {/* News content will go here */}
