@@ -9,6 +9,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { Separator } from '@/components/ui/separator'; // Import Separator
 
 // Define the slideshow component
 const Slideshow = ({ images }: { images: string[] }) => {
@@ -246,14 +247,14 @@ export default function Home() {
             <h2 className="text-3xl font-semibold text-primary mb-4">News and Updates</h2>
             <div className="p-4 border rounded-lg bg-background text-foreground shadow-sm min-h-[200px]"> {/* Changed bg-card to bg-background and text-card-foreground to text-foreground */}
               {/* Placeholder for news items */}
-              <p className="text-muted-foreground">No news available yet.</p>
+              <p className="text-muted-foreground"></p>
             </div>
           </section>
 
           {/* Events Section */}
           <section className="flex-1">
             <h2 className="text-3xl font-semibold text-primary mb-4">Events</h2>
-            <div className="p-4 border rounded-lg bg-background text-foreground shadow-sm min-h-[200px] space-y-2"> {/* Kept bg-background and added space-y */}
+            <div className="p-4 border rounded-lg bg-background text-foreground shadow-sm min-h-[200px] space-y-4"> {/* Kept bg-background and added space-y-4 */}
               <a
                 href="https://mite.ac.in/event/mite-alumni-meet-2025/"
                 target="_blank"
@@ -262,6 +263,7 @@ export default function Home() {
               >
                 MITE Alumni Meet 2025
               </a>
+              <Separator className="my-2" /> {/* Added separator */}
                <a
                  href="https://mite.ac.in/news/technical-talks-alumni-technothon-mite-atm-series-ii-ay-2024-25/"
                  target="_blank"
@@ -270,6 +272,7 @@ export default function Home() {
                >
                  Technical Talks - Alumni Technothon (MITE ATM Series II)
                </a>
+              <Separator className="my-2" /> {/* Added separator */}
                <div className="relative w-full h-48 mt-4"> {/* Adjust height as needed */}
                 <Image
                   src="https://mite.ac.in/wp-content/uploads/2025/04/Alumni_Technothon_Series_II_25-26-April_2025.jpg"
@@ -280,6 +283,7 @@ export default function Home() {
                   data-ai-hint="event poster workshop"
                 />
                </div>
+               {/* No separator needed after the last item */}
             </div>
           </section>
         </div>
