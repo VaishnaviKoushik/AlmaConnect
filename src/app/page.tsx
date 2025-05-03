@@ -1,4 +1,3 @@
-
 'use client';
 
 import Image from 'next/image';
@@ -82,7 +81,7 @@ export default function Home() {
       subtitle: 'For Students',
       description:
         'Engage with current students through mentoring programs, guest lectures, and networking events to foster future success.',
-      imageUrl: 'https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img,w_360,h_260/https://mite.ac.in/wp-content/uploads/2020/01/03-mite-ite-west-singapore-global-connect-360x260.jpg', // Replaced image URL
+      imageUrl: 'https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img,w_599,h_385/https://mite.ac.in/wp-content/uploads/2017/11/mite-about-core-1.png', // Replaced image URL
     },
   ];
 
