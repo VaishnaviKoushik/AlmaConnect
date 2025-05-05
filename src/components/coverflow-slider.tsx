@@ -15,26 +15,31 @@ const newsItems = [
     id: 1,
     imageUrl: 'https://picsum.photos/400/250?random=1',
     dataAiHint: 'group people meeting',
+    url: 'https://timesofindia.indiatimes.com/education/news/mite-wins-two-best-project-of-the-year-awards-at-state-level-exhibition/articleshow/112601031.cms'
   },
   {
     id: 2,
     imageUrl: 'https://picsum.photos/400/250?random=2',
     dataAiHint: 'mentor student discussion',
+    url: 'https://www.daijiworld.com/news/newsDisplay.aspx?newsID=742848'
   },
   {
     id: 3,
     imageUrl: 'https://picsum.photos/400/250?random=3',
     dataAiHint: 'celebration event donation',
+    url: 'https://mite.ac.in/category/flash-news/'
   },
   {
     id: 4,
     imageUrl: 'https://picsum.photos/400/250?random=4',
     dataAiHint: 'technology presentation speaker',
+    url: 'http://mite.ac.in/'
   },
   {
     id: 5,
     imageUrl: 'https://picsum.photos/400/250?random=5',
     dataAiHint: 'university campus crowd',
+    url: 'https://mite.ac.in/category/flash-news/'
   },
 ];
 
@@ -70,14 +75,16 @@ export default function CoverflowSlider() {
             style={{ width: '300px', height: '200px' }}
           >
             <div className="relative h-full w-full overflow-hidden rounded-2xl shadow-md bg-card">
-              <Image
-                src={item.imageUrl}
-                alt="News Image"
-                fill
-                style={{ objectFit: 'cover' }}
-                loading="lazy"
-                data-ai-hint={item.dataAiHint}
-              />
+              <a href={item.url} target="_blank" rel="noopener noreferrer">
+                <Image
+                  src={item.imageUrl}
+                  alt="News Image"
+                  fill
+                  style={{ objectFit: 'cover' }}
+                  loading="lazy"
+                  data-ai-hint={item.dataAiHint}
+                />
+              </a>
             </div>
           </SwiperSlide>
         ))}
