@@ -1,3 +1,4 @@
+
 'use client';
 
 import Image from 'next/image';
@@ -11,6 +12,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Separator } from '@/components/ui/separator'; // Import Separator
+import CoverflowSlider from '@/components/coverflow-slider'; // Import the new slider
 
 // Define the slideshow component
 const Slideshow = ({ images }: { images: string[] }) => {
@@ -188,7 +190,7 @@ export default function Home() {
         </section>
 
         {/* About Us Section */}
-        <section className="my-8 text-center"> {/* Removed text-center */}
+        <section className="my-8 text-center"> {/* Centered About Us */}
           <h2 className="text-3xl font-semibold text-black mb-4">About Us</h2>
           <p className="text-lg text-black max-w-3xl mx-auto">{aboutUsContent}</p> {/* Added mx-auto for center align and changed text color to black */}
         </section>
@@ -248,9 +250,8 @@ export default function Home() {
          {/* News and Updates Section */}
         <section className="mt-12 text-center"> {/* Added text-center */}
           <h2 className="text-3xl font-semibold text-black mb-4">News and Updates</h2>
-          <div className="p-4 border rounded-lg bg-background text-foreground shadow-sm min-h-[100px]">
-            {/* News content will go here */}
-
+          <div className="p-4 border rounded-lg bg-background text-foreground shadow-sm">
+             <CoverflowSlider /> {/* Use the coverflow slider here */}
           </div>
         </section>
 
@@ -298,3 +299,4 @@ export default function Home() {
     </div>
   );
 }
+
