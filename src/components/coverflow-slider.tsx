@@ -13,32 +13,31 @@ import 'swiper/css/navigation';
 const newsItems = [
   {
     id: 1,
-    imageUrl: 'https://picsum.photos/400/250?random=1', // Keep placeholder, original URL might be specific size
+    imageUrl: '/images/news1.jpg', // Updated image path
     dataAiHint: 'group people meeting',
     url: 'https://timesofindia.indiatimes.com/education/news/mite-wins-two-best-project-of-the-year-awards-at-state-level-exhibition/articleshow/112601031.cms',
   },
   {
     id: 2,
-    // imageUrl: 'https://www.daijiworld.com/images/news/news1_122020101704.jpg', // Placeholder as original URL is HTML page
-    imageUrl: 'https://picsum.photos/400/250?random=2',
+    imageUrl: '/images/news2.jpg', // Updated image path
     dataAiHint: 'mentor student discussion',
     url: 'https://www.daijiworld.com/news/newsDisplay.aspx?newsID=742848',
   },
   {
     id: 3,
-    imageUrl: 'https://mite.ac.in/wp-content/uploads/2024/08/Flash-News-1.jpg',
+    imageUrl: '/images/news3.jpg', // Updated image path
     dataAiHint: 'celebration event donation',
     url: 'https://mite.ac.in/category/flash-news/',
   },
   {
     id: 4,
-    imageUrl: 'https://mite.ac.in/wp-content/uploads/2024/08/Flash-News-2.jpg',
+    imageUrl: '/images/news4.jpg', // Updated image path
     dataAiHint: 'technology presentation speaker',
     url: 'http://mite.ac.in/',
   },
   {
     id: 5,
-    imageUrl: 'https://mite.ac.in/wp-content/uploads/2024/08/Flash-News-3.jpg',
+    imageUrl: '/images/news5.jpg', // Updated image path
     dataAiHint: 'university campus crowd',
     url: 'https://mite.ac.in/category/flash-news/',
   },
