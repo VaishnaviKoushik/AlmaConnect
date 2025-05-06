@@ -82,6 +82,18 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
+      { // Added for the new news items
+        protocol: 'https',
+        hostname: 'timesofindia.indiatimes.com',
+        port: '',
+        pathname: '/**',
+      },
+      { // Added for the new news items
+        protocol: 'https',
+        hostname: 'www.daijiworld.com',
+        port: '',
+        pathname: '/**',
+      },
     ],
   },
 };
