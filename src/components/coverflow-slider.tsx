@@ -13,36 +13,35 @@ import 'swiper/css/navigation';
 const newsItems = [
   {
     id: 1,
-    imageUrl: '/images/news1.jpg', // Updated image path
+    imageUrl: '/images/news1.jpg',
     dataAiHint: 'group people meeting',
     url: 'https://timesofindia.indiatimes.com/education/news/mite-wins-two-best-project-of-the-year-awards-at-state-level-exhibition/articleshow/112601031.cms',
   },
   {
     id: 2,
-    imageUrl: '/images/news2.jpg', // Updated image path
+    imageUrl: '/images/news2.jpg',
     dataAiHint: 'mentor student discussion',
     url: 'https://www.daijiworld.com/news/newsDisplay.aspx?newsID=742848',
   },
   {
     id: 3,
-    imageUrl: '/images/news3.jpg', // Updated image path
+    imageUrl: '/images/news3.jpg',
     dataAiHint: 'celebration event donation',
     url: 'https://mite.ac.in/category/flash-news/',
   },
   {
     id: 4,
-    imageUrl: '/images/news4.jpg', // Updated image path
+    imageUrl: '/images/news4.jpg',
     dataAiHint: 'technology presentation speaker',
     url: 'http://mite.ac.in/',
   },
   {
     id: 5,
-    imageUrl: '/images/news5.jpg', // Updated image path
+    imageUrl: '/images/news5.jpg',
     dataAiHint: 'university campus crowd',
     url: 'https://mite.ac.in/category/flash-news/',
   },
 ];
-
 
 export default function CoverflowSlider() {
   return (
