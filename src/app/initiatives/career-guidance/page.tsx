@@ -9,6 +9,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
+import Link from 'next/link';
 
 const CareerGuidancePage = () => {
   const [activeSection, setActiveSection] = useState<string | null>(null);
