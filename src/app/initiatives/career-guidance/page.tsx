@@ -10,6 +10,38 @@ import {
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import Link from 'next/link';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { EffectCards, Pagination, Navigation, EffectCoverflow } from 'swiper/modules'; // Import EffectCards
+
+// Import Swiper styles
+import 'swiper/css';
+import 'swiper/css/effect-cards'; // Import EffectCards styles
+import 'swiper/css/pagination';
+import 'swiper/css/navigation';
+import 'swiper/css/effect-coverflow'; // Ensure coverflow styles are also imported if used elsewhere
+
+
+const higherEducationData = [
+  { id: 1, imageUrl: 'https://picsum.photos/300/400?random=10', dataAiHint: 'university campus' },
+  { id: 2, imageUrl: 'https://picsum.photos/300/400?random=11', dataAiHint: 'graduation ceremony' },
+  { id: 3, imageUrl: 'https://picsum.photos/300/400?random=12', dataAiHint: 'research lab' },
+  { id: 4, imageUrl: 'https://picsum.photos/300/400?random=13', dataAiHint: 'student study' },
+  { id: 5, imageUrl: 'https://picsum.photos/300/400?random=14', dataAiHint: 'lecture hall' },
+];
+
+const startersData = [
+  { id: 1, imageUrl: 'https://picsum.photos/600/400?random=1', dataAiHint: 'startup office' },
+  { id: 2, imageUrl: 'https://picsum.photos/600/400?random=2', dataAiHint: 'team meeting' },
+  { id: 3, imageUrl: 'https://picsum.photos/600/400?random=3', dataAiHint: 'business plan' },
+  { id: 4, imageUrl: 'https://picsum.photos/600/400?random=4', dataAiHint: 'coding screen' },
+  { id: 5, imageUrl: 'https://picsum.photos/600/400?random=5', dataAiHint: 'product launch' },
+   { id: 6, imageUrl: 'https://picsum.photos/600/400?random=6', dataAiHint: 'presentation board' },
+  { id: 7, imageUrl: 'https://picsum.photos/600/400?random=7', dataAiHint: 'networking event' },
+  { id: 8, imageUrl: 'https://picsum.photos/600/400?random=8', dataAiHint: 'coffee break' },
+  { id: 9, imageUrl: 'https://picsum.photos/600/400?random=9', dataAiHint: 'office workspace' },
+  { id: 10, imageUrl: 'https://picsum.photos/600/400?random=10', dataAiHint: 'laptop desk' },
+];
+
 
 const CareerGuidancePage = () => {
   const [activeSection, setActiveSection] = useState<string | null>(null);
@@ -38,6 +70,41 @@ const CareerGuidancePage = () => {
   };
 
   useEffect(() => {
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.5, // Trigger when 50% of the section is visible
+    };
+
+    const observerCallback = (entries: IntersectionObserverEntry[]) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          if (entry.target === higherEducationRef.current) {
+            setActiveSection('higherEducation');
+          } else if (entry.target === startersRef.current) {
+            setActiveSection('starters');
+          } else if (entry.target === jobsInternshipsRef.current) {
+            setActiveSection('jobsInternships');
+          }
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(observerCallback, observerOptions);
+
+    if (higherEducationRef.current) observer.observe(higherEducationRef.current);
+    if (startersRef.current) observer.observe(startersRef.current);
+    if (jobsInternshipsRef.current) observer.observe(jobsInternshipsRef.current);
+
+    return () => {
+      if (higherEducationRef.current) observer.unobserve(higherEducationRef.current);
+      if (startersRef.current) observer.unobserve(startersRef.current);
+      if (jobsInternshipsRef.current) observer.unobserve(jobsInternshipsRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    // If a section is explicitly selected via dropdown, scroll to it
     if (activeSection) {
       let ref;
       switch (activeSection) {
@@ -54,37 +121,41 @@ const CareerGuidancePage = () => {
           return;
       }
 
-      ref.current?.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
-      });
+      // Check if the element is already sufficiently in view to avoid unnecessary scrolls
+      const rect = ref.current?.getBoundingClientRect();
+      const isVisible = rect && rect.top >= 0 && rect.bottom <= window.innerHeight;
+
+      if (!isVisible) {
+        ref.current?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start', // Scroll to the top of the section
+        });
+      }
     }
-  }, [activeSection]);
+  }, [activeSection]); // Rerun effect when activeSection changes
 
   const jobsInternshipRows = [
     [
-      { title: 'Software Engineer', company: 'Tech Inc.' ,dataAiHint: 'software engineers' },
-      { title: 'Marketing Intern', company: 'Ad Agency',dataAiHint: 'marketing internship' },
+      { title: 'Software Engineer', company: 'Tech Inc.', dataAiHint: 'software engineers' },
+      { title: 'Marketing Intern', company: 'Ad Agency', dataAiHint: 'marketing internship' },
     ],
     [
-      { title: 'Data Analyst', company: 'Analytics Co.',dataAiHint: 'data analysts' },
-      { title: 'Web Designer', company: 'Design Studio',dataAiHint: 'web designers' },
+      { title: 'Data Analyst', company: 'Analytics Co.', dataAiHint: 'data analysts' },
+      { title: 'Web Designer', company: 'Design Studio', dataAiHint: 'web designers' },
     ],
     [
-      { title: 'Project Manager', company: 'Global Corp',dataAiHint: 'project management' },
-      { title: 'Research Assistant', company: 'Research Lab',dataAiHint: 'research assistants' },
+      { title: 'Project Manager', company: 'Global Corp', dataAiHint: 'project management' },
+      { title: 'Research Assistant', company: 'Research Lab', dataAiHint: 'research assistants' },
     ],
   ];
 
   return (
-    <div className="container mx-auto py-12">
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-4xl font-bold underline text-primary">Career Guidance</h1> {/* Changed text color to primary */}
+    <div className="container mx-auto py-12 px-4"> {/* Added horizontal padding */}
+      <div className="flex items-center justify-between mb-8"> {/* Increased bottom margin */}
+        <h1 className="text-4xl font-bold underline text-primary">Career Guidance</h1>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="outline">
-              Sections
-            </Button>
+            <Button variant="outline">Sections</Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuItem onSelect={() => scrollToSection('higherEducation')}>
@@ -101,32 +172,99 @@ const CareerGuidancePage = () => {
       </div>
 
       {/* Higher Education Section */}
-      <section ref={higherEducationRef} className="mb-12">
-        <h2 className="text-2xl font-semibold mb-4 text-center">Higher Education</h2> {/* Added text-center */}
-        {/* Removed image mapping */}
-        <p className="text-center text-muted-foreground">Content for Higher Education section.</p>
+      <section ref={higherEducationRef} className="mb-16 scroll-mt-20"> {/* Increased bottom margin and scroll margin top */}
+        <h2 className="text-3xl font-semibold mb-6 text-center">Higher Education</h2> {/* Increased font size and bottom margin */}
+         <div className="flex justify-center">
+          <Swiper
+            effect={'cards'}
+            grabCursor={true}
+            modules={[EffectCards]}
+            className="mySwiper w-[300px] h-[400px]" // Set fixed width and height for the cards effect
+          >
+            {higherEducationData.map((item) => (
+              <SwiperSlide key={item.id} className="rounded-lg overflow-hidden shadow-lg">
+                <div className="relative h-full w-full bg-card">
+                   <Image
+                    src={item.imageUrl}
+                    alt={`Higher Ed ${item.id}`}
+                    fill
+                    style={{ objectFit: 'cover' }}
+                    data-ai-hint={item.dataAiHint}
+                    className="rounded-lg"
+                  />
+                </div>
+              </SwiperSlide>
+            ))}
+          </Swiper>
+         </div>
       </section>
 
       {/* Starters Section */}
-      <section ref={startersRef} className="mb-12">
-        <h2 className="text-2xl font-semibold mb-4 text-center">Starters</h2> {/* Added text-center */}
-        {/* Removed image mapping */}
-        <p className="text-center text-muted-foreground">Content for Starters section.</p>
+      <section ref={startersRef} className="mb-16 scroll-mt-20"> {/* Increased bottom margin and scroll margin top */}
+        <h2 className="text-3xl font-semibold mb-6 text-center">Starters</h2> {/* Increased font size and bottom margin */}
+         <div className="w-full px-4 py-8">
+           <Swiper
+             effect="coverflow"
+             grabCursor={true}
+             centeredSlides={true}
+             loop={true}
+             slidesPerView={'auto'} // Adjust based on desired look
+             coverflowEffect={{
+               rotate: 50,
+               stretch: 0,
+               depth: 100,
+               modifier: 1,
+               slideShadows: true,
+             }}
+             pagination={{ clickable: true }}
+             navigation={true}
+             modules={[EffectCoverflow, Pagination, Navigation]}
+             className="mySwiper w-full pt-4 pb-12"
+              style={{
+                // @ts-ignore Provide fallback or ensure types allow custom props
+                '--swiper-navigation-color': 'hsl(var(--primary))',
+                '--swiper-pagination-color': 'hsl(var(--primary))',
+                width: '100%', // Ensure swiper takes full width
+              }}
+           >
+             {startersData.map((item) => (
+               <SwiperSlide key={item.id} style={{ width: '300px', height: '200px' }}>
+                 <div className="relative h-full w-full overflow-hidden rounded-2xl shadow-md bg-card">
+                   <Image
+                     src={item.imageUrl}
+                     alt={`Starter ${item.id}`}
+                     fill
+                     style={{ objectFit: 'cover' }}
+                     loading="lazy"
+                     data-ai-hint={item.dataAiHint}
+                   />
+                 </div>
+               </SwiperSlide>
+             ))}
+           </Swiper>
+         </div>
       </section>
 
       {/* Jobs/Internships Section */}
-      <section ref={jobsInternshipsRef} className="mb-12">
-        <h2 className="text-2xl font-semibold mb-4 text-center">Jobs/Internships</h2> {/* Added text-center */}
-        <div className="grid grid-cols-2 gap-4">
-          {jobsInternshipRows.map((row, rowIndex) => (
-            <React.Fragment key={rowIndex}>
-              {row.map((item, itemIndex) => (
-                <div key={itemIndex} className="p-4 rounded-md shadow-md bg-card text-card-foreground"> {/* Added background and text color for visibility */}
-                  <h3 className="text-lg font-semibold">{item.title}</h3>
-                  <p className="text-muted-foreground">{item.company}</p>
-                </div>
-              ))}
-            </React.Fragment>
+      <section ref={jobsInternshipsRef} className="mb-12 scroll-mt-20"> {/* Increased scroll margin top */}
+        <h2 className="text-3xl font-semibold mb-6 text-center">Jobs/Internships</h2> {/* Increased font size and bottom margin */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6"> {/* Adjusted gap */}
+          {jobsInternshipRows.flat().map((item, index) => ( // Flatten array for easier mapping
+            <div key={index} className="p-4 rounded-lg shadow-md bg-card text-card-foreground hover:shadow-xl transition-shadow duration-300"> {/* Added hover effect */}
+              <h3 className="text-lg font-semibold mb-1">{item.title}</h3> {/* Adjusted margin */}
+              <p className="text-muted-foreground">{item.company}</p>
+              {/* Optional: Add placeholder image */}
+              <div className="mt-3 h-32 bg-muted rounded flex items-center justify-center">
+                 <Image
+                   src={`https://picsum.photos/300/150?random=${20 + index}`}
+                   alt={`${item.title} at ${item.company}`}
+                   width={300}
+                   height={150}
+                   className="rounded object-cover"
+                   data-ai-hint={item.dataAiHint}
+                 />
+              </div>
+            </div>
           ))}
         </div>
       </section>
