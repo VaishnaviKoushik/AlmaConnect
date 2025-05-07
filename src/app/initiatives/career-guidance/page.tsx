@@ -91,7 +91,7 @@ const CareerGuidancePage = () => {
   return (
     <div className="container mx-auto py-12">
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-3xl font-bold">Career Guidance</h1>
+        <h1 className="text-4xl font-bold">Career Guidance</h1> {/* Increased font size */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline">
