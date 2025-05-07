@@ -37,7 +37,7 @@ const newsItems = [
   },
   {
     id: 5,
-    imageUrl: '/images/news5.jpg',
+    imageUrl: 'https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img,w_1200,h_600/https://mite.ac.in/wp-content/uploads/2021/06/Anveshna_2020-1200x600.jpg',
     dataAiHint: 'university campus crowd',
     url: 'https://mite.ac.in/awards-and-achievements/',
   },
