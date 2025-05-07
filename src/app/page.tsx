@@ -2,19 +2,19 @@
 
 import Image from 'next/image';
 import Link from 'next/link'; // Import Link
-import {Button} from '@/components/ui/button';
-import {useState, useEffect} from 'react';
+import { Button } from '@/components/ui/button';
+import { useState, useEffect } from 'react';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import {Separator} from '@/components/ui/separator'; // Import Separator
+import { Separator } from '@/components/ui/separator'; // Import Separator
 import CoverflowSlider from '@/components/coverflow-slider'; // Import the new slider
 
 // Define the slideshow component
-const Slideshow = ({images}: {images: string[]}) => {
+const Slideshow = ({ images }: { images: string[] }) => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   useEffect(() => {
@@ -41,7 +41,7 @@ const Slideshow = ({images}: {images: string[]}) => {
           src={src}
           alt={`Slide ${index + 1}`}
           fill // Use fill to cover the container
-          style={{objectFit: 'cover'}} // Ensure image covers the area
+          style={{ objectFit: 'cover' }} // Ensure image covers the area
           className={`absolute top-0 left-0 w-full h-full transition-opacity duration-1000 ease-in-out ${
             index === currentImageIndex ? 'opacity-100' : 'opacity-0'
           }`}
@@ -233,13 +233,13 @@ export default function Home() {
                 }`} // Dynamic flex-grow
                 onMouseEnter={() => setHoveredSection(section.id)}
                 onMouseLeave={() => setHoveredSection(null)}
-                style={{flexBasis: '33.33%'}} // Initial equal basis
+                style={{ flexBasis: '33.33%' }} // Initial equal basis
               >
                 <Image
                   src={section.imageUrl || 'https://via.placeholder.com/400x300'} // Use placeholder if URL is empty
                   alt={section.title}
                   fill // Use fill to cover the container
-                  style={{objectFit: 'cover'}} // Ensure image covers the container and crops
+                  style={{ objectFit: 'cover' }} // Ensure image covers the container and crops
                   className={`transition-all duration-500 ease-in-out ${
                     hoveredSection === section.id
                       ? 'scale-110 brightness-100'
