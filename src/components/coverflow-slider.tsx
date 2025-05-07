@@ -31,7 +31,7 @@ const newsItems = [
   },
   {
     id: 4,
-    imageUrl: '/images/news4.jpg',
+    imageUrl: 'https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img,w_1024/https://mite.ac.in/wp-content/uploads/2025/04/Mech_Dept_Student_3rdPrice_DrAIT-1024x713.jpg',
     dataAiHint: 'technology presentation speaker',
     url: 'https://mite.ac.in/awards-and-achievements/',
   },
