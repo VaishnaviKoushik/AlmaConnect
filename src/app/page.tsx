@@ -206,7 +206,7 @@ export default function Home() {
         {/* About Us Section */}
         <section className="my-8 text-center">
           {/* Centered About Us */}
-          <h2 className="text-3xl font-semibold text-black mb-4">
+          <h2 className="text-4xl font-semibold text-black mb-4">
             About Us
           </h2>
           <p className="text-lg text-black max-w-3xl mx-auto">
@@ -286,7 +286,7 @@ export default function Home() {
         {/* News and Updates Section */}
         <section className="mt-12 text-center">
           {/* Added text-center */}
-          <h2 className="text-3xl font-semibold text-black mb-4">
+          <h2 className="text-4xl font-semibold text-black mb-4">
             News and Updates
           </h2>
           <div className="p-4 border rounded-lg bg-background text-foreground shadow-sm">
@@ -304,4 +304,3 @@ export default function Home() {
     </div>
   );
 }
-
