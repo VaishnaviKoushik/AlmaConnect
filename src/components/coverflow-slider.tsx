@@ -13,7 +13,7 @@ import 'swiper/css/navigation';
 const newsItems = [
   {
     id: 1,
-    imageUrl: '/images/news1.jpg',
+    imageUrl: 'https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img,w_1200,h_600/https://mite.ac.in/wp-content/uploads/2025/03/MITE_MECH_Anveshana_II_2024-25_3_MAR_2025-1200x600.jpg',
     dataAiHint: 'group people meeting',
     url: 'https://www.instagram.com/p/DEjUhQcMW-r/',
   },
@@ -92,4 +92,3 @@ export default function CoverflowSlider() {
     </div>
   );
 }
-
