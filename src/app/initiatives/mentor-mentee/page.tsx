@@ -1,12 +1,86 @@
 'use client';
 
 import React from 'react';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
+import Image from 'next/image';
+
+// Sample data for mentor/mentee cards
+const cardData = [
+  {
+    id: 1,
+    title: 'Find Your Mentor',
+    description: 'Connect with experienced alumni who can guide your career path.',
+    imageUrl: 'https://picsum.photos/400/250?random=21',
+    dataAiHint: 'mentor meeting discussion',
+  },
+  {
+    id: 2,
+    title: 'Become a Mentor',
+    description: 'Share your knowledge and experience with current students.',
+    imageUrl: 'https://picsum.photos/400/250?random=22',
+    dataAiHint: 'person teaching presentation',
+  },
+  {
+    id: 3,
+    title: 'Program Benefits',
+    description: 'Learn about the advantages of participating in the program.',
+    imageUrl: 'https://picsum.photos/400/250?random=23',
+    dataAiHint: 'group discussion collaboration',
+  },
+   {
+    id: 4,
+    title: 'Success Stories',
+    description: 'Read about positive experiences from past participants.',
+    imageUrl: 'https://picsum.photos/400/250?random=24',
+    dataAiHint: 'people shaking hands',
+  },
+   {
+    id: 5,
+    title: 'How to Join',
+    description: 'Find out the steps to get involved as a mentor or mentee.',
+    imageUrl: 'https://picsum.photos/400/250?random=25',
+    dataAiHint: 'checklist application form',
+  },
+   {
+    id: 6,
+    title: 'Upcoming Events',
+    description: 'Stay updated on networking and program-related events.',
+    imageUrl: 'https://picsum.photos/400/250?random=26',
+    dataAiHint: 'calendar event schedule',
+  },
+];
+
 
 export default function MentorMenteePage() {
   return (
-    <div className="container mx-auto py-12">
-      <h1 className="text-3xl font-bold mb-6">Mentor-Mentee Program</h1>
-      {/* Add Mentor-Mentee program content here */}
+    <div className="container mx-auto py-12 px-4">
+      <h1 className="text-3xl font-bold mb-8 text-center text-primary underline">Mentor-Mentee Program</h1>
+
+       {/* Effect Cards Section */}
+       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+         {cardData.map((card) => (
+           <Card key={card.id} className="hover:shadow-xl transition-shadow duration-300 flex flex-col">
+             <CardHeader>
+               <CardTitle>{card.title}</CardTitle>
+               <CardDescription>{card.description}</CardDescription>
+             </CardHeader>
+             <CardContent className="flex-grow flex flex-col justify-between">
+                <div className="relative w-full h-48 mb-4 rounded-lg overflow-hidden">
+                 <Image
+                   src={card.imageUrl}
+                   alt={card.title}
+                   fill
+                   style={{ objectFit: 'cover' }}
+                   className="rounded-lg"
+                   data-ai-hint={card.dataAiHint}
+                   loading="lazy"
+                 />
+               </div>
+                {/* Optionally add more content or actions here */}
+             </CardContent>
+           </Card>
+         ))}
+       </div>
     </div>
   );
 }
