@@ -61,18 +61,6 @@ const CareerGuidancePage = () => {
     }
   }, [activeSection]);
 
-  const higherEducationImages = [
-    { src: 'https://picsum.photos/400/300?random=6', alt: 'Higher Education 1', caption: 'Caption for Higher Education 1',dataAiHint: 'university campus' },
-    { src: 'https://picsum.photos/400/300?random=7', alt: 'Higher Education 2', caption: 'Caption for Higher Education 2',dataAiHint: 'students graduation' },
-    { src: 'https://picsum.photos/400/300?random=8', alt: 'Higher Education 3', caption: 'Caption for Higher Education 3',dataAiHint: 'university library' },
-  ];
-
-  const startersImages = [
-    { src: 'https://picsum.photos/400/300?random=9', alt: 'Starters 1', caption: 'Caption for Starters 1',dataAiHint: 'business team meeting' },
-    { src: 'https://picsum.photos/400/300?random=10', alt: 'Starters 2', caption: 'Caption for Starters 2',dataAiHint: 'teamwork collaboration' },
-    { src: 'https://picsum.photos/400/300?random=11', alt: 'Starters 3', caption: 'Caption for Starters 3',dataAiHint: 'startups office' },
-  ];
-
   const jobsInternshipRows = [
     [
       { title: 'Software Engineer', company: 'Tech Inc.' ,dataAiHint: 'software engineers' },
@@ -115,41 +103,15 @@ const CareerGuidancePage = () => {
       {/* Higher Education Section */}
       <section ref={higherEducationRef} className="mb-12">
         <h2 className="text-2xl font-semibold mb-4 text-center">Higher Education</h2> {/* Added text-center */}
-        <div className="flex flex-col gap-4">
-          {higherEducationImages.map((image, index) => (
-            <div key={index} className="flex flex-col items-center">
-              <Image
-                src={image.src}
-                alt={image.alt}
-                width={400}
-                height={300}
-                className="rounded-md shadow-md"
-                data-ai-hint={image.dataAiHint}
-              />
-              <p className="text-sm text-muted-foreground mt-2">{image.caption}</p>
-            </div>
-          ))}
-        </div>
+        {/* Removed image mapping */}
+        <p className="text-center text-muted-foreground">Content for Higher Education section.</p>
       </section>
 
       {/* Starters Section */}
       <section ref={startersRef} className="mb-12">
         <h2 className="text-2xl font-semibold mb-4 text-center">Starters</h2> {/* Added text-center */}
-        <div className="flex flex-col gap-4">
-          {startersImages.map((image, index) => (
-            <div key={index} className="flex flex-col items-center">
-              <Image
-                src={image.src}
-                alt={image.alt}
-                width={400}
-                height={300}
-                className="rounded-md shadow-md"
-                data-ai-hint={image.dataAiHint}
-              />
-              <p className="text-sm text-muted-foreground mt-2">{image.caption}</p>
-            </div>
-          ))}
-        </div>
+        {/* Removed image mapping */}
+        <p className="text-center text-muted-foreground">Content for Starters section.</p>
       </section>
 
       {/* Jobs/Internships Section */}
