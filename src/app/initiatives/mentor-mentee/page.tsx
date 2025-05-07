@@ -17,8 +17,8 @@ const cardData = [
     id: 2,
     title: 'Become a Mentor',
     description: 'Share your knowledge and experience with current students.',
-    imageUrl: 'https://picsum.photos/400/250?random=22',
-    dataAiHint: 'person teaching presentation',
+    imageUrl: 'https://mentoringuniversity.com/wp-content/uploads/2020/09/Untitled-design-2-1080x675.png', // Updated image URL
+    dataAiHint: 'person teaching presentation', // Updated AI hint
   },
   {
     id: 3,
@@ -84,3 +84,4 @@ export default function MentorMenteePage() {
     </div>
   );
 }
+

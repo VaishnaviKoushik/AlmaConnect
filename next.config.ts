@@ -112,6 +112,12 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
+       {
+        protocol: 'https',
+        hostname: 'mentoringuniversity.com', // Added mentoringuniversity.com hostname
+        port: '',
+        pathname: '/**',
+      },
     ],
   },
 };
