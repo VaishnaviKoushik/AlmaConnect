@@ -19,7 +19,7 @@ const newsItems = [
   },
   {
     id: 2,
-    imageUrl: '/images/news2.jpg',
+    imageUrl: 'https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img,w_1200,h_600/https://mite.ac.in/wp-content/uploads/2024/08/MITE_Grassroot-2024_Web-1200x600.jpg',
     dataAiHint: 'mentor student discussion',
     url: 'https://mite.ac.in/mite-team-wins-grassroot-scheme-innovation-award/',
   },
