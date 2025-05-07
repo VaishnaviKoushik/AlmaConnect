@@ -178,9 +178,11 @@ export default function Home() {
                 <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block">
                   Yearbook
                 </DropdownMenuItem>
-                <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block">
-                  Gallery
-                </DropdownMenuItem>
+                <Link href="/gallery" passHref>
+                  <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block cursor-pointer">
+                    Gallery
+                  </DropdownMenuItem>
+                </Link>
               </DropdownMenuContent>
             </DropdownMenu>
             <Button variant="link" size="sm" className="text-black">
@@ -299,3 +301,4 @@ export default function Home() {
     </div>
   );
 }
+
