@@ -108,7 +108,7 @@ export default function Home() {
           <span className="text-xl font-bold text-black">AlmaConnect</span>
           <div className="flex items-center gap-4">
             <Link href="/" passHref>
-              <Button variant="link" size="sm" className="text-black">
+              <Button variant="link" size="sm" className="text-black text-lg">
                 Home
               </Button>
             </Link>
@@ -117,7 +117,7 @@ export default function Home() {
                 <Button
                   variant="link"
                   size="sm"
-                  className="text-black"
+                  className="text-black text-lg"
                   aria-haspopup="menu"
                   aria-expanded="false"
                 >
@@ -144,7 +144,7 @@ export default function Home() {
                 <Button
                   variant="link"
                   size="sm"
-                  className="text-black"
+                  className="text-black text-lg"
                   aria-haspopup="menu"
                   aria-expanded="false"
                 >
@@ -170,7 +170,7 @@ export default function Home() {
                 <Button
                   variant="link"
                   size="sm"
-                  className="text-black"
+                  className="text-black text-lg"
                   aria-haspopup="menu"
                   aria-expanded="false"
                 >
@@ -188,7 +188,7 @@ export default function Home() {
                 </Link>
               </DropdownMenuContent>
             </DropdownMenu>
-            <Button variant="link" size="sm" className="text-black">
+            <Button variant="link" size="sm" className="text-black text-lg">
               Sponsors
             </Button>
           </div>
