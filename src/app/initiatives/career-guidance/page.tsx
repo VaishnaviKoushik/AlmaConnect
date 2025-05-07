@@ -181,7 +181,7 @@ const CareerGuidancePage = () => {
          </div>
       </section>
 
-      {/* Starters Section */}
+      {/* Starters Section - Carousel Slider */}
       <section ref={startersRef} className="mb-16 scroll-mt-20"> {/* Increased bottom margin and scroll margin top */}
         <h2 className="text-3xl font-semibold mb-6 text-center">Starters</h2> {/* Increased font size and bottom margin */}
          <div className="w-full px-4 py-8">
