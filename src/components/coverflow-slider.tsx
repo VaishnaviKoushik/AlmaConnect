@@ -25,8 +25,8 @@ const newsItems = [
   },
   {
     id: 3,
-    imageUrl: '/images/news3.jpg',
-    dataAiHint: 'celebration event donation',
+    imageUrl: 'https://static.toiimg.com/thumb/msid-112601031,width-1280,height-720,resizemode-4/112601031.jpg',
+    dataAiHint: 'award ceremony',
     url: 'https://timesofindia.indiatimes.com/education/news/mite-wins-two-best-project-of-the-year-awards-at-state-level-exhibition/articleshow/112601031.cms',
   },
   {
