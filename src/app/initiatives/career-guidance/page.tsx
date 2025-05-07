@@ -114,7 +114,7 @@ const CareerGuidancePage = () => {
 
       {/* Higher Education Section */}
       <section ref={higherEducationRef} className="mb-12">
-        <h2 className="text-2xl font-semibold mb-4">Higher Education</h2>
+        <h2 className="text-2xl font-semibold mb-4 text-center">Higher Education</h2> {/* Added text-center */}
         <div className="flex flex-col gap-4">
           {higherEducationImages.map((image, index) => (
             <div key={index} className="flex flex-col items-center">
@@ -134,7 +134,7 @@ const CareerGuidancePage = () => {
 
       {/* Starters Section */}
       <section ref={startersRef} className="mb-12">
-        <h2 className="text-2xl font-semibold mb-4">Starters</h2>
+        <h2 className="text-2xl font-semibold mb-4 text-center">Starters</h2> {/* Added text-center */}
         <div className="flex flex-col gap-4">
           {startersImages.map((image, index) => (
             <div key={index} className="flex flex-col items-center">
@@ -154,12 +154,12 @@ const CareerGuidancePage = () => {
 
       {/* Jobs/Internships Section */}
       <section ref={jobsInternshipsRef} className="mb-12">
-        <h2 className="text-2xl font-semibold mb-4">Jobs/Internships</h2>
+        <h2 className="text-2xl font-semibold mb-4 text-center">Jobs/Internships</h2> {/* Added text-center */}
         <div className="grid grid-cols-2 gap-4">
           {jobsInternshipRows.map((row, rowIndex) => (
             <React.Fragment key={rowIndex}>
               {row.map((item, itemIndex) => (
-                <div key={itemIndex} className="p-4 rounded-md shadow-md">
+                <div key={itemIndex} className="p-4 rounded-md shadow-md bg-card text-card-foreground"> {/* Added background and text color for visibility */}
                   <h3 className="text-lg font-semibold">{item.title}</h3>
                   <p className="text-muted-foreground">{item.company}</p>
                 </div>
