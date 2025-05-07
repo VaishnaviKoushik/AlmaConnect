@@ -11,14 +11,13 @@ import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Pagination, Navigation, EffectCoverflow } from 'swiper/modules'; // Removed EffectCards
+import { Pagination, Navigation, EffectCoverflow } from 'swiper/modules';
 
 // Import Swiper styles
 import 'swiper/css';
-// Removed import 'swiper/css/effect-cards';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
-import 'swiper/css/effect-coverflow'; // Ensure coverflow styles are also imported if used elsewhere
+import 'swiper/css/effect-coverflow';
 
 
 const startersData = [
@@ -166,10 +165,8 @@ const CareerGuidancePage = () => {
       {/* Higher Education Section */}
       <section ref={higherEducationRef} className="mb-16 scroll-mt-20"> {/* Increased bottom margin and scroll margin top */}
         <h2 className="text-3xl font-semibold mb-6 text-center">Higher Education</h2> {/* Increased font size and bottom margin */}
-         {/* Removed Swiper component for 'cards' effect */}
          <div className="p-4 text-center text-muted-foreground">
            <p>Information about pursuing higher education opportunities.</p>
-           {/* Add content or placeholder images/text for Higher Education here */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
                 <div className="bg-muted h-40 rounded-lg flex items-center justify-center">
                     <Image src="https://picsum.photos/300/200?random=10" alt="Higher Ed Placeholder 1" width={300} height={200} className="rounded-lg object-cover" data-ai-hint="university campus"/>
