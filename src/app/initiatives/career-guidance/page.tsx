@@ -11,23 +11,15 @@ import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { EffectCards, Pagination, Navigation, EffectCoverflow } from 'swiper/modules'; // Import EffectCards
+import { Pagination, Navigation, EffectCoverflow } from 'swiper/modules'; // Removed EffectCards
 
 // Import Swiper styles
 import 'swiper/css';
-import 'swiper/css/effect-cards'; // Import EffectCards styles
+// Removed import 'swiper/css/effect-cards';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 import 'swiper/css/effect-coverflow'; // Ensure coverflow styles are also imported if used elsewhere
 
-
-const higherEducationData = [
-  { id: 1, imageUrl: 'https://picsum.photos/300/400?random=10', dataAiHint: 'university campus' },
-  { id: 2, imageUrl: 'https://picsum.photos/300/400?random=11', dataAiHint: 'graduation ceremony' },
-  { id: 3, imageUrl: 'https://picsum.photos/300/400?random=12', dataAiHint: 'research lab' },
-  { id: 4, imageUrl: 'https://picsum.photos/300/400?random=13', dataAiHint: 'student study' },
-  { id: 5, imageUrl: 'https://picsum.photos/300/400?random=14', dataAiHint: 'lecture hall' },
-];
 
 const startersData = [
   { id: 1, imageUrl: 'https://picsum.photos/600/400?random=1', dataAiHint: 'startup office' },
@@ -174,28 +166,21 @@ const CareerGuidancePage = () => {
       {/* Higher Education Section */}
       <section ref={higherEducationRef} className="mb-16 scroll-mt-20"> {/* Increased bottom margin and scroll margin top */}
         <h2 className="text-3xl font-semibold mb-6 text-center">Higher Education</h2> {/* Increased font size and bottom margin */}
-         <div className="flex justify-center">
-          <Swiper
-            effect={'cards'}
-            grabCursor={true}
-            modules={[EffectCards]}
-            className="mySwiper w-[300px] h-[400px]" // Set fixed width and height for the cards effect
-          >
-            {higherEducationData.map((item) => (
-              <SwiperSlide key={item.id} className="rounded-lg overflow-hidden shadow-lg">
-                <div className="relative h-full w-full bg-card">
-                   <Image
-                    src={item.imageUrl}
-                    alt={`Higher Ed ${item.id}`}
-                    fill
-                    style={{ objectFit: 'cover' }}
-                    data-ai-hint={item.dataAiHint}
-                    className="rounded-lg"
-                  />
+         {/* Removed Swiper component for 'cards' effect */}
+         <div className="p-4 text-center text-muted-foreground">
+           <p>Information about pursuing higher education opportunities.</p>
+           {/* Add content or placeholder images/text for Higher Education here */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                <div className="bg-muted h-40 rounded-lg flex items-center justify-center">
+                    <Image src="https://picsum.photos/300/200?random=10" alt="Higher Ed Placeholder 1" width={300} height={200} className="rounded-lg object-cover" data-ai-hint="university campus"/>
                 </div>
-              </SwiperSlide>
-            ))}
-          </Swiper>
+                 <div className="bg-muted h-40 rounded-lg flex items-center justify-center">
+                    <Image src="https://picsum.photos/300/200?random=11" alt="Higher Ed Placeholder 2" width={300} height={200} className="rounded-lg object-cover" data-ai-hint="graduation ceremony"/>
+                </div>
+                 <div className="bg-muted h-40 rounded-lg flex items-center justify-center">
+                    <Image src="https://picsum.photos/300/200?random=12" alt="Higher Ed Placeholder 3" width={300} height={200} className="rounded-lg object-cover" data-ai-hint="research lab"/>
+                </div>
+            </div>
          </div>
       </section>
 
