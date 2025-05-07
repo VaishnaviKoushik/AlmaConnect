@@ -10,8 +10,8 @@ const cardData = [
     id: 1,
     title: 'Find Your Mentor',
     description: 'Connect with experienced alumni who can guide your career path.',
-    imageUrl: 'https://picsum.photos/400/250?random=21',
-    dataAiHint: 'mentor meeting discussion',
+    imageUrl: 'https://akpsi.org/wp-content/uploads/2021/12/Find-a-Mentor-Stock-Photo-scaled.jpeg', // Updated image URL
+    dataAiHint: 'mentor meeting discussion', // Updated AI hint
   },
   {
     id: 2,

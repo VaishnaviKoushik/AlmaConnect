@@ -106,6 +106,12 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/thumb/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'akpsi.org', // Added akpsi.org hostname
+        port: '',
+        pathname: '/**',
+      },
     ],
   },
 };
