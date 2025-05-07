@@ -59,10 +59,10 @@ export default function MentorMenteePage() {
        {/* Effect Cards Section */}
        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
          {cardData.map((card) => (
-           <Card key={card.id} className="hover:shadow-xl transition-shadow duration-300 flex flex-col">
+           <Card key={card.id} className="bg-white text-black hover:shadow-xl transition-shadow duration-300 flex flex-col"> {/* Added bg-white and text-black */}
              <CardHeader>
-               <CardTitle>{card.title}</CardTitle>
-               <CardDescription>{card.description}</CardDescription>
+               <CardTitle className="text-black">{card.title}</CardTitle> {/* Ensured title is black */}
+               <CardDescription className="text-gray-700">{card.description}</CardDescription> {/* Adjusted description color for readability */}
              </CardHeader>
              <CardContent className="flex-grow flex flex-col justify-between">
                 <div className="relative w-full h-48 mb-4 rounded-lg overflow-hidden">
