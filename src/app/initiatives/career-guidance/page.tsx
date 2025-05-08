@@ -174,7 +174,7 @@ const CareerGuidancePage = () => {
 
       {/* Higher Education Section */}
       <section id="higherEducation" ref={higherEducationRef} className="mb-16 scroll-mt-20">
-        <h2 className="text-3xl font-semibold mb-6 text-center">Higher Education</h2>
+        <h2 className="text-4xl font-semibold mb-6 text-center">Higher Education</h2> {/* Increased font size */}
          <div className="p-4 text-center text-muted-foreground">
            <p>Information about pursuing higher education opportunities.</p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
