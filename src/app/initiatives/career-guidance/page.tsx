@@ -115,35 +115,38 @@ const CareerGuidancePage = () => {
   return (
     // Container moved to main content area, header is handled by layout
     <div className="container mx-auto py-12 px-4">
-      <div className="flex items-center justify-between mb-8">
-        {/* Replace h1 with Image component */}
+      <div className="mb-8">
+        {/* Banner Image */}
          <Image
             src="https://www.cigi.org/public/uploads/content_img/3G3qOktKUNbIa3olenY3MEesXc1XHx1663074885.png"
             alt="Career Guidance Banner"
-            width={1000} // Adjust width as needed
-            height={562} // Adjust height based on aspect ratio (1247/701) * 1000 ≈ 562
-            className="mx-auto rounded-lg shadow-md" // Center the image
+            width={1000}
+            height={562}
+            className="mx-auto rounded-lg shadow-md mb-4" // Center the image and add margin bottom
             data-ai-hint="career guidance poster"
         />
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="outline">Sections</Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuItem onSelect={() => scrollToSection('higherEducation')}>
-              Higher Education
-            </DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => scrollToSection('starters')}>
-              Starters
-            </DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => scrollToSection('jobsInternships')}>
-              Jobs/Internships
-            </DropdownMenuItem>
-             <DropdownMenuItem onSelect={() => scrollToSection('myImpressions')}>
-               My Impressions
-             </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+         {/* Sections Dropdown Button - Moved below the image and aligned left */}
+         <div className="flex justify-start">
+           <DropdownMenu>
+             <DropdownMenuTrigger asChild>
+               <Button variant="outline">Sections</Button>
+             </DropdownMenuTrigger>
+             <DropdownMenuContent align="start"> {/* Align dropdown content to the start (left) */}
+               <DropdownMenuItem onSelect={() => scrollToSection('higherEducation')}>
+                 Higher Education
+               </DropdownMenuItem>
+               <DropdownMenuItem onSelect={() => scrollToSection('starters')}>
+                 Starters
+               </DropdownMenuItem>
+               <DropdownMenuItem onSelect={() => scrollToSection('jobsInternships')}>
+                 Jobs/Internships
+               </DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => scrollToSection('myImpressions')}>
+                  My Impressions
+                </DropdownMenuItem>
+             </DropdownMenuContent>
+           </DropdownMenu>
+         </div>
       </div>
 
       {/* Higher Education Section */}
@@ -258,3 +261,4 @@ const CareerGuidancePage = () => {
 };
 
 export default CareerGuidancePage;
+
