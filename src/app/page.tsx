@@ -162,9 +162,6 @@ export default function Home() {
                     Mentor-Mentee
                   </DropdownMenuItem>
                  </Link>
-                <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block">
-                  My impressions
-                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
             <DropdownMenu>
