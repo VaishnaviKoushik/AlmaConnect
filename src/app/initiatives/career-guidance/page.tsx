@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Pagination, Navigation, EffectCoverflow } from 'swiper/modules';
+import { Separator } from '@/components/ui/separator'; // Import Separator
 
 // Import Swiper styles
 import 'swiper/css';
@@ -166,6 +167,10 @@ const CareerGuidancePage = () => {
             {/* Removed placeholder div */}
           </div>
        </section>
+
+       {/* Horizontal Separator */}
+       <Separator className="my-8 bg-primary" />
+
 
       {/* Higher Education Section */}
       <section id="higherEducation" ref={higherEducationRef} className="mb-16 scroll-mt-20">
