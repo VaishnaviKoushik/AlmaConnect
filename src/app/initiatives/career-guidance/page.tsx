@@ -34,6 +34,7 @@ const startersData = [
 
 const CareerGuidancePage = () => {
   const [activeSection, setActiveSection] = useState<string | null>(null);
+  const overviewRef = useRef<HTMLDivElement>(null); // Add ref for the new section
   const higherEducationRef = useRef<HTMLDivElement>(null);
   const startersRef = useRef<HTMLDivElement>(null);
   const jobsInternshipsRef = useRef<HTMLDivElement>(null);
@@ -44,6 +45,9 @@ const CareerGuidancePage = () => {
 
     let ref;
     switch (sectionId) {
+      case 'overview': // Add case for overview
+        ref = overviewRef;
+        break;
       case 'higherEducation':
         ref = higherEducationRef;
         break;
@@ -83,7 +87,7 @@ const CareerGuidancePage = () => {
 
     const observer = new IntersectionObserver(observerCallback, observerOptions);
 
-    const refs = [higherEducationRef, startersRef, jobsInternshipsRef, myImpressionsRef];
+    const refs = [overviewRef, higherEducationRef, startersRef, jobsInternshipsRef, myImpressionsRef]; // Add overviewRef
     refs.forEach(ref => {
       if (ref.current) observer.observe(ref.current);
     });
@@ -132,6 +136,9 @@ const CareerGuidancePage = () => {
                <Button variant="outline">Sections</Button>
              </DropdownMenuTrigger>
              <DropdownMenuContent align="start"> {/* Align dropdown content to the start (left) */}
+                <DropdownMenuItem onSelect={() => scrollToSection('overview')}> {/* Add Overview */}
+                 Overview
+               </DropdownMenuItem>
                <DropdownMenuItem onSelect={() => scrollToSection('higherEducation')}>
                  Higher Education
                </DropdownMenuItem>
@@ -148,6 +155,18 @@ const CareerGuidancePage = () => {
            </DropdownMenu>
          </div>
       </div>
+
+       {/* Overview Section */}
+       <section id="overview" ref={overviewRef} className="mb-16 scroll-mt-20">
+         <h2 className="text-3xl font-semibold mb-6 text-center">Overview</h2>
+          <div className="p-4 text-center text-muted-foreground">
+            <p>This section provides a general overview of the career guidance resources and opportunities available.</p>
+            {/* Add more content or visuals for the overview section here */}
+             <div className="mt-4 bg-muted h-40 rounded-lg flex items-center justify-center">
+               <p>Overview Content Placeholder</p>
+             </div>
+          </div>
+       </section>
 
       {/* Higher Education Section */}
       <section id="higherEducation" ref={higherEducationRef} className="mb-16 scroll-mt-20">
@@ -261,4 +280,3 @@ const CareerGuidancePage = () => {
 };
 
 export default CareerGuidancePage;
-
