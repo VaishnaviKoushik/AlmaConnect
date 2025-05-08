@@ -53,6 +53,7 @@ const cardData = [
 
 export default function MentorMenteePage() {
   return (
+    // Container moved to main content area, header is handled by layout
     <div className="container mx-auto py-12 px-4">
       <h1 className="text-4xl font-bold mb-8 text-center text-black">Mentor-Mentee Program</h1>
 
@@ -81,6 +82,7 @@ export default function MentorMenteePage() {
            </Card>
          ))}
        </div>
+       {/* Footer is handled by layout */}
     </div>
   );
 }

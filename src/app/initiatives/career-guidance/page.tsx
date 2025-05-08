@@ -9,7 +9,6 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
-import Link from 'next/link';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Pagination, Navigation, EffectCoverflow } from 'swiper/modules';
 
@@ -41,10 +40,11 @@ const CareerGuidancePage = () => {
   const jobsInternshipsRef = useRef<HTMLDivElement>(null);
   const myImpressionsRef = useRef<HTMLDivElement>(null); // Add ref for the new section
 
-  const scrollToSection = (section: string) => {
-    setActiveSection(section);
+  const scrollToSection = (sectionId: string) => {
+    setActiveSection(sectionId); // Keep track of the active section if needed
+
     let ref;
-    switch (section) {
+    switch (sectionId) {
       case 'higherEducation':
         ref = higherEducationRef;
         break;
@@ -54,7 +54,7 @@ const CareerGuidancePage = () => {
       case 'jobsInternships':
         ref = jobsInternshipsRef;
         break;
-      case 'myImpressions': // Handle new section
+      case 'myImpressions':
         ref = myImpressionsRef;
         break;
       default:
@@ -63,6 +63,7 @@ const CareerGuidancePage = () => {
 
     ref.current?.scrollIntoView({ behavior: 'smooth' });
   };
+
 
   useEffect(() => {
     const observerOptions = {
@@ -74,67 +75,28 @@ const CareerGuidancePage = () => {
     const observerCallback = (entries: IntersectionObserverEntry[]) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          if (entry.target === higherEducationRef.current) {
-            setActiveSection('higherEducation');
-          } else if (entry.target === startersRef.current) {
-            setActiveSection('starters');
-          } else if (entry.target === jobsInternshipsRef.current) {
-            setActiveSection('jobsInternships');
-          } else if (entry.target === myImpressionsRef.current) { // Observe new section
-            setActiveSection('myImpressions');
-          }
+          const sectionId = entry.target.id;
+           // Update active section based on visibility if needed for styling/state
+           // setActiveSection(sectionId);
         }
       });
     };
 
     const observer = new IntersectionObserver(observerCallback, observerOptions);
 
-    if (higherEducationRef.current) observer.observe(higherEducationRef.current);
-    if (startersRef.current) observer.observe(startersRef.current);
-    if (jobsInternshipsRef.current) observer.observe(jobsInternshipsRef.current);
-    if (myImpressionsRef.current) observer.observe(myImpressionsRef.current); // Observe new section
+    const refs = [higherEducationRef, startersRef, jobsInternshipsRef, myImpressionsRef];
+    refs.forEach(ref => {
+      if (ref.current) observer.observe(ref.current);
+    });
+
 
     return () => {
-      if (higherEducationRef.current) observer.unobserve(higherEducationRef.current);
-      if (startersRef.current) observer.unobserve(startersRef.current);
-      if (jobsInternshipsRef.current) observer.unobserve(jobsInternshipsRef.current);
-      if (myImpressionsRef.current) observer.unobserve(myImpressionsRef.current); // Unobserve new section
+       refs.forEach(ref => {
+        if (ref.current) observer.unobserve(ref.current);
+       });
     };
   }, []);
 
-  useEffect(() => {
-    // If a section is explicitly selected via dropdown, scroll to it
-    if (activeSection) {
-      let ref;
-      switch (activeSection) {
-        case 'higherEducation':
-          ref = higherEducationRef;
-          break;
-        case 'starters':
-          ref = startersRef;
-          break;
-        case 'jobsInternships':
-          ref = jobsInternshipsRef;
-          break;
-        case 'myImpressions': // Handle new section
-          ref = myImpressionsRef;
-          break;
-        default:
-          return;
-      }
-
-      // Check if the element is already sufficiently in view to avoid unnecessary scrolls
-      const rect = ref.current?.getBoundingClientRect();
-      const isVisible = rect && rect.top >= 0 && rect.bottom <= window.innerHeight;
-
-      if (!isVisible) {
-        ref.current?.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start', // Scroll to the top of the section
-        });
-      }
-    }
-  }, [activeSection]); // Rerun effect when activeSection changes
 
   const jobsInternshipRows = [
     [
@@ -152,17 +114,11 @@ const CareerGuidancePage = () => {
   ];
 
   return (
-    <div className="container mx-auto py-12 px-4"> {/* Added horizontal padding */}
-      <div className="flex items-center justify-between mb-8"> {/* Increased bottom margin */}
-         <h1 className="text-4xl font-bold"> {/* Removed underline and text color */}
-            <Image
-              src="https://www.cigi.org/public/uploads/content_img/3G3qOktKUNbIa3olenY3MEesXc1XHx1663074885.png"
-              alt="Career Guidance"
-              width={800} // Increased width
-              height={200} // Adjusted height for aspect ratio
-              className="object-contain" // Adjust object-fit as needed
-              data-ai-hint="career guidance banner"
-            />
+    // Container moved to main content area, header is handled by layout
+    <div className="container mx-auto py-12 px-4">
+      <div className="flex items-center justify-between mb-8">
+         <h1 className="text-4xl font-bold text-primary underline"> {/* Adjusted font size and styling */}
+            Career Guidance
          </h1>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -178,7 +134,7 @@ const CareerGuidancePage = () => {
             <DropdownMenuItem onSelect={() => scrollToSection('jobsInternships')}>
               Jobs/Internships
             </DropdownMenuItem>
-             <DropdownMenuItem onSelect={() => scrollToSection('myImpressions')}> {/* Add new section to dropdown */}
+             <DropdownMenuItem onSelect={() => scrollToSection('myImpressions')}>
                My Impressions
              </DropdownMenuItem>
           </DropdownMenuContent>
@@ -186,8 +142,8 @@ const CareerGuidancePage = () => {
       </div>
 
       {/* Higher Education Section */}
-      <section ref={higherEducationRef} className="mb-16 scroll-mt-20"> {/* Increased bottom margin and scroll margin top */}
-        <h2 className="text-3xl font-semibold mb-6 text-center">Higher Education</h2> {/* Increased font size and bottom margin */}
+      <section id="higherEducation" ref={higherEducationRef} className="mb-16 scroll-mt-20">
+        <h2 className="text-3xl font-semibold mb-6 text-center">Higher Education</h2>
          <div className="p-4 text-center text-muted-foreground">
            <p>Information about pursuing higher education opportunities.</p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
@@ -205,15 +161,15 @@ const CareerGuidancePage = () => {
       </section>
 
       {/* Starters Section - Carousel Slider */}
-      <section ref={startersRef} className="mb-16 scroll-mt-20"> {/* Increased bottom margin and scroll margin top */}
-        <h2 className="text-3xl font-semibold mb-6 text-center">Starters</h2> {/* Increased font size and bottom margin */}
+      <section id="starters" ref={startersRef} className="mb-16 scroll-mt-20">
+        <h2 className="text-3xl font-semibold mb-6 text-center">Starters</h2>
          <div className="w-full px-4 py-8">
            <Swiper
              effect="coverflow"
              grabCursor={true}
              centeredSlides={true}
              loop={true}
-             slidesPerView={'auto'} // Adjust based on desired look
+             slidesPerView={'auto'}
              coverflowEffect={{
                rotate: 50,
                stretch: 0,
@@ -226,10 +182,10 @@ const CareerGuidancePage = () => {
              modules={[EffectCoverflow, Pagination, Navigation]}
              className="mySwiper w-full pt-4 pb-12"
               style={{
-                // @ts-ignore Provide fallback or ensure types allow custom props
+                // @ts-ignore
                 '--swiper-navigation-color': 'hsl(var(--primary))',
                 '--swiper-pagination-color': 'hsl(var(--primary))',
-                width: '100%', // Ensure swiper takes full width
+                width: '100%',
               }}
            >
              {startersData.map((item) => (
@@ -251,14 +207,13 @@ const CareerGuidancePage = () => {
       </section>
 
       {/* Jobs/Internships Section */}
-      <section ref={jobsInternshipsRef} className="mb-16 scroll-mt-20"> {/* Increased scroll margin top */}
-        <h2 className="text-3xl font-semibold mb-6 text-center">Jobs/Internships</h2> {/* Increased font size and bottom margin */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6"> {/* Adjusted gap */}
-          {jobsInternshipRows.flat().map((item, index) => ( // Flatten array for easier mapping
-            <div key={index} className="p-4 rounded-lg shadow-md bg-card text-card-foreground hover:shadow-xl transition-shadow duration-300"> {/* Added hover effect */}
-              <h3 className="text-lg font-semibold mb-1">{item.title}</h3> {/* Adjusted margin */}
+      <section id="jobsInternships" ref={jobsInternshipsRef} className="mb-16 scroll-mt-20">
+        <h2 className="text-3xl font-semibold mb-6 text-center">Jobs/Internships</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {jobsInternshipRows.flat().map((item, index) => (
+            <div key={index} className="p-4 rounded-lg shadow-md bg-card text-card-foreground hover:shadow-xl transition-shadow duration-300">
+              <h3 className="text-lg font-semibold mb-1">{item.title}</h3>
               <p className="text-muted-foreground">{item.company}</p>
-              {/* Optional: Add placeholder image */}
               <div className="mt-3 h-32 bg-muted rounded flex items-center justify-center">
                  <Image
                    src={`https://picsum.photos/300/150?random=${20 + index}`}
@@ -275,11 +230,10 @@ const CareerGuidancePage = () => {
       </section>
 
       {/* My Impressions Section */}
-      <section ref={myImpressionsRef} className="mb-12 scroll-mt-20">
+      <section id="myImpressions" ref={myImpressionsRef} className="mb-12 scroll-mt-20">
         <h2 className="text-3xl font-semibold mb-6 text-center">My Impressions</h2>
          <div className="p-4 text-center text-muted-foreground">
            <p>Share your experiences and thoughts.</p>
-            {/* Add content for My Impressions section here */}
              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
                 <div className="bg-muted h-40 rounded-lg flex items-center justify-center">
                     <Image src="https://picsum.photos/300/200?random=30" alt="Impression Placeholder 1" width={300} height={200} className="rounded-lg object-cover" data-ai-hint="student presentation"/>
@@ -293,6 +247,7 @@ const CareerGuidancePage = () => {
             </div>
          </div>
       </section>
+      {/* Footer is handled by layout */}
     </div>
   );
 };

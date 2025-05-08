@@ -1,7 +1,6 @@
 'use client';
 
 import Image from 'next/image';
-import Link from 'next/link'; // Import Link
 import { Button } from '@/components/ui/button';
 import { useState, useEffect } from 'react';
 import {
@@ -10,8 +9,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Separator } from '@/components/ui/separator'; // Import Separator
-import CoverflowSlider from '@/components/coverflow-slider'; // Import the new slider
+import CoverflowSlider from '@/components/coverflow-slider'; // Import the coverflow slider
 
 // Define the slideshow component
 const Slideshow = ({ images }: { images: string[] }) => {
@@ -102,97 +100,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      {/* Navigation Bar */}
-      <nav className="bg-white py-4 shadow-md">
-        <div className="container mx-auto px-4 flex items-center justify-between">
-          <span className="text-xl font-bold text-black">AlmaConnect</span>
-          <div className="flex items-center gap-4">
-            <Link href="/" passHref>
-              <Button variant="link" size="sm" className="text-black text-lg">
-                Home
-              </Button>
-            </Link>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="link"
-                  size="sm"
-                  className="text-black text-lg"
-                  aria-haspopup="menu"
-                  aria-expanded="false"
-                >
-                  Events
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent className="absolute z-10 mt-2 w-48 bg-white rounded-md shadow-lg overflow-hidden ring-1 ring-black ring-opacity-5">
-                <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block">
-                  Alumni Talks
-                </DropdownMenuItem>
-                <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block">
-                  Homecoming
-                </DropdownMenuItem>
-                <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block">
-                  Student Alumni Meet
-                </DropdownMenuItem>
-                <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block">
-                  Upcoming Events
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="link"
-                  size="sm"
-                  className="text-black text-lg"
-                  aria-haspopup="menu"
-                  aria-expanded="false"
-                >
-                  Initiatives
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent className="absolute z-10 mt-2 w-48 bg-white rounded-md shadow-lg overflow-hidden ring-1 ring-black ring-opacity-5">
-                <Link href="/initiatives/career-guidance" passHref>
-                  <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block cursor-pointer">
-                    Career Guidance
-                  </DropdownMenuItem>
-                </Link>
-                 <Link href="/initiatives/mentor-mentee" passHref>
-                  <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block cursor-pointer">
-                    Mentor-Mentee
-                  </DropdownMenuItem>
-                 </Link>
-              </DropdownMenuContent>
-            </DropdownMenu>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="link"
-                  size="sm"
-                  className="text-black text-lg"
-                  aria-haspopup="menu"
-                  aria-expanded="false"
-                >
-                  Publications
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent className="absolute z-10 mt-2 w-48 bg-white rounded-md shadow-lg overflow-hidden ring-1 ring-black ring-opacity-5">
-                <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block">
-                  Yearbook
-                </DropdownMenuItem>
-                <Link href="/gallery" passHref>
-                  <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block cursor-pointer">
-                    Gallery
-                  </DropdownMenuItem>
-                </Link>
-              </DropdownMenuContent>
-            </DropdownMenu>
-            <Button variant="link" size="sm" className="text-black text-lg">
-              Sponsors
-            </Button>
-          </div>
-        </div>
-      </nav>
+      {/* Navigation Bar Removed - Handled by RootLayout */}
 
       {/* Main Content */}
       <main className="container mx-auto py-12 flex-grow">
@@ -205,7 +113,7 @@ export default function Home() {
         {/* About Us Section */}
         <section className="my-8 text-center">
           {/* Centered About Us */}
-          <h2 className="text-4xl font-semibold text-black mb-4">
+          <h2 className="text-4xl font-semibold text-black mb-4 text-center"> {/* Centered text */}
             About Us
           </h2>
           <p className="text-lg text-black max-w-3xl mx-auto">
@@ -296,8 +204,7 @@ export default function Home() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-gray-800 text-white py-6 text-center">
-        {/* Changed footer style */}
+      <footer className="bg-gray-800 text-white py-6 text-center mt-auto"> {/* Added mt-auto to push footer down */}
         <p>{contactInfo}</p>
       </footer>
     </div>
