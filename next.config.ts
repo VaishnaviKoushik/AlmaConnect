@@ -142,6 +142,12 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'www.cigi.org', // Added www.cigi.org hostname
+        port: '',
+        pathname: '/**',
+      },
     ],
   },
 };
