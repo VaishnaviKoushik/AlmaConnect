@@ -18,7 +18,6 @@ import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 import 'swiper/css/effect-coverflow';
 
-
 const startersData = [
   { id: 1, imageUrl: 'https://picsum.photos/600/400?random=1', dataAiHint: 'startup office' },
   { id: 2, imageUrl: 'https://picsum.photos/600/400?random=2', dataAiHint: 'team meeting' },
@@ -117,9 +116,15 @@ const CareerGuidancePage = () => {
     // Container moved to main content area, header is handled by layout
     <div className="container mx-auto py-12 px-4">
       <div className="flex items-center justify-between mb-8">
-         <h1 className="text-4xl font-bold text-primary underline"> {/* Adjusted font size and styling */}
-            Career Guidance
-         </h1>
+        {/* Replace h1 with Image component */}
+         <Image
+            src="https://www.cigi.org/public/uploads/content_img/3G3qOktKUNbIa3olenY3MEesXc1XHx1663074885.png"
+            alt="Career Guidance Banner"
+            width={1000} // Adjust width as needed
+            height={562} // Adjust height based on aspect ratio (1247/701) * 1000 ≈ 562
+            className="mx-auto rounded-lg shadow-md" // Center the image
+            data-ai-hint="career guidance poster"
+        />
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline">Sections</Button>
