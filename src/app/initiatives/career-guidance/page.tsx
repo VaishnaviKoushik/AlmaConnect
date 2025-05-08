@@ -160,12 +160,12 @@ const CareerGuidancePage = () => {
        {/* Overview Section */}
        <section id="overview" ref={overviewRef} className="mb-16 scroll-mt-20">
          <h2 className="text-3xl font-semibold mb-6 text-center">Overview</h2>
+         {/* Horizontal Separator moved here */}
+         <Separator className="my-8 bg-primary" />
           <div className="p-4 text-center text-muted-foreground">
             <p>
               Through the Alumni Career Assistance Programme (ACAP) we connect you to alumni who have been there, done that and succeeded in achieving the same. We aim to provide the students a seamless placement procedure with the alumni community helping them cross any hurdle that may arise.
             </p>
-             {/* Horizontal Separator moved here */}
-             <Separator className="my-8 bg-primary" />
             {/* Removed placeholder div */}
           </div>
        </section>
