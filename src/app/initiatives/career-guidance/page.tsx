@@ -158,8 +158,8 @@ const CareerGuidancePage = () => {
             <Image
               src="https://www.cigi.org/public/uploads/content_img/3G3qOktKUNbIa3olenY3MEesXc1XHx1663074885.png"
               alt="Career Guidance"
-              width={400} // Adjust width as needed
-              height={100} // Adjust height as needed
+              width={600} // Increased width
+              height={150} // Adjusted height for aspect ratio
               className="object-contain" // Adjust object-fit as needed
               data-ai-hint="career guidance banner"
             />
