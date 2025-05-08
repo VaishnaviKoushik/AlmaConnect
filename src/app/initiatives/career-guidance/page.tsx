@@ -39,6 +39,7 @@ const CareerGuidancePage = () => {
   const higherEducationRef = useRef<HTMLDivElement>(null);
   const startersRef = useRef<HTMLDivElement>(null);
   const jobsInternshipsRef = useRef<HTMLDivElement>(null);
+  const myImpressionsRef = useRef<HTMLDivElement>(null); // Add ref for the new section
 
   const scrollToSection = (section: string) => {
     setActiveSection(section);
@@ -52,6 +53,9 @@ const CareerGuidancePage = () => {
         break;
       case 'jobsInternships':
         ref = jobsInternshipsRef;
+        break;
+      case 'myImpressions': // Handle new section
+        ref = myImpressionsRef;
         break;
       default:
         return;
@@ -76,6 +80,8 @@ const CareerGuidancePage = () => {
             setActiveSection('starters');
           } else if (entry.target === jobsInternshipsRef.current) {
             setActiveSection('jobsInternships');
+          } else if (entry.target === myImpressionsRef.current) { // Observe new section
+            setActiveSection('myImpressions');
           }
         }
       });
@@ -86,11 +92,13 @@ const CareerGuidancePage = () => {
     if (higherEducationRef.current) observer.observe(higherEducationRef.current);
     if (startersRef.current) observer.observe(startersRef.current);
     if (jobsInternshipsRef.current) observer.observe(jobsInternshipsRef.current);
+    if (myImpressionsRef.current) observer.observe(myImpressionsRef.current); // Observe new section
 
     return () => {
       if (higherEducationRef.current) observer.unobserve(higherEducationRef.current);
       if (startersRef.current) observer.unobserve(startersRef.current);
       if (jobsInternshipsRef.current) observer.unobserve(jobsInternshipsRef.current);
+      if (myImpressionsRef.current) observer.unobserve(myImpressionsRef.current); // Unobserve new section
     };
   }, []);
 
@@ -107,6 +115,9 @@ const CareerGuidancePage = () => {
           break;
         case 'jobsInternships':
           ref = jobsInternshipsRef;
+          break;
+        case 'myImpressions': // Handle new section
+          ref = myImpressionsRef;
           break;
         default:
           return;
@@ -158,6 +169,9 @@ const CareerGuidancePage = () => {
             <DropdownMenuItem onSelect={() => scrollToSection('jobsInternships')}>
               Jobs/Internships
             </DropdownMenuItem>
+             <DropdownMenuItem onSelect={() => scrollToSection('myImpressions')}> {/* Add new section to dropdown */}
+               My Impressions
+             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
@@ -228,7 +242,7 @@ const CareerGuidancePage = () => {
       </section>
 
       {/* Jobs/Internships Section */}
-      <section ref={jobsInternshipsRef} className="mb-12 scroll-mt-20"> {/* Increased scroll margin top */}
+      <section ref={jobsInternshipsRef} className="mb-16 scroll-mt-20"> {/* Increased scroll margin top */}
         <h2 className="text-3xl font-semibold mb-6 text-center">Jobs/Internships</h2> {/* Increased font size and bottom margin */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6"> {/* Adjusted gap */}
           {jobsInternshipRows.flat().map((item, index) => ( // Flatten array for easier mapping
@@ -249,6 +263,26 @@ const CareerGuidancePage = () => {
             </div>
           ))}
         </div>
+      </section>
+
+      {/* My Impressions Section */}
+      <section ref={myImpressionsRef} className="mb-12 scroll-mt-20">
+        <h2 className="text-3xl font-semibold mb-6 text-center">My Impressions</h2>
+         <div className="p-4 text-center text-muted-foreground">
+           <p>Share your experiences and thoughts.</p>
+            {/* Add content for My Impressions section here */}
+             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                <div className="bg-muted h-40 rounded-lg flex items-center justify-center">
+                    <Image src="https://picsum.photos/300/200?random=30" alt="Impression Placeholder 1" width={300} height={200} className="rounded-lg object-cover" data-ai-hint="student presentation"/>
+                </div>
+                 <div className="bg-muted h-40 rounded-lg flex items-center justify-center">
+                    <Image src="https://picsum.photos/300/200?random=31" alt="Impression Placeholder 2" width={300} height={200} className="rounded-lg object-cover" data-ai-hint="group photo smiling"/>
+                </div>
+                 <div className="bg-muted h-40 rounded-lg flex items-center justify-center">
+                    <Image src="https://picsum.photos/300/200?random=32" alt="Impression Placeholder 3" width={300} height={200} className="rounded-lg object-cover" data-ai-hint="campus life event"/>
+                </div>
+            </div>
+         </div>
       </section>
     </div>
   );
