@@ -130,6 +130,12 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'cdn5.vectorstock.com', // Added cdn5.vectorstock.com hostname
+        port: '',
+        pathname: '/**',
+      },
     ],
   },
 };

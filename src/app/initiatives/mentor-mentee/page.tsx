@@ -38,8 +38,8 @@ const cardData = [
     id: 5,
     title: 'How to Join',
     description: 'Find out the steps to get involved as a mentor or mentee.',
-    imageUrl: 'https://picsum.photos/400/250?random=25',
-    dataAiHint: 'checklist application form',
+    imageUrl: 'https://cdn5.vectorstock.com/i/1000x1000/62/59/four-steps-infographic-vector-2276259.jpg', // Updated image URL
+    dataAiHint: 'steps infographic', // Updated AI hint
   },
    {
     id: 6,
@@ -84,5 +84,6 @@ export default function MentorMenteePage() {
     </div>
   );
 }
+
 
 
