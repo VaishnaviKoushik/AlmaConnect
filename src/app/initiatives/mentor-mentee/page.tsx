@@ -24,8 +24,8 @@ const cardData = [
     id: 3,
     title: 'Program Benefits',
     description: 'Learn about the advantages of participating in the program.',
-    imageUrl: 'https://picsum.photos/400/250?random=23',
-    dataAiHint: 'group discussion collaboration',
+    imageUrl: 'https://trafft.com/wp-content/uploads/2022/11/mentorship.jpg', // Updated image URL
+    dataAiHint: 'group discussion collaboration', // Updated AI hint
   },
    {
     id: 4,
