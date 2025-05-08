@@ -164,12 +164,13 @@ const CareerGuidancePage = () => {
             <p>
               Through the Alumni Career Assistance Programme (ACAP) we connect you to alumni who have been there, done that and succeeded in achieving the same. We aim to provide the students a seamless placement procedure with the alumni community helping them cross any hurdle that may arise.
             </p>
+             {/* Horizontal Separator moved here */}
+             <Separator className="my-8 bg-primary" />
             {/* Removed placeholder div */}
           </div>
        </section>
 
-       {/* Horizontal Separator */}
-       <Separator className="my-8 bg-primary" />
+
 
 
       {/* Higher Education Section */}
