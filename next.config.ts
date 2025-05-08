@@ -124,6 +124,12 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'www.advancingnortheast.in', // Added advancingnortheast.in hostname
+        port: '',
+        pathname: '/**',
+      },
     ],
   },
 };

@@ -31,8 +31,8 @@ const cardData = [
     id: 4,
     title: 'Success Stories',
     description: 'Read about positive experiences from past participants.',
-    imageUrl: 'https://picsum.photos/400/250?random=24',
-    dataAiHint: 'people shaking hands',
+    imageUrl: 'https://www.advancingnortheast.in/wp-content/uploads/2021/12/Success-stories-e1639374913809.png', // Updated image URL
+    dataAiHint: 'success graph chart', // Updated AI hint
   },
    {
     id: 5,
@@ -84,4 +84,5 @@ export default function MentorMenteePage() {
     </div>
   );
 }
+
 
