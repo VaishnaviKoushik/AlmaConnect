@@ -160,11 +160,10 @@ const CareerGuidancePage = () => {
        <section id="overview" ref={overviewRef} className="mb-16 scroll-mt-20">
          <h2 className="text-3xl font-semibold mb-6 text-center">Overview</h2>
           <div className="p-4 text-center text-muted-foreground">
-            <p>This section provides a general overview of the career guidance resources and opportunities available.</p>
-            {/* Add more content or visuals for the overview section here */}
-             <div className="mt-4 bg-muted h-40 rounded-lg flex items-center justify-center">
-               <p>Overview Content Placeholder</p>
-             </div>
+            <p>
+              Through the Alumni Career Assistance Programme (ACAP) we connect you to alumni who have been there, done that and succeeded in achieving the same. We aim to provide the students a seamless placement procedure with the alumni community helping them cross any hurdle that may arise.
+            </p>
+            {/* Removed placeholder div */}
           </div>
        </section>
 
