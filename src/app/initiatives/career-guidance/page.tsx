@@ -135,6 +135,8 @@ const CareerGuidancePage = () => {
     { department: 'Civil Engineering', dataAiHint: 'civil engineering' },
     { department: 'Information Science & Engineering', dataAiHint: 'information science' },
     { department: 'MBA Department', dataAiHint: 'mba business' },
+    { department: 'Aeronautical Engineering', dataAiHint: 'aeronautical aerospace' },
+    { department: 'Artificial Intelligence & Data Science', dataAiHint: 'ai datascience' },
   ];
 
   return (
