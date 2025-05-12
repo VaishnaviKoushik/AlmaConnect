@@ -61,31 +61,24 @@ const startersData: { id: number; imageUrl: string; dataAiHint: string }[] = [
 
 const CareerGuidancePage = () => {
   const [activeSection, setActiveSection] = useState<string | null>(null);
-  const overviewRef = useRef<HTMLDivElement>(null); // Add ref for the new section
-  const higherEducationRef = useRef<HTMLDivElement>(null);
+  const overviewRef = useRef<HTMLDivElement>(null);
   const startersRef = useRef<HTMLDivElement>(null);
   const jobsInternshipsRef = useRef<HTMLDivElement>(null);
-  const myImpressionsRef = useRef<HTMLDivElement>(null); // Add ref for the new section
+
 
   const scrollToSection = (sectionId: string) => {
-    setActiveSection(sectionId); // Keep track of the active section if needed
+    setActiveSection(sectionId);
 
     let ref;
     switch (sectionId) {
-      case 'overview': // Add case for overview
+      case 'overview':
         ref = overviewRef;
-        break;
-      case 'higherEducation':
-        ref = higherEducationRef;
         break;
       case 'starters':
         ref = startersRef;
         break;
       case 'jobsInternships':
         ref = jobsInternshipsRef;
-        break;
-      case 'myImpressions':
-        ref = myImpressionsRef;
         break;
       default:
         return;
@@ -99,13 +92,13 @@ const CareerGuidancePage = () => {
     const observerOptions = {
       root: null,
       rootMargin: '0px',
-      threshold: 0.5, // Trigger when 50% of the section is visible
+      threshold: 0.5,
     };
 
     const observerCallback = (entries: IntersectionObserverEntry[]) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          const sectionId = entry.target.id;
+          // const sectionId = entry.target.id;
            // Update active section based on visibility if needed for styling/state
            // setActiveSection(sectionId);
         }
@@ -114,7 +107,7 @@ const CareerGuidancePage = () => {
 
     const observer = new IntersectionObserver(observerCallback, observerOptions);
 
-    const refs = [overviewRef, higherEducationRef, startersRef, jobsInternshipsRef, myImpressionsRef]; // Add overviewRef
+    const refs = [overviewRef, startersRef, jobsInternshipsRef];
     refs.forEach(ref => {
       if (ref.current) observer.observe(ref.current);
     });
@@ -140,30 +133,24 @@ const CareerGuidancePage = () => {
   ];
 
   return (
-    // Container moved to main content area, header is handled by layout
     <div className="container mx-auto py-12 px-4">
       <div className="mb-8">
-        {/* Banner Image */}
          <Image
             src="https://www.cigi.org/public/uploads/content_img/3G3qOktKUNbIa3olenY3MEesXc1XHx1663074885.png"
             alt="Career Guidance Banner"
-            width={1000} // Reduced width
-            height={562} // Adjusted height proportionally or set as needed
-            className="mx-auto rounded-lg shadow-md mb-4" // Center the image and add margin bottom
+            width={1000}
+            height={562}
+            className="mx-auto rounded-lg shadow-md mb-4"
             data-ai-hint="career guidance poster"
         />
-         {/* Sections Dropdown Button - Moved below the image and aligned left */}
          <div className="flex justify-start">
            <DropdownMenu>
              <DropdownMenuTrigger asChild>
                <Button variant="outline">Sections</Button>
              </DropdownMenuTrigger>
-             <DropdownMenuContent align="start"> {/* Align dropdown content to the start (left) */}
-                <DropdownMenuItem onSelect={() => scrollToSection('overview')}> {/* Add Overview */}
+             <DropdownMenuContent align="start">
+                <DropdownMenuItem onSelect={() => scrollToSection('overview')}>
                  Overview
-               </DropdownMenuItem>
-               <DropdownMenuItem onSelect={() => scrollToSection('higherEducation')}>
-                 Higher Education
                </DropdownMenuItem>
                <DropdownMenuItem onSelect={() => scrollToSection('starters')}>
                  Starters
@@ -171,18 +158,13 @@ const CareerGuidancePage = () => {
                <DropdownMenuItem onSelect={() => scrollToSection('jobsInternships')}>
                  Jobs/Internships
                </DropdownMenuItem>
-                <DropdownMenuItem onSelect={() => scrollToSection('myImpressions')}>
-                  My Impressions
-                </DropdownMenuItem>
              </DropdownMenuContent>
            </DropdownMenu>
          </div>
       </div>
 
-       {/* Overview Section */}
        <section id="overview" ref={overviewRef} className="mb-16 scroll-mt-20">
          <h2 className="text-3xl font-semibold mb-6 text-center">Overview</h2>
-         {/* Horizontal Separator moved here, increased height for boldness */}
          <Separator className="my-4 bg-primary h-[2px]" />
           <div className="p-4 text-center text-muted-foreground">
             <p>
@@ -191,29 +173,6 @@ const CareerGuidancePage = () => {
           </div>
        </section>
 
-
-
-
-      {/* Higher Education Section */}
-      <section id="higherEducation" ref={higherEducationRef} className="mb-16 scroll-mt-20">
-        <h2 className="text-4xl font-semibold mb-6 text-center">Higher Education</h2> {/* Increased font size */}
-         <div className="p-4 text-center text-muted-foreground">
-           <p>Information about pursuing higher education opportunities.</p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
-                <div className="bg-muted h-40 rounded-lg flex items-center justify-center">
-                    <Image src="https://picsum.photos/300/200?random=10" alt="Higher Ed Placeholder 1" width={300} height={200} className="rounded-lg object-cover" data-ai-hint="university campus"/>
-                </div>
-                 <div className="bg-muted h-40 rounded-lg flex items-center justify-center">
-                    <Image src="https://picsum.photos/300/200?random=11" alt="Higher Ed Placeholder 2" width={300} height={200} className="rounded-lg object-cover" data-ai-hint="graduation ceremony"/>
-                </div>
-                 <div className="bg-muted h-40 rounded-lg flex items-center justify-center">
-                    <Image src="https://picsum.photos/300/200?random=12" alt="Higher Ed Placeholder 3" width={300} height={200} className="rounded-lg object-cover" data-ai-hint="research lab"/>
-                </div>
-            </div>
-         </div>
-      </section>
-
-      {/* Starters Section - Carousel Slider */}
       <section id="starters" ref={startersRef} className="mb-16 scroll-mt-20">
         <h2 className="text-3xl font-semibold mb-6 text-center">Starters</h2>
          <div className="w-full px-4 py-8">
@@ -221,7 +180,7 @@ const CareerGuidancePage = () => {
              effect="coverflow"
              grabCursor={true}
              centeredSlides={true}
-             loop={startersData.length > 0} // Only loop if there are slides
+             loop={startersData.length > 0}
              slidesPerView={'auto'}
              coverflowEffect={{
                rotate: 50,
@@ -262,7 +221,6 @@ const CareerGuidancePage = () => {
          </div>
       </section>
 
-      {/* Jobs/Internships Section */}
       <section id="jobsInternships" ref={jobsInternshipsRef} className="mb-16 scroll-mt-20">
         <h2 className="text-3xl font-semibold mb-6 text-center">Jobs/Internships</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -276,26 +234,6 @@ const CareerGuidancePage = () => {
           ))}
         </div>
       </section>
-
-      {/* My Impressions Section */}
-      <section id="myImpressions" ref={myImpressionsRef} className="mb-12 scroll-mt-20">
-        <h2 className="text-3xl font-semibold mb-6 text-center">My Impressions</h2>
-         <div className="p-4 text-center text-muted-foreground">
-           <p>Share your experiences and thoughts.</p>
-             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
-                <div className="bg-muted h-40 rounded-lg flex items-center justify-center">
-                    <Image src="https://picsum.photos/300/200?random=30" alt="Impression Placeholder 1" width={300} height={200} className="rounded-lg object-cover" data-ai-hint="student presentation"/>
-                </div>
-                 <div className="bg-muted h-40 rounded-lg flex items-center justify-center">
-                    <Image src="https://picsum.photos/300/200?random=31" alt="Impression Placeholder 2" width={300} height={200} className="rounded-lg object-cover" data-ai-hint="group photo smiling"/>
-                </div>
-                 <div className="bg-muted h-40 rounded-lg flex items-center justify-center">
-                    <Image src="https://picsum.photos/300/200?random=32" alt="Impression Placeholder 3" width={300} height={200} className="rounded-lg object-cover" data-ai-hint="campus life event"/>
-                </div>
-            </div>
-         </div>
-      </section>
-      {/* Footer is handled by layout */}
     </div>
   );
 };
