@@ -25,11 +25,12 @@ const startersData = [
   { id: 3, imageUrl: 'https://picsum.photos/600/400?random=3', dataAiHint: 'business plan' },
   { id: 4, imageUrl: 'https://picsum.photos/600/400?random=4', dataAiHint: 'coding screen' },
   { id: 5, imageUrl: 'https://picsum.photos/600/400?random=5', dataAiHint: 'product launch' },
-   { id: 6, imageUrl: 'https://picsum.photos/600/400?random=6', dataAiHint: 'presentation board' },
+  { id: 6, imageUrl: 'https://picsum.photos/600/400?random=6', dataAiHint: 'presentation board' },
   { id: 7, imageUrl: 'https://picsum.photos/600/400?random=7', dataAiHint: 'networking event' },
   { id: 8, imageUrl: 'https://picsum.photos/600/400?random=8', dataAiHint: 'coffee break' },
   { id: 9, imageUrl: 'https://picsum.photos/600/400?random=9', dataAiHint: 'office workspace' },
   { id: 10, imageUrl: 'https://picsum.photos/600/400?random=10', dataAiHint: 'laptop desk' },
+  { id: 11, imageUrl: 'https://pacewisdom.com/assets/imgs/Home/logo-v-svg.svg', dataAiHint: 'pacewisdom logo' },
 ];
 
 
@@ -221,12 +222,13 @@ const CareerGuidancePage = () => {
            >
              {startersData.map((item) => (
                <SwiperSlide key={item.id} style={{ width: '300px', height: '200px' }}>
-                 <div className="relative h-full w-full overflow-hidden rounded-2xl shadow-md bg-card">
+                 <div className="relative h-full w-full overflow-hidden rounded-2xl shadow-md bg-card p-4 flex items-center justify-center">
                    <Image
                      src={item.imageUrl}
                      alt={`Starter ${item.id}`}
-                     fill
-                     style={{ objectFit: 'cover' }}
+                     width={item.imageUrl.endsWith('.svg') ? 150 : 300} // Adjust width for SVG
+                     height={item.imageUrl.endsWith('.svg') ? 75 : 200} // Adjust height for SVG
+                     style={{ objectFit: 'contain' }} // Use contain for logos, cover for others
                      loading="lazy"
                      data-ai-hint={item.dataAiHint}
                    />

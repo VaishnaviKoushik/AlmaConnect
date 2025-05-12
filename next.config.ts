@@ -148,6 +148,12 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'pacewisdom.com', // Added pacewisdom.com hostname
+        port: '',
+        pathname: '/**',
+      },
     ],
   },
 };
