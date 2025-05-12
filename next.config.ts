@@ -171,6 +171,12 @@ const nextConfig: NextConfig = {
         hostname: 'static-asset.inc42.com', // Added static-asset.inc42.com hostname
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'yt3.googleusercontent.com', // Added yt3.googleusercontent.com hostname
+        port: '',
+        pathname: '/**',
       }
     ],
   },
