@@ -274,16 +274,7 @@ const CareerGuidancePage = () => {
             <div key={index} className="p-4 rounded-lg shadow-md bg-card text-card-foreground hover:shadow-xl transition-shadow duration-300">
               <h3 className="text-lg font-semibold mb-1">{item.title}</h3>
               <p className="text-muted-foreground">{item.company}</p>
-              <div className="mt-3 h-32 bg-muted rounded flex items-center justify-center">
-                 <Image
-                   src={`https://picsum.photos/300/150?random=${20 + index}`}
-                   alt={`${item.title} at ${item.company}`}
-                   width={300}
-                   height={150}
-                   className="rounded object-cover"
-                   data-ai-hint={item.dataAiHint}
-                 />
-              </div>
+              {/* Removed placeholder images for jobs/internships */}
             </div>
           ))}
         </div>
@@ -313,5 +304,6 @@ const CareerGuidancePage = () => {
 };
 
 export default CareerGuidancePage;
+
 
 
