@@ -100,6 +100,12 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'lookaside.fbsbx.com', // Added lookaside.fbsbx.com hostname
+        port: '',
+        pathname: '/**',
+      },
             {
         protocol: 'https',
         hostname: 'timesofindia.indiatimes.com',
@@ -165,3 +171,5 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+    
