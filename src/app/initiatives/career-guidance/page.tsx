@@ -19,22 +19,7 @@ import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 import 'swiper/css/effect-coverflow';
 
-const startersData = [
-  { id: 1, imageUrl: 'https://picsum.photos/600/400?random=1', dataAiHint: 'startup office' },
-  { id: 2, imageUrl: 'https://picsum.photos/600/400?random=2', dataAiHint: 'team meeting' },
-  { id: 3, imageUrl: 'https://picsum.photos/600/400?random=3', dataAiHint: 'business plan' },
-  { id: 4, imageUrl: 'https://picsum.photos/600/400?random=4', dataAiHint: 'coding screen' },
-  { id: 5, imageUrl: 'https://picsum.photos/600/400?random=5', dataAiHint: 'product launch' },
-  { id: 6, imageUrl: 'https://picsum.photos/600/400?random=6', dataAiHint: 'presentation board' },
-  { id: 7, imageUrl: 'https://picsum.photos/600/400?random=7', dataAiHint: 'networking event' },
-  { id: 8, imageUrl: 'https://picsum.photos/600/400?random=8', dataAiHint: 'coffee break' },
-  { id: 9, imageUrl: 'https://picsum.photos/600/400?random=9', dataAiHint: 'office workspace' },
-  { id: 10, imageUrl: 'https://picsum.photos/600/400?random=10', dataAiHint: 'laptop desk' },
-  { id: 11, imageUrl: 'https://pacewisdom.com/assets/imgs/Home/logo-v-svg.svg', dataAiHint: 'pacewisdom logo' },
-  { id: 12, imageUrl: 'https://www.accelerlabsolutions.com/uploads/logo/24107620d8558334e2f0edae357c0c05.png', dataAiHint: 'accelerlab solutions logo' },
-  { id: 13, imageUrl: 'https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=100086733804101', dataAiHint: 'accelerlab logo' },
-  { id: 14, imageUrl: 'https://static-asset.inc42.com/logo/blackfrog-technologies.png', dataAiHint: 'blackfrog technologies logo' },
-];
+const startersData: { id: number; imageUrl: string; dataAiHint: string }[] = [];
 
 
 const CareerGuidancePage = () => {
@@ -203,7 +188,7 @@ const CareerGuidancePage = () => {
              effect="coverflow"
              grabCursor={true}
              centeredSlides={true}
-             loop={true}
+             loop={startersData.length > 0} // Only loop if there are slides
              slidesPerView={'auto'}
              coverflowEffect={{
                rotate: 50,
@@ -223,7 +208,7 @@ const CareerGuidancePage = () => {
                 width: '100%',
               }}
            >
-             {startersData.map((item) => (
+             {startersData.length > 0 ? startersData.map((item) => (
                <SwiperSlide key={item.id} style={{ width: '300px', height: '200px' }}>
                  <div className="relative h-full w-full overflow-hidden rounded-2xl shadow-md bg-card p-4 flex items-center justify-center">
                    <Image
@@ -237,7 +222,9 @@ const CareerGuidancePage = () => {
                    />
                  </div>
                </SwiperSlide>
-             ))}
+             )) : (
+                <div className="text-center text-muted-foreground p-8">No starter information available yet.</div>
+             )}
            </Swiper>
          </div>
       </section>
@@ -289,3 +276,5 @@ const CareerGuidancePage = () => {
 };
 
 export default CareerGuidancePage;
+
+    
