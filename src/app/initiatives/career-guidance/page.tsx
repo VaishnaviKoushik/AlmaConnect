@@ -42,11 +42,6 @@ const startersData: { id: number; imageUrl: string; dataAiHint: string }[] = [
     dataAiHint: 'tachus logo',
   },
   {
-    id: 7,
-    imageUrl: 'https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=100063898179996',
-    dataAiHint: 'trividtrans logo',
-  },
-  {
     id: 8,
     imageUrl: 'https://media.licdn.com/dms/image/v2/C4E0BAQFcStNTRoYoxQ/company-logo_200_200/company-logo_200_200/0/1631305752205?e=2147483647&v=beta&t=kjLbL7ALK6x_rXwcVBbOCQKU-8g482maNyQ6-u5oyGg',
     dataAiHint: 'global3d labs',
@@ -55,11 +50,6 @@ const startersData: { id: number; imageUrl: string; dataAiHint: string }[] = [
     id: 9,
     imageUrl: 'https://media.licdn.com/dms/image/v2/D560BAQHgWcBaaqpFOg/company-logo_200_200/company-logo_200_200/0/1698829423038/mindstack_solutions_logo?e=2147483647&v=beta&t=PJLGBts0cZV2GT_IcxcUA0PnHL_fn4jlMaZ58xY7Qwg',
     dataAiHint: 'mindstack logo',
-  },
-  {
-    id: 10,
-    imageUrl: 'https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=100063921739014',
-    dataAiHint: 'appinsight logo',
   },
   {
     id: 11,
@@ -323,4 +313,5 @@ const CareerGuidancePage = () => {
 };
 
 export default CareerGuidancePage;
+
 
