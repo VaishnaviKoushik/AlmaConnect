@@ -70,6 +70,11 @@ const startersData: { id: number; imageUrl: string; dataAiHint: string }[] = [
     id: 10,
     imageUrl: 'https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=100063921739014',
     dataAiHint: 'appinsight logo',
+  },
+  {
+    id: 11,
+    imageUrl: 'https://media.licdn.com/dms/image/v2/C4E0BAQE_FLEGznk3nw/company-logo_200_200/company-logo_200_200/0/1639031334975/ddda_logo?e=2147483647&v=beta&t=oqYTHfD1ZI-GdS_bTbDSgC9jNwYQ-HzAgnjRMx26Sp8',
+    dataAiHint: 'trionix logo',
   }
 ];
 
@@ -328,4 +333,3 @@ const CareerGuidancePage = () => {
 };
 
 export default CareerGuidancePage;
-
