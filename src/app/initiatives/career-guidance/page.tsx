@@ -31,7 +31,9 @@ const startersData = [
   { id: 9, imageUrl: 'https://picsum.photos/600/400?random=9', dataAiHint: 'office workspace' },
   { id: 10, imageUrl: 'https://picsum.photos/600/400?random=10', dataAiHint: 'laptop desk' },
   { id: 11, imageUrl: 'https://pacewisdom.com/assets/imgs/Home/logo-v-svg.svg', dataAiHint: 'pacewisdom logo' },
-  { id: 12, imageUrl: 'https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=100086733804101', dataAiHint: 'accelerlab logo' },
+  { id: 12, imageUrl: 'https://www.accelerlabsolutions.com/uploads/logo/24107620d8558334e2f0edae357c0c05.png', dataAiHint: 'accelerlab solutions logo' },
+  { id: 13, imageUrl: 'https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=100086733804101', dataAiHint: 'accelerlab logo' },
+  { id: 14, imageUrl: 'https://static-asset.inc42.com/logo/blackfrog-technologies.png', dataAiHint: 'blackfrog technologies logo' },
 ];
 
 
@@ -227,8 +229,8 @@ const CareerGuidancePage = () => {
                    <Image
                      src={item.imageUrl}
                      alt={`Starter ${item.id}`}
-                     width={item.imageUrl.endsWith('.svg') || item.imageUrl.includes('accelerlabsolutions') || item.imageUrl.includes('fbsbx.com') ? 150 : 300}
-                     height={item.imageUrl.endsWith('.svg') || item.imageUrl.includes('accelerlabsolutions') || item.imageUrl.includes('fbsbx.com') ? 75 : 200}
+                     width={item.imageUrl.endsWith('.svg') || item.imageUrl.includes('accelerlabsolutions') || item.imageUrl.includes('fbsbx.com') || item.imageUrl.includes('inc42.com') ? 150 : 300}
+                     height={item.imageUrl.endsWith('.svg') || item.imageUrl.includes('accelerlabsolutions') || item.imageUrl.includes('fbsbx.com') || item.imageUrl.includes('inc42.com') ? 75 : 200}
                      style={{ objectFit: 'contain' }}
                      loading="lazy"
                      data-ai-hint={item.dataAiHint}

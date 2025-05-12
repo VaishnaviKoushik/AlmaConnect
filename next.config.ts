@@ -165,6 +165,12 @@ const nextConfig: NextConfig = {
         hostname: 'www.accelerlabsolutions.com', // Added www.accelerlabsolutions.com hostname
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'static-asset.inc42.com', // Added static-asset.inc42.com hostname
+        port: '',
+        pathname: '/**',
       }
     ],
   },
