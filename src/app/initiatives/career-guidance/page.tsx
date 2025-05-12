@@ -51,6 +51,11 @@ const startersData: { id: number; imageUrl: string; dataAiHint: string }[] = [
     imageUrl: 'https://media.licdn.com/dms/image/v2/D560BAQFIKui49s8OXw/company-logo_200_200/company-logo_200_200/0/1714375112385/tachus_technology_pvt_ltd_logo?e=2147483647&v=beta&t=6RyIMlloPNYeYha6pxt0GDgZen63EIWOMFH8p8jiVRM',
     dataAiHint: 'tachus logo',
   },
+  {
+    id: 7,
+    imageUrl: 'https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=100063898179996',
+    dataAiHint: 'trividtrans logo',
+  }
 ];
 
 
@@ -308,3 +313,6 @@ const CareerGuidancePage = () => {
 };
 
 export default CareerGuidancePage;
+
+
+    
