@@ -97,7 +97,7 @@ export default function Header() {
               </Link>
             </DropdownMenuContent>
           </DropdownMenu>
-          {/* Removed Sponsors button */}
+          {/* Removed Sponsors button and added Log In button */}
           <Button variant="destructive" size="sm" className="text-lg">
             Log In
           </Button>
