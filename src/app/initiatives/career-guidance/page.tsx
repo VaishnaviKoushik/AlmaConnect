@@ -46,6 +46,11 @@ const startersData: { id: number; imageUrl: string; dataAiHint: string }[] = [
     imageUrl: 'https://yt3.googleusercontent.com/ytc/AIdro_lKWTzqovGg-Z4PvvDvfd99hBPExhXYg1fAtrDQv81PVA=s900-c-k-c0x00ffffff-no-rj',
     dataAiHint: 'hebbars kitchen logo',
   },
+   {
+    id: 6,
+    imageUrl: 'https://media.licdn.com/dms/image/v2/D560BAQFIKui49s8OXw/company-logo_200_200/company-logo_200_200/0/1714375112385/tachus_technology_pvt_ltd_logo?e=2147483647&v=beta&t=6RyIMlloPNYeYha6pxt0GDgZen63EIWOMFH8p8jiVRM',
+    dataAiHint: 'tachus logo',
+  },
 ];
 
 
@@ -241,8 +246,8 @@ const CareerGuidancePage = () => {
                    <Image
                      src={item.imageUrl}
                      alt={`Starter ${item.id}`}
-                     width={item.imageUrl.endsWith('.svg') || item.imageUrl.includes('accelerlabsolutions') || item.imageUrl.includes('fbsbx.com') || item.imageUrl.includes('inc42.com') || item.imageUrl.includes('yt3.googleusercontent.com') ? 150 : 300}
-                     height={item.imageUrl.endsWith('.svg') || item.imageUrl.includes('accelerlabsolutions') || item.imageUrl.includes('fbsbx.com') || item.imageUrl.includes('inc42.com') || item.imageUrl.includes('yt3.googleusercontent.com') ? 75 : 200}
+                     width={item.imageUrl.endsWith('.svg') || item.imageUrl.includes('accelerlabsolutions') || item.imageUrl.includes('fbsbx.com') || item.imageUrl.includes('inc42.com') || item.imageUrl.includes('yt3.googleusercontent.com') || item.imageUrl.includes('media.licdn.com') ? 150 : 300}
+                     height={item.imageUrl.endsWith('.svg') || item.imageUrl.includes('accelerlabsolutions') || item.imageUrl.includes('fbsbx.com') || item.imageUrl.includes('inc42.com') || item.imageUrl.includes('yt3.googleusercontent.com') || item.imageUrl.includes('media.licdn.com') ? 75 : 200}
                      style={{ objectFit: 'contain' }}
                      loading="lazy"
                      data-ai-hint={item.dataAiHint}

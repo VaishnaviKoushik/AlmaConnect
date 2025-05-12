@@ -177,6 +177,12 @@ const nextConfig: NextConfig = {
         hostname: 'yt3.googleusercontent.com', // Added yt3.googleusercontent.com hostname
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'media.licdn.com', // Added media.licdn.com hostname
+        port: '',
+        pathname: '/**',
       }
     ],
   },
