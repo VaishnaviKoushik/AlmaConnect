@@ -154,6 +154,12 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'www.accelerlabsolutions.com', // Added www.accelerlabsolutions.com hostname
+        port: '',
+        pathname: '/**',
+      }
     ],
   },
 };
