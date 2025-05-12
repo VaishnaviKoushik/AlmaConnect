@@ -19,7 +19,13 @@ import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 import 'swiper/css/effect-coverflow';
 
-const startersData: { id: number; imageUrl: string; dataAiHint: string }[] = [];
+const startersData: { id: number; imageUrl: string; dataAiHint: string }[] = [
+  {
+    id: 1,
+    imageUrl: 'https://static-asset.inc42.com/logo/blackfrog-technologies.png',
+    dataAiHint: 'blackfrog logo',
+  },
+];
 
 
 const CareerGuidancePage = () => {
