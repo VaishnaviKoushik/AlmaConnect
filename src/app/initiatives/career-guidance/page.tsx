@@ -128,19 +128,13 @@ const CareerGuidancePage = () => {
   }, []);
 
 
-  const jobsInternshipRows = [
-    [
-      { title: 'Software Engineer', company: 'Tech Inc.', dataAiHint: 'software engineers' },
-      { title: 'Marketing Intern', company: 'Ad Agency', dataAiHint: 'marketing internship' },
-    ],
-    [
-      { title: 'Data Analyst', company: 'Analytics Co.', dataAiHint: 'data analysts' },
-      { title: 'Web Designer', company: 'Design Studio', dataAiHint: 'web designers' },
-    ],
-    [
-      { title: 'Project Manager', company: 'Global Corp', dataAiHint: 'project management' },
-      { title: 'Research Assistant', company: 'Research Lab', dataAiHint: 'research assistants' },
-    ],
+  const jobsInternshipDepartments = [
+    { department: 'Computer Science & Engineering', dataAiHint: 'computer science' },
+    { department: 'Mechanical Engineering', dataAiHint: 'mechanical engineering' },
+    { department: 'Electronics & Communication', dataAiHint: 'electronics communication' },
+    { department: 'Civil Engineering', dataAiHint: 'civil engineering' },
+    { department: 'Information Science & Engineering', dataAiHint: 'information science' },
+    { department: 'MBA Department', dataAiHint: 'mba business' },
   ];
 
   return (
@@ -270,11 +264,12 @@ const CareerGuidancePage = () => {
       <section id="jobsInternships" ref={jobsInternshipsRef} className="mb-16 scroll-mt-20">
         <h2 className="text-3xl font-semibold mb-6 text-center">Jobs/Internships</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {jobsInternshipRows.flat().map((item, index) => (
+          {jobsInternshipDepartments.map((item, index) => (
             <div key={index} className="p-4 rounded-lg shadow-md bg-card text-card-foreground hover:shadow-xl transition-shadow duration-300">
-              <h3 className="text-lg font-semibold mb-1">{item.title}</h3>
-              <p className="text-muted-foreground">{item.company}</p>
-              {/* Removed placeholder images for jobs/internships */}
+              <h3 className="text-lg font-semibold mb-1">{item.department}</h3>
+              <p className="text-sm text-muted-foreground" data-ai-hint={item.dataAiHint}>
+                Explore opportunities in {item.department.toLowerCase()}.
+              </p>
             </div>
           ))}
         </div>
@@ -304,6 +299,3 @@ const CareerGuidancePage = () => {
 };
 
 export default CareerGuidancePage;
-
-
-
