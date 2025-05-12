@@ -65,6 +65,11 @@ const startersData: { id: number; imageUrl: string; dataAiHint: string }[] = [
     id: 9,
     imageUrl: 'https://media.licdn.com/dms/image/v2/D560BAQHgWcBaaqpFOg/company-logo_200_200/company-logo_200_200/0/1698829423038/mindstack_solutions_logo?e=2147483647&v=beta&t=PJLGBts0cZV2GT_IcxcUA0PnHL_fn4jlMaZ58xY7Qwg',
     dataAiHint: 'mindstack logo',
+  },
+  {
+    id: 10,
+    imageUrl: 'https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=100063921739014',
+    dataAiHint: 'appinsight logo',
   }
 ];
 
@@ -323,3 +328,4 @@ const CareerGuidancePage = () => {
 };
 
 export default CareerGuidancePage;
+
