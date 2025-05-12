@@ -32,16 +32,6 @@ const startersData: { id: number; imageUrl: string; dataAiHint: string }[] = [
     dataAiHint: 'pacewisdom logo'
   },
   {
-    id: 3,
-    imageUrl: 'https://www.accelerlabsolutions.com/uploads/logo/24107620d8558334e2f0edae357c0c05.png',
-    dataAiHint: 'accelerlab logo'
-  },
-  {
-    id: 4,
-    imageUrl: 'https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=100086733804101',
-    dataAiHint: 'accelerlab facebook'
-  },
-  {
     id: 5,
     imageUrl: 'https://yt3.googleusercontent.com/ytc/AIdro_lKWTzqovGg-Z4PvvDvfd99hBPExhXYg1fAtrDQv81PVA=s900-c-k-c0x00ffffff-no-rj',
     dataAiHint: 'hebbars kitchen logo',
@@ -333,3 +323,4 @@ const CareerGuidancePage = () => {
 };
 
 export default CareerGuidancePage;
+
