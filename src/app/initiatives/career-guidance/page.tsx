@@ -1,3 +1,4 @@
+// Ensure this is at the top of the file
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
@@ -302,5 +303,3 @@ const CareerGuidancePage = () => {
 };
 
 export default CareerGuidancePage;
-
-    
