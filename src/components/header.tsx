@@ -46,9 +46,11 @@ export default function Header() {
                   Homecoming
                 </DropdownMenuItem>
               </Link>
-              <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block">
-                Student Alumni Meet
-              </DropdownMenuItem>
+              <Link href="/events/student-alumni-meet" passHref>
+                <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block cursor-pointer">
+                  Student Alumni Meet
+                </DropdownMenuItem>
+              </Link>
               <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block">
                 Upcoming Events
               </DropdownMenuItem>
@@ -111,3 +113,4 @@ export default function Header() {
     </nav>
   );
 }
+
