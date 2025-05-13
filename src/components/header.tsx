@@ -35,9 +35,11 @@ export default function Header() {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent className="absolute z-10 mt-2 w-48 bg-white rounded-md shadow-lg overflow-hidden ring-1 ring-black ring-opacity-5">
-              <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block">
-                Alumni Talks
-              </DropdownMenuItem>
+              <Link href="/events/alumni-talks" passHref>
+                <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block cursor-pointer">
+                  Alumni Talks
+                </DropdownMenuItem>
+              </Link>
               <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block">
                 Homecoming
               </DropdownMenuItem>
