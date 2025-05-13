@@ -1,3 +1,4 @@
+// src/components/header.tsx
 'use client';
 
 import Link from 'next/link';
@@ -18,7 +19,7 @@ export default function Header() {
         </Link>
         <div className="flex items-center gap-4">
           <Link href="/" passHref>
-            <Button variant="link" size="sm" className="text-black text-lg">
+            <Button variant="link" size="lg" className="text-black text-lg">
               Home
             </Button>
           </Link>
@@ -26,7 +27,7 @@ export default function Header() {
             <DropdownMenuTrigger asChild>
               <Button
                 variant="link"
-                size="sm"
+                size="lg"
                 className="text-black text-lg"
                 aria-haspopup="menu"
                 aria-expanded="false"
@@ -40,9 +41,11 @@ export default function Header() {
                   Alumni Talks
                 </DropdownMenuItem>
               </Link>
-              <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block">
-                Homecoming
-              </DropdownMenuItem>
+              <Link href="/events/homecoming" passHref>
+                <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block cursor-pointer">
+                  Homecoming
+                </DropdownMenuItem>
+              </Link>
               <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block">
                 Student Alumni Meet
               </DropdownMenuItem>
@@ -55,7 +58,7 @@ export default function Header() {
             <DropdownMenuTrigger asChild>
               <Button
                 variant="link"
-                size="sm"
+                size="lg"
                 className="text-black text-lg"
                 aria-haspopup="menu"
                 aria-expanded="false"
@@ -80,7 +83,7 @@ export default function Header() {
             <DropdownMenuTrigger asChild>
               <Button
                 variant="link"
-                size="sm"
+                size="lg"
                 className="text-black text-lg"
                 aria-haspopup="menu"
                 aria-expanded="false"
