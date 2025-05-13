@@ -32,6 +32,16 @@ const startersData: { id: number; imageUrl: string; dataAiHint: string }[] = [
     dataAiHint: 'pacewisdom logo'
   },
   {
+    id: 3,
+    imageUrl: 'https://www.accelerlabsolutions.com/uploads/logo/24107620d8558334e2f0edae357c0c05.png',
+    dataAiHint: 'accelerlab logo',
+  },
+  {
+    id: 4,
+    imageUrl: 'https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=100086733804101',
+    dataAiHint: 'company logo'
+  },
+  {
     id: 5,
     imageUrl: 'https://yt3.googleusercontent.com/ytc/AIdro_lKWTzqovGg-Z4PvvDvfd99hBPExhXYg1fAtrDQv81PVA=s900-c-k-c0x00ffffff-no-rj',
     dataAiHint: 'hebbars kitchen logo',
@@ -42,6 +52,11 @@ const startersData: { id: number; imageUrl: string; dataAiHint: string }[] = [
     dataAiHint: 'tachus logo',
   },
   {
+    id: 7,
+    imageUrl: 'https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=100063898179996',
+    dataAiHint: 'trividtrans logo',
+  },
+  {
     id: 8,
     imageUrl: 'https://media.licdn.com/dms/image/v2/C4E0BAQFcStNTRoYoxQ/company-logo_200_200/company-logo_200_200/0/1631305752205?e=2147483647&v=beta&t=kjLbL7ALK6x_rXwcVBbOCQKU-8g482maNyQ6-u5oyGg',
     dataAiHint: 'global3d labs',
@@ -50,6 +65,11 @@ const startersData: { id: number; imageUrl: string; dataAiHint: string }[] = [
     id: 9,
     imageUrl: 'https://media.licdn.com/dms/image/v2/D560BAQHgWcBaaqpFOg/company-logo_200_200/company-logo_200_200/0/1698829423038/mindstack_solutions_logo?e=2147483647&v=beta&t=PJLGBts0cZV2GT_IcxcUA0PnHL_fn4jlMaZ58xY7Qwg',
     dataAiHint: 'mindstack logo',
+  },
+  {
+    id: 10,
+    imageUrl: 'https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=100063921739014',
+    dataAiHint: 'appinsight logo',
   },
   {
     id: 11,
@@ -138,9 +158,9 @@ const CareerGuidancePage = () => {
          <Image
             src="https://www.cigi.org/public/uploads/content_img/3G3qOktKUNbIa3olenY3MEesXc1XHx1663074885.png"
             alt="Career Guidance Banner"
-            width={1000}
-            height={562}
-            className="mx-auto rounded-lg shadow-md mb-4"
+            width={1200} // Adjusted width for better aspect ratio control
+            height={400} // Decreased height
+            className="w-full h-auto rounded-lg shadow-md mb-4" // Full width and auto height
             data-ai-hint="career guidance poster"
         />
          <div className="flex justify-start">
