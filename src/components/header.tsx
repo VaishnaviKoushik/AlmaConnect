@@ -96,9 +96,11 @@ export default function Header() {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent className="absolute z-10 mt-2 w-48 bg-white rounded-md shadow-lg overflow-hidden ring-1 ring-black ring-opacity-5">
-              <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block">
-                Yearbook
-              </DropdownMenuItem>
+              <Link href="/publications/yearbook" passHref>
+                <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block cursor-pointer">
+                  Yearbook
+                </DropdownMenuItem>
+              </Link>
               <Link href="/gallery" passHref>
                 <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block cursor-pointer">
                   Gallery
@@ -115,4 +117,3 @@ export default function Header() {
     </nav>
   );
 }
-
