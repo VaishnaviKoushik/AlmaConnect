@@ -51,9 +51,11 @@ export default function Header() {
                   Student Alumni Meet
                 </DropdownMenuItem>
               </Link>
-              <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block">
-                Upcoming Events
-              </DropdownMenuItem>
+              <Link href="/events/upcoming-events" passHref>
+                <DropdownMenuItem className="text-black hover:bg-gray-100 px-4 py-2 block cursor-pointer">
+                  Upcoming Events
+                </DropdownMenuItem>
+              </Link>
             </DropdownMenuContent>
           </DropdownMenu>
           <DropdownMenu>
