@@ -183,6 +183,12 @@ const nextConfig: NextConfig = {
         hostname: 'media.licdn.com', // Added media.licdn.com hostname
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'placehold.co', // Added placehold.co hostname
+        port: '',
+        pathname: '/**',
       }
     ],
   },
@@ -191,4 +197,5 @@ const nextConfig: NextConfig = {
 export default nextConfig;
 
     
+
 
