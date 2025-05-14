@@ -158,8 +158,8 @@ const CareerGuidancePage = () => {
          <Image
             src="https://www.cigi.org/public/uploads/content_img/3G3qOktKUNbIa3olenY3MEesXc1XHx1663074885.png"
             alt="Career Guidance Banner"
-            width={800} 
-            height={200} 
+            width={600} 
+            height={150} 
             className="w-full h-auto rounded-lg shadow-md mb-4 object-cover" 
             data-ai-hint="career guidance poster"
         />
