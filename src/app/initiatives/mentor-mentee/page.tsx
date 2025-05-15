@@ -53,17 +53,33 @@ const cardData = [
 
 export default function MentorMenteePage() {
   return (
-    // Container moved to main content area, header is handled by layout
     <div className="container mx-auto py-12 px-4">
-      <h1 className="text-4xl font-bold mb-8 text-center text-black">Mentor-Mentee Program</h1>
+      <div className="relative w-full h-72 md:h-96 mb-12 rounded-lg overflow-hidden shadow-xl">
+        <Image
+          src="https://akpsi.org/wp-content/uploads/2021/12/Find-a-Mentor-Stock-Photo-scaled.jpeg"
+          alt="Mentor-Mentee Program Banner"
+          fill
+          style={{ objectFit: 'cover' }}
+          priority
+          data-ai-hint="mentorship guidance support"
+        />
+        <div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col items-center justify-center text-center p-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
+            Mentor-Mentee Program
+          </h1>
+          <p className="text-lg md:text-xl text-gray-200 max-w-2xl">
+            Fostering connections that inspire growth and professional development within our alumni community.
+          </p>
+        </div>
+      </div>
 
        {/* Effect Cards Section */}
        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
          {cardData.map((card) => (
-           <Card key={card.id} className="bg-white text-black hover:shadow-xl transition-shadow duration-300 flex flex-col">
+           <Card key={card.id} className="bg-card text-card-foreground hover:shadow-xl transition-shadow duration-300 flex flex-col">
              <CardHeader>
-               <CardTitle className="text-black">{card.title}</CardTitle>
-               <CardDescription className="text-gray-700">{card.description}</CardDescription>
+               <CardTitle className="text-primary">{card.title}</CardTitle>
+               <CardDescription className="text-muted-foreground">{card.description}</CardDescription>
              </CardHeader>
              <CardContent className="flex-grow flex flex-col justify-between">
                 <div className="relative w-full h-48 mb-4 rounded-lg overflow-hidden">
@@ -77,12 +93,10 @@ export default function MentorMenteePage() {
                    loading="lazy"
                  />
                </div>
-                {/* Optionally add more content or actions here */}
              </CardContent>
            </Card>
          ))}
        </div>
-       {/* Footer is handled by layout */}
     </div>
   );
 }
