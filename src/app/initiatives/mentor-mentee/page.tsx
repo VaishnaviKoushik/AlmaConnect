@@ -77,7 +77,7 @@ export default function MentorMenteePage() {
        {/* Effect Cards Section */}
        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
          {cardData.map((card) => (
-           <Card key={card.id} className="bg-card text-card-foreground hover:shadow-xl transition-shadow duration-300 flex flex-col">
+           <Card key={card.id} className="bg-card text-card-foreground border hover:border-primary hover:shadow-xl transition-all duration-300 flex flex-col">
              <CardHeader>
                <CardTitle className="text-primary">{card.title}</CardTitle>
                <CardDescription className="text-muted-foreground">{card.description}</CardDescription>
